@@ -108,7 +108,7 @@ class TestDocsAndManifest:
         assert manifest["repository"]["license"] == "MIT AND Apache-2.0"
         assert manifest["normative_status"]["liability_backed"] is False
         for entry in manifest["capabilities"]["local_oss_procedures"]:
-            assert entry["status"] == "scaffold"
+            assert entry["status"] in {"scaffold", "phase1"}
         for entry in manifest["capabilities"]["placeholder_procedures"]:
             assert entry["status"] == "placeholder"
         paid = manifest["capabilities"]["paid_extensions_x402"]

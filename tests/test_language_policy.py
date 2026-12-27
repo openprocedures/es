@@ -5,7 +5,7 @@ REPO = Path(__file__).resolve().parents[1]
 PATH_TOKEN_RE = re.compile(r"[0-9A-Za-zÁÉÍÓÚÜÑáéíóúüñÀÈÌÒÙàèìòùÇç]+")
 
 SKIP_DIR_NAMES = {".git", ".pytest_cache", "__pycache__", ".mypy_cache", ".venv", "venv"}
-SKIP_SUFFIXES = {".png", ".jpg", ".pyc"}
+SKIP_SUFFIXES = {".png", ".jpg", ".pyc", ".xlsx", ".xls", ".zip", ".pdf", ".whl"}
 LICENSE_FILES = {"LICENSE-MIT", "LICENSE-APACHE"}
 CONTENT_SCAN_SKIP_FILES = LICENSE_FILES | {"test_language_policy.py"}
 
@@ -135,7 +135,10 @@ class LanguagePolicy:
                 continue
             if path.name in CONTENT_SCAN_SKIP_FILES:
                 continue
-            text = path.read_text(encoding="utf-8")
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
             lowered = text.lower()
             relative = path.relative_to(REPO).as_posix()
             for marker in CATALAN_CONTENT_MARKERS:
@@ -185,14 +188,15 @@ class TestLanguagePolicy:
         assert missing == []
 
     def test_root_docs_are_spanish(self) -> None:
-        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        readme_en = (REPO / "README.md").read_text(encoding="utf-8")
+        assert "OpenProcedures Spain" in readme_en
+        assert "Draft-Only" in readme_en
+        readme = (REPO / "README.es.md").read_text(encoding="utf-8")
         assert "español" in readme.lower() or "castellano" in readme.lower()
-        assert "Tu copiloto" in readme
         skill = (REPO / "SKILL.md").read_text(encoding="utf-8")
         assert "Propósito" in skill
         assert "Load only" not in skill
         for relative in (
-            "README.md",
             "README.es.md",
             "compliance/01_registro_actividades_rgpd.md",
             "compliance/02_guia_buenas_practicas_empleados.md",

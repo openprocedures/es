@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openprocedures-es"
+version = "0.1.0"
+description = "Local Draft-Only tax preparation engine for Spanish service autónomos."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT AND Apache-2.0"}
+dependencies = [
+  "PyYAML>=6.0.5",
+  "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+keyring = ["keyring>=24"]
+
+[project.scripts]
+openprocedures-es = "openprocedures_es.cli:Phase1Cli.main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["openprocedures_es*", "airlock*"]
+
+[tool.setuptools.package-data]
+airlock = ["*.yaml", "*.json"]
+openprocedures_es = ["py.typed"]
