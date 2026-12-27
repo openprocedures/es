@@ -38,6 +38,15 @@ No envíes datos reales de NIF, NIE, CIF, IBAN, nóminas o facturas.
 - El airlock se ejecuta en local y no accede a la red.
 - Las rutas de cliente no pueden escapar del directorio del cliente activo (`workspace/clients/<alias>/` o el hash legado).
 - La sal local nunca se confirma ni se escribe en los registros de auditoría.
+- La sal se guarda en el keyring del sistema cuando está disponible. El fichero `~/.openprocedures/salt` con modo 600 solo se usa si el keyring no está disponible.
+
+## Falso positivo CodeQL sobre SHA-256 de la sal
+
+La consulta `py/weak-sensitive-data-hashing` permanece activa. No se desactiva ni se rebaja.
+
+CodeQL modela `keyring.get_password` como origen de contraseña. Si ese valor entra en SHA-256, la consulta avisa porque un hash de contraseña debería ser computacionalmente costoso (Argon2, bcrypt, scrypt o PBKDF2).
+
+En este repositorio la sal local no es una contraseña de autenticación. Es un pepper para tokens deterministas y para `sha256(sal + NIF normalizado)`, exigido por la especificación. Cambiar a un KDF rompería la continuidad entre trimestres y el formato documentado. El aviso, si aparece, debe tratarse como falso positivo documentado, no copiando la sal del keyring a un fichero ni desactivando la consulta.
 - Los registros de auditoría omiten identificadores en claro.
 - Las pull requests desde forks se ejecutan con permisos mínimos de workflow y no usan `pull_request_target` para ejecutar código no confiable.
 

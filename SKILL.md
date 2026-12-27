@@ -13,7 +13,7 @@ Usa este repositorio como espacio de trabajo local y Draft-Only. La Fase 1 calcu
 
 ## Sal local
 
-En demo se usa una sal sintética fija. Fuera de demo: `OPENPROCEDURES_LOCAL_SALT`, keyring, o `~/.openprocedures/salt` con modo 600. Conserva la misma sal entre trimestres para el Modelo 347.
+En demo se usa una sal sintética fija. Fuera de demo: `OPENPROCEDURES_LOCAL_SALT` o el keyring del sistema. El fichero `~/.openprocedures/salt` con modo 600 solo se usa si el keyring no está disponible. Conserva la misma sal entre trimestres para el Modelo 347.
 
 ## Alias de cliente
 

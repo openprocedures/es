@@ -65,7 +65,7 @@ Si una tarea necesita acceso en vivo a DEHú, agregación PSD2, investigación d
 
 1. Carga este fichero, `SKILL.md`, `manifest.json` y solo la carpeta del procedimiento objetivo.
 2. Confirma que `execution_mode` es `DRAFT_ONLY` y que `airlock_required` es `true`.
-3. Carga la sal local desde el entorno, el keyring, `~/.openprocedures/salt` o el fichero legado. En demo usa la sal sintética fija. Aborta si no puede obtener una sal válida fuera de demo.
+3. Carga la sal local desde el entorno o el keyring del sistema. Usa `~/.openprocedures/salt` con modo 600 solo si el keyring no está disponible. En demo usa la sal sintética fija. Aborta si no puede obtener una sal válida fuera de demo.
 4. Sanitiza cada carga de cliente con el airlock.
 5. Resuelve el espacio de trabajo con `--client` (alias opaco) y confina todas las rutas a ese directorio. Rechaza NIF, NIE o CIF en la CLI.
 6. Comprueba la frescura normativa. Si no está verificada, detén los cálculos y continúa solo con un borrador de andamiaje explícitamente no verificado cuando se haya pedido el montaje de andamiaje.

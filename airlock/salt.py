@@ -1,4 +1,4 @@
-"""Sal local persistente: entorno, keyring, fichero seguro o modo demo."""
+"""Sal local persistente: entorno, keyring del sistema, fichero de respaldo o demo."""
 
 from __future__ import annotations
 
@@ -6,16 +6,28 @@ import os
 import secrets
 import stat
 from pathlib import Path
+from typing import Any
 
 
 class SaltStore:
-    """Obtiene o crea la sal local sin registrarla ni versionarla."""
+    """Obtiene o crea la sal local sin registrarla ni versionarla.
+
+    Orden fuera de demo:
+    1. `OPENPROCEDURES_LOCAL_SALT`
+    2. Keyring del sistema, si está disponible
+    3. Fichero `~/.openprocedures/salt` con modo 600, solo si el keyring no está disponible
+    4. Fichero legado `workspace/.local_salt`
+
+    Si el keyring funciona, la sal no se copia a un fichero. La continuidad
+    entre trimestres exige reutilizar la misma sal.
+    """
 
     DEMO_SALT = "openprocedures-demo-synthetic-salt"
     ENV_NAME = "OPENPROCEDURES_LOCAL_SALT"
     MIN_LENGTH = 16
     KEYRING_SERVICE = "openprocedures"
     KEYRING_USER = "local_salt"
+    keyring_impl: Any = None
 
     @staticmethod
     def home_dir(home: Path | None = None) -> Path:
@@ -30,28 +42,47 @@ class SaltStore:
         return len(salt.strip()) >= SaltStore.MIN_LENGTH
 
     @staticmethod
-    def _read_keyring() -> str:
+    def _keyring() -> Any:
+        if SaltStore.keyring_impl is not None:
+            return SaltStore.keyring_impl
         try:
             import keyring  # type: ignore
         except ImportError:
+            return None
+        return keyring
+
+    @staticmethod
+    def keyring_available() -> bool:
+        backend = SaltStore._keyring()
+        if backend is None:
+            return False
+        try:
+            backend.get_password(SaltStore.KEYRING_SERVICE, SaltStore.KEYRING_USER)
+        except Exception:
+            return False
+        return True
+
+    @staticmethod
+    def _read_keyring() -> str:
+        backend = SaltStore._keyring()
+        if backend is None:
             return ""
         try:
-            value = keyring.get_password(SaltStore.KEYRING_SERVICE, SaltStore.KEYRING_USER)
+            value = backend.get_password(SaltStore.KEYRING_SERVICE, SaltStore.KEYRING_USER)
         except Exception:
             return ""
         return (value or "").strip()
 
     @staticmethod
     def _write_keyring(salt: str) -> bool:
-        try:
-            import keyring  # type: ignore
-        except ImportError:
+        backend = SaltStore._keyring()
+        if backend is None:
             return False
         try:
-            keyring.set_password(SaltStore.KEYRING_SERVICE, SaltStore.KEYRING_USER, salt)
-            return True
+            backend.set_password(SaltStore.KEYRING_SERVICE, SaltStore.KEYRING_USER, salt)
         except Exception:
             return False
+        return SaltStore._read_keyring() == salt
 
     @staticmethod
     def _read_file(path: Path) -> str:
@@ -79,30 +110,38 @@ class SaltStore:
         salt = str(env.get(SaltStore.ENV_NAME, "")).strip()
         if SaltStore._valid(salt):
             return salt
+
         fallback = SaltStore.fallback_path(home)
+        if SaltStore.keyring_available():
+            salt = SaltStore._read_keyring()
+            if SaltStore._valid(salt):
+                return salt
+            existing = SaltStore._read_file(fallback)
+            if SaltStore._valid(existing) and SaltStore._write_keyring(existing):
+                return existing
+            if repo_root is not None:
+                legacy = SaltStore._read_file(Path(repo_root) / "workspace" / ".local_salt")
+                if SaltStore._valid(legacy) and SaltStore._write_keyring(legacy):
+                    return legacy
+            if not create:
+                raise ValueError(
+                    "falta la sal local; define OPENPROCEDURES_LOCAL_SALT o deja que el motor la genere"
+                )
+            salt = secrets.token_hex(32)
+            if SaltStore._write_keyring(salt):
+                return salt
+
         salt = SaltStore._read_file(fallback)
         if SaltStore._valid(salt):
             return salt
-        salt = SaltStore._read_keyring()
-        if SaltStore._valid(salt):
-            # Persist the keyring value to the mode-600 file and read it back.
-            # The local salt is a hashing pepper, not an authentication password.
-            SaltStore._write_file(fallback, salt)
-            restored = SaltStore._read_file(fallback)
-            if SaltStore._valid(restored):
-                return restored
-            return salt
         if repo_root is not None:
-            legacy = Path(repo_root) / "workspace" / ".local_salt"
-            salt = SaltStore._read_file(legacy)
-            if SaltStore._valid(salt):
-                return salt
+            legacy = SaltStore._read_file(Path(repo_root) / "workspace" / ".local_salt")
+            if SaltStore._valid(legacy):
+                return legacy
         if not create:
             raise ValueError(
                 "falta la sal local; define OPENPROCEDURES_LOCAL_SALT o deja que el motor la genere"
             )
         salt = secrets.token_hex(32)
         SaltStore._write_file(fallback, salt)
-        SaltStore._write_keyring(salt)
-        restored = SaltStore._read_file(fallback)
-        return restored if SaltStore._valid(restored) else salt
+        return salt
