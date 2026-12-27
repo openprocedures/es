@@ -55,6 +55,8 @@ class TestOssCollaboration:
         assert "permissions:" in workflow
         assert "contents: read" in workflow
         assert "persist-credentials: false" in workflow
+        assert "python -m ruff check" in workflow
+        assert "python -m mypy" in workflow
         ActionPin.assert_full_sha_pins(workflow)
 
     def test_codeql_and_dependabot_are_present(self) -> None:

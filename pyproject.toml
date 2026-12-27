@@ -15,8 +15,25 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "ruff>=0.8", "mypy>=1.13"]
 keyring = ["keyring>=24"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["airlock", "openprocedures_es", "tests", "scripts", "adapters"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"adapters/mcp-server/server.py" = ["E402"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+warn_unused_ignores = true
+files = ["airlock", "openprocedures_es", "adapters/mcp-server/server.py"]
 
 [project.scripts]
 openprocedures-es = "openprocedures_es.cli:Phase1Cli.main"

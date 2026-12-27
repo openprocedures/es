@@ -11,8 +11,8 @@ REPO = Path(__file__).resolve().parents[2]
 if str(REPO) not in sys.path:
     sys.path.insert(0, str(REPO))
 
-from airlock.sanitizer import AirlockSanitizer
 from airlock.salt import SaltStore
+from airlock.sanitizer import AirlockSanitizer
 from openprocedures_es.engine.demo import Phase1Demo
 from openprocedures_es.engine.pipeline import Phase1Pipeline
 from openprocedures_es.engine.verifactu import StructuralInvoiceValidator
@@ -82,7 +82,10 @@ class McpStdioServer:
             except Exception as exc:  # noqa: BLE001
                 McpStdioServer.error(message_id, str(exc))
                 return
-            McpStdioServer.reply(message_id, {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}]})
+            McpStdioServer.reply(
+                message_id,
+                {"content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False)}]},
+            )
             return
         if message_id is not None:
             McpStdioServer.error(message_id, f"método no soportado: {method}")

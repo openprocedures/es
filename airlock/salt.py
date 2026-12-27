@@ -46,7 +46,7 @@ class SaltStore:
         if SaltStore.keyring_impl is not None:
             return SaltStore.keyring_impl
         try:
-            import keyring  # type: ignore
+            import keyring
         except ImportError:
             return None
         return keyring

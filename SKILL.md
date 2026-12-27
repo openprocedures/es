@@ -27,7 +27,10 @@ Sanitiza antes de cualquier otro proceso. El directorio activo es `workspace/cli
 
 ```bash
 python3 -m openprocedures_es demo
+python3 -m openprocedures_es onboard --answers data/synthetic/onboarding_answers.json
 python3 -m openprocedures_es prepare --client client_001 --context data/synthetic/business_context.json --issued data/synthetic/emitidas.csv --received data/synthetic/recibidas_sin_duplicado.csv
+python3 -m openprocedures_es prepare --client client_001 --context data/synthetic/business_context.json --issued data/synthetic/emitidas.csv --received data/synthetic/recibidas_sin_duplicado.csv --bank data/synthetic/banco.csv
+python3 -m openprocedures_es validate-invoice --input data/synthetic/facturae_minima.xml
 ```
 
 Si el alcance falla, devuelve `OUT_OF_SCOPE` y no emitas cifras.

@@ -11,8 +11,9 @@
 ## CLI
 
 - python3 -m openprocedures_es demo
-- python3 -m openprocedures_es prepare --client client_001 --context ... --issued ... --received ...
-- python3 -m openprocedures_es validate-invoice --input ...
+- python3 -m openprocedures_es onboard --answers data/synthetic/onboarding_answers.json
+- python3 -m openprocedures_es prepare --client client_001 --context ... --issued ... --received ... [--bank ...]
+- python3 -m openprocedures_es validate-invoice --input ... (JSON o XML Facturae mínimo)
 
 ## MCP
 

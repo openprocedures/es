@@ -1,5 +1,7 @@
 # OpenProcedures España — preparación fiscal local y Draft-Only para autónomos de servicios
 
+[![CI](https://github.com/openprocedures/es/actions/workflows/ci.yml/badge.svg)](https://github.com/openprocedures/es/actions/workflows/ci.yml)
+
 OpenProcedures España es la implementación de referencia para autónomos de servicios en territorio común. La versión **0.1.0** es un motor local de Fase 1: anonimiza entradas, aísla espacios de cliente y produce borradores auditables para revisión humana. **No presenta** nada ante la AEAT ni ante otra administración.
 
 Página en inglés: [README.md](README.md)
@@ -32,7 +34,7 @@ Lee [`DISCLAIMER.md`](DISCLAIMER.md). Algunas reglas están citadas y probadas; 
 
 ## CI
 
-El check obligatorio sigue llamándose `scaffold`.
+El check obligatorio sigue llamándose `scaffold`. El workflow ejecuta Ruff, mypy, validación de esquemas y pytest.
 
 ## Idioma
 

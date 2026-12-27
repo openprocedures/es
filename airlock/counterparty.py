@@ -19,7 +19,7 @@ class CounterpartyHasher:
         if not salt:
             raise ValueError("hace falta la sal local")
         normalized = ClientWorkspace.normalize_identifier(identifier)
-        material = f"{salt}{normalized}".encode("utf-8")
+        material = f"{salt}{normalized}".encode()
         return hashlib.sha256(material).hexdigest()
 
     @staticmethod

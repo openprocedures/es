@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from airlock.workspace import ClientWorkspace
 
 SALT = "test-salt-value-16"
@@ -12,7 +11,7 @@ class TestClientWorkspace:
     def test_hash_is_sha256_of_identifier_plus_salt(self) -> None:
         import hashlib
 
-        expected = hashlib.sha256(f"{IDENTIFIER}{SALT}".encode("utf-8")).hexdigest()
+        expected = hashlib.sha256(f"{IDENTIFIER}{SALT}".encode()).hexdigest()
         assert ClientWorkspace.client_hash(IDENTIFIER, SALT) == expected
         assert ClientWorkspace.client_hash("12345678-Z", SALT) == expected
 

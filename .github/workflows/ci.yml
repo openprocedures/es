@@ -30,6 +30,12 @@ jobs:
       - name: Instalar dependencias
         run: python -m pip install -r requirements.txt pip-audit
 
+      - name: Análisis estático
+        run: python -m ruff check airlock openprocedures_es tests scripts adapters
+
+      - name: Validación de tipos
+        run: python -m mypy airlock openprocedures_es adapters/mcp-server/server.py
+
       - name: Validar esquemas JSON
         run: python scripts/validate_schemas.py
 

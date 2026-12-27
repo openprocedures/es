@@ -1,5 +1,7 @@
 # OpenProcedures Spain — local Draft-Only tax preparation for service autónomos
 
+[![CI](https://github.com/openprocedures/es/actions/workflows/ci.yml/badge.svg)](https://github.com/openprocedures/es/actions/workflows/ci.yml)
+
 OpenProcedures Spain is the country reference implementation for Spanish service freelancers in the common VAT territory. Version **0.1.0** is a Phase 1 local engine: it anonymizes inputs, isolates client workspaces, and produces auditable draft returns for human review. It does **not** file anything with the AEAT or any other authority.
 
 Spanish landing page: [README.es.md](README.es.md)
@@ -39,7 +41,7 @@ Read [`DISCLAIMER.md`](DISCLAIMER.md). Some rules are cited and tested; others r
 
 ## CI
 
-The required check name remains `scaffold`. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+The required check name remains `scaffold`. The workflow runs Ruff, mypy, schema validation, and pytest. See [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Language
 

@@ -4,7 +4,6 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-
 from airlock.client_alias import ClientAlias
 from airlock.counterparty import CounterpartyHasher
 from airlock.salt import SaltStore

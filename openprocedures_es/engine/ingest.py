@@ -8,6 +8,7 @@ from typing import Any
 
 from airlock.counterparty import CounterpartyHasher
 from airlock.sanitizer import AirlockSanitizer
+
 from openprocedures_es.engine.money import Money
 from openprocedures_es.engine.xlsx_io import XlsxIo
 

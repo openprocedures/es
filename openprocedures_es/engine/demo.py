@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Any
 
 from airlock.salt import SaltStore
+
 from openprocedures_es.engine.ingest import InvoiceIngest
 from openprocedures_es.engine.pipeline import Phase1Pipeline
 

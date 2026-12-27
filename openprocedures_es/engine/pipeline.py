@@ -6,12 +6,13 @@ import json
 from pathlib import Path
 from typing import Any
 
-from jsonschema import Draft7Validator
-
 from airlock.sanitizer import AirlockSanitizer
 from airlock.scope import ScopeGuard
 from airlock.workspace import ClientWorkspace
+from jsonschema import Draft7Validator
+
 from openprocedures_es.engine.audit_record import Phase1Audit
+from openprocedures_es.engine.bank import BankReconciler
 from openprocedures_es.engine.books import LedgerBooks
 from openprocedures_es.engine.classify import ExpenseClassifier
 from openprocedures_es.engine.consistency import ConsistencyChecks
@@ -52,6 +53,7 @@ class Phase1Pipeline:
         received_rows: list[dict[str, Any]],
         salt: str,
         output_dir: Path | None = None,
+        bank_rows: list[dict[str, str]] | None = None,
     ) -> dict[str, Any]:
         repo_root = Path(repo_root)
         Phase1Pipeline.validate_context(repo_root, context)
@@ -76,7 +78,10 @@ class Phase1Pipeline:
         received = received_pack["records"]
         year = int(context.get("fiscal_year") or 2026)
         period = str(context.get("period") or "1T")
-        classified = [ExpenseClassifier.classify(record, repo_root) | {"composite_key": record.get("composite_key")} for record in received]
+        classified = [
+            ExpenseClassifier.classify(record, repo_root) | {"composite_key": record.get("composite_key")}
+            for record in received
+        ]
         modelo_303 = Phase1Models.modelo_303(issued, received, year, period, repo_root)
         modelo_130 = Phase1Models.modelo_130(issued, received, context, year, period, repo_root)
         modelo_111 = Phase1Models.modelo_111(received, year, period, repo_root)
@@ -85,7 +90,7 @@ class Phase1Pipeline:
         modelo_349 = Phase1Models.modelo_349(issued, received, context, year, period, repo_root)
         modelo_036 = Phase1Models.modelo_036(context, repo_root)
         verifactu = StructuralInvoiceValidator.validate_payload({"records": issued})
-        bundle = {
+        bundle: dict[str, Any] = {
             "modelo_303": modelo_303,
             "modelo_130": modelo_130,
             "modelo_111": modelo_111,
@@ -140,6 +145,9 @@ class Phase1Pipeline:
                 (context.get("ytd_aggregates") or {}).get("income_eur") or "0",
                 repo_root,
             ),
+            "bank_reconciliation": (
+                BankReconciler.reconcile(bank_rows, issued + received, salt) if bank_rows else None
+            ),
         }
         sanitized_output = AirlockSanitizer.sanitize_json(output, salt)
         if AirlockSanitizer.contains_raw_pattern(json.dumps(sanitized_output, ensure_ascii=False)):
@@ -168,8 +176,16 @@ class Phase1Pipeline:
         LedgerBooks.write_csv(books_dir / "recibidas.csv", received)
         LedgerBooks.write_xlsx(books_dir / "emitidas.xlsx", issued)
         LedgerBooks.write_xlsx(books_dir / "recibidas.xlsx", received)
-        ClientWorkspace.write_text(target, "drafts/phase1_bundle.json", json.dumps(sanitized_output, indent=2, ensure_ascii=False) + "\n")
-        ClientWorkspace.write_text(target, "audit_record.json", json.dumps(audit, indent=2, ensure_ascii=False) + "\n")
+        ClientWorkspace.write_text(
+            target,
+            "drafts/phase1_bundle.json",
+            json.dumps(sanitized_output, indent=2, ensure_ascii=False) + "\n",
+        )
+        ClientWorkspace.write_text(
+            target,
+            "audit_record.json",
+            json.dumps(audit, indent=2, ensure_ascii=False) + "\n",
+        )
         ClientWorkspace.write_text(
             target,
             "resumen_casillas.md",
@@ -201,6 +217,36 @@ class Phase1Pipeline:
         lines.append("## Modelo 130")
         for box, value in ((output.get("modelo_130") or {}).get("boxes") or {}).items():
             lines.append(f"- Casilla {box}: {value}")
+        lines.append("")
+        lines.append("## Modelo 111")
+        for box, value in ((output.get("modelo_111") or {}).get("boxes") or {}).items():
+            lines.append(f"- Casilla {box}: {value}")
+        lines.append("")
+        lines.append("## Modelo 115")
+        for box, value in ((output.get("modelo_115") or {}).get("boxes") or {}).items():
+            lines.append(f"- Casilla {box}: {value}")
+        lines.append("")
+        lines.append("## Modelo 347")
+        modelo_347 = output.get("modelo_347") or {}
+        lines.append(f"- Umbral: {modelo_347.get('threshold_eur', '')}")
+        for item in modelo_347.get("counterparties") or []:
+            lines.append(
+                f"- Contraparte {item.get('counterparty_hash')}: {item.get('importe_eur')}"
+            )
+        lines.append("")
+        lines.append("## Modelo 349")
+        modelo_349 = output.get("modelo_349") or {}
+        lines.append(f"- Estado: {modelo_349.get('status', '')}")
+        for item in modelo_349.get("lines") or []:
+            lines.append(
+                f"- Clave {item.get('clave')} / {item.get('counterparty_hash')}: {item.get('base_eur')}"
+            )
+        lines.append("")
+        lines.append("## Modelo 036")
+        modelo_036 = output.get("modelo_036") or {}
+        lines.append(f"- verification_status: {modelo_036.get('verification_status', 'unverified')}")
+        for item in modelo_036.get("obligations") or []:
+            lines.append(f"- Obligación: {item}")
         lines.append("")
         lines.append("## Lista de revisión humana")
         for item in output.get("review_checklist") or []:

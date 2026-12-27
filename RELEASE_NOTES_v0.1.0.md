@@ -4,7 +4,7 @@ Estado: borrador. No etiquetar ni publicar hasta revisión humana de las reglas 
 
 ## Qué incluye
 
-Herramienta local Draft-Only para autónomos de servicios en territorio común: libros, modelos trimestrales de Fase 1, demo sintética y paquete de cumplimiento en borrador.
+Herramienta local Draft-Only para autónomos de servicios en territorio común: libros, modelos trimestrales de Fase 1, alta rápida, conciliación bancaria opcional, demo sintética y paquete de cumplimiento en borrador.
 
 ## Qué no incluye
 

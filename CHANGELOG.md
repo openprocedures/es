@@ -7,6 +7,8 @@ Fase 1 para autónomos de servicios en territorio común.
 - Motor determinista Decimal para 303, 130, 111, 115, 347 y 349.
 - Airlock, alias `--client`, sal persistente y rechazo `OUT_OF_SCOPE`.
 - Libros registro CSV/XLSX, demo sintética y `audit_record.json`.
+- Alta rápida, conciliación bancaria local opcional y validación XML estructural.
+- Guías paso a paso FNMT/Cl@ve, CI con Ruff y mypy, insignia de CI.
 - Licencia dual MIT AND Apache-2.0.
 
 Esta nota es un borrador. No se ha creado la etiqueta ni se ha publicado la versión.
