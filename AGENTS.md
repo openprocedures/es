@@ -75,9 +75,9 @@ Si una tarea necesita acceso en vivo a DEHú, agregación PSD2, investigación d
 
 ## 8. Política de idioma
 
-El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está enteramente en español (castellano). No se incluye texto en catalán.
+El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está enteramente en español (castellano). No se incluye texto en catalán, ni en el contenido ni en los nombres de archivos, directorios o identificadores locales.
 
-Se conservan la sintaxis de los lenguajes de programación, los identificadores compartidos de la API del núcleo, los campos de protocolo, los textos de las licencias y el nombre del check de CI `scaffold`.
+Se conservan la sintaxis de los lenguajes de programación, los nombres estándar de archivos del proyecto, los identificadores compartidos de la API del núcleo, los campos de protocolo, los textos de las licencias y el nombre del check de CI `scaffold`.
 
 ## 9. Qué no deben hacer los agentes
 

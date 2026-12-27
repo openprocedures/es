@@ -22,7 +22,7 @@ class DraftPipeline:
         "es.foral.ticketbai",
         "es.tgss.siltra",
         "es.mercantil.200",
-        "es.finques.lph-cccat",
+        "es.fincas.lph-cccat",
     }
 
     @staticmethod

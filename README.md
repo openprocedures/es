@@ -15,10 +15,10 @@ Este repositorio es la implementación de referencia de OpenProcedures para Espa
 
 Si te preocupa la protección de datos o la transparencia de sistemas de IA, abre el directorio [`compliance/`](compliance/):
 
-- `01_registre_activitats_rgpd.md`
-- `02_guia_bones_practiques_empleats.md`
-- `03_annex_transparencia_eu_ai_act.md`
-- `04_politica_draft_only_i_signatura.md`
+- `01_registro_actividades_rgpd.md`
+- `02_guia_buenas_practicas_empleados.md`
+- `03_anexo_transparencia_eu_ai_act.md`
+- `04_politica_draft_only_y_firma.md`
 
 Son **plantillas en borrador**, pendientes de revisión por un profesional cualificado. No constituyen asesoramiento jurídico ni una aprobación de la AEPD u otro organismo.
 
