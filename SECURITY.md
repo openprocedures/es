@@ -1,5 +1,18 @@
 # Política de seguridad
 
+## Privacidad local y datos personales
+
+Este repositorio es **local-first**. Los datos de clientes se tratan en la máquina del despacho. El airlock sustituye identificadores antes de cualquier otro proceso.
+
+**Prohibición explícita:** no subas a incidencias, pull requests, debates, commits ni registros de Actions:
+
+- facturas, tickets o PDF reales;
+- NIF, NIE o CIF reales;
+- IBAN o exportaciones bancarias;
+- sales locales, credenciales o directorios de workspace de clientes.
+
+Si un dato real aparece en un canal público, se trata como incidente de seguridad.
+
 ## Alcance
 
 Esta política cubre el repositorio público OpenProcedures España: el airlock local, el aislamiento de clientes, el rastro de auditoría, el flujo Draft-Only, la documentación, el CI y los ajustes de seguridad de GitHub aplicados al repositorio.
@@ -23,7 +36,7 @@ No envíes datos reales de NIF, NIE, CIF, IBAN, nóminas o facturas.
 
 - Ninguna herramienta presenta trámites ni llama a una administración pública.
 - El airlock se ejecuta en local y no accede a la red.
-- Las rutas de cliente no pueden escapar de `workspace/clients/<hash>/`.
+- Las rutas de cliente no pueden escapar del directorio del cliente activo (`workspace/clients/<alias>/` o el hash legado).
 - La sal local nunca se confirma ni se escribe en los registros de auditoría.
 - Los registros de auditoría omiten identificadores en claro.
 - Las pull requests desde forks se ejecutan con permisos mínimos de workflow y no usan `pull_request_target` para ejecutar código no confiable.
@@ -40,7 +53,7 @@ Este fichero documenta esos ajustes. No los cambia.
 
 - Peticiones para añadir presentación de trámites
 - Peticiones para confirmar una sal real o un workspace real de cliente
-- Hallazgos que dependen solo de la falta de reglas fiscales verificadas en este andamiaje, salvo que también rompan un control de seguridad
+- Hallazgos que dependen solo de reglas fiscales aún marcadas `unverified`, salvo que también rompan un control de seguridad
 
 ## Después de un informe
 

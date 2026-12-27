@@ -1,0 +1,27 @@
+OpenProcedures España
+Copyright de los contribuidores del repositorio openprocedures/es.
+
+Este producto incluye software desarrollado para el repositorio de referencia
+de España de OpenProcedures.
+
+Licencia dual: MIT AND Apache-2.0.
+Textos: LICENSE-MIT y LICENSE-APACHE.
+Resumen: LICENSE.
+
+Marcas: el nombre OpenProcedures y el sello Verified se describen en TRADEMARK.md.
+La licencia del software no concede derechos de marca.
+
+Atribuciones de terceros
+------------------------
+
+En esta versión no se redistribuyen correspondencias IAE/CNAE ni otros conjuntos
+de datos de terceros. Si más adelante se incorporan datos con licencia permisiva
+(por ejemplo CC-BY-4.0), se añadirá aquí la atribución exigida, con fuente, fecha
+y licencia.
+
+Las citas de normas oficiales (BOE, AEAT, Seguridad Social) identifican la fuente
+de las reglas. Esas citas no convierten el texto oficial en contenido de este
+repositorio ni implican respaldo de la Administración.
+
+Este fichero NOTICE forma parte de la distribución Apache 2.0 cuando se incluye.
+Su contenido es informativo y no modifica la licencia.

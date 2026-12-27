@@ -6,7 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        No pegues datos reales de clientes, valores NIF/NIE/CIF, IBAN, nóminas, facturas, sales ni credenciales.
+        **PROHIBIDO subir datos personales o fiscales reales.**
+        **No adjuntes facturas reales, NIF/NIE/CIF, IBAN, teléfonos, correos, direcciones ni exportaciones bancarias.**
         Usa solo ejemplos sintéticos. Las vulnerabilidades de seguridad van en un informe privado, no en este formulario.
   - type: textarea
     id: summary

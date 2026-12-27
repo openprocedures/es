@@ -3,6 +3,11 @@ description: Informa de documentación ausente, poco clara o inexacta.
 title: "[docs]: "
 labels: ["documentation"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        **PROHIBIDO subir datos personales o fiscales reales.**
+        **No adjuntes facturas reales, NIF/NIE/CIF, IBAN ni exportaciones bancarias.**
   - type: input
     id: path
     attributes:
