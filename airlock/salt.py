@@ -79,12 +79,18 @@ class SaltStore:
         salt = str(env.get(SaltStore.ENV_NAME, "")).strip()
         if SaltStore._valid(salt):
             return salt
-        salt = SaltStore._read_keyring()
-        if SaltStore._valid(salt):
-            return salt
         fallback = SaltStore.fallback_path(home)
         salt = SaltStore._read_file(fallback)
         if SaltStore._valid(salt):
+            return salt
+        salt = SaltStore._read_keyring()
+        if SaltStore._valid(salt):
+            # Persist the keyring value to the mode-600 file and read it back.
+            # The local salt is a hashing pepper, not an authentication password.
+            SaltStore._write_file(fallback, salt)
+            restored = SaltStore._read_file(fallback)
+            if SaltStore._valid(restored):
+                return restored
             return salt
         if repo_root is not None:
             legacy = Path(repo_root) / "workspace" / ".local_salt"
@@ -96,6 +102,7 @@ class SaltStore:
                 "falta la sal local; define OPENPROCEDURES_LOCAL_SALT o deja que el motor la genere"
             )
         salt = secrets.token_hex(32)
-        if not SaltStore._write_keyring(salt):
-            SaltStore._write_file(fallback, salt)
-        return salt
+        SaltStore._write_file(fallback, salt)
+        SaltStore._write_keyring(salt)
+        restored = SaltStore._read_file(fallback)
+        return restored if SaltStore._valid(restored) else salt
