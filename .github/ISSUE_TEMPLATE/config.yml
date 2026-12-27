@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/openprocedures/es/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue.
+  - name: Question or discussion
+    url: https://github.com/openprocedures/es/discussions
+    about: Ask a usage question. Do not share real client data.
+  - name: Support guide
+    url: https://github.com/openprocedures/es/blob/main/SUPPORT.md
+    about: See where to ask for help.

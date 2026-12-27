@@ -59,7 +59,8 @@ Usa solo identificadores sintéticos en pruebas. No confirmes la sal ni datos re
 
 - Error de procedimiento, caso límite o documentación: abre una incidencia en este repositorio con datos sintéticos.
 - Problema de seguridad o fuga de datos: sigue [`SECURITY.md`](SECURITY.md) y no publiques el detalle en una incidencia abierta.
-- Conducta y contribuciones: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md) y [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- Conducta, contribuciones y soporte: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) y [`SUPPORT.md`](SUPPORT.md).
+- Este es un proyecto público de código abierto. Las contribuciones se hacen desde un fork y una pull request. No compartas datos reales de clientes.
 
 ## Límite local y protocolo HTTP 422 / 402
 

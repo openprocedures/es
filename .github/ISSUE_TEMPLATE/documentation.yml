@@ -1,0 +1,31 @@
+name: Documentation
+description: Report missing, unclear, or inaccurate documentation.
+title: "[docs]: "
+labels: ["documentation"]
+body:
+  - type: input
+    id: path
+    attributes:
+      label: File path
+      placeholder: README.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or missing?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested correction
+    validations:
+      required: false
+  - type: checkboxes
+    id: nodata
+    attributes:
+      label: Data confirmation
+      options:
+        - label: This report contains no real client data.
+          required: true

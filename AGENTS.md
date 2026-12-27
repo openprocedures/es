@@ -82,3 +82,4 @@ If a task needs live DEHú access, PSD2 aggregation, binding doctrinal research,
 - Mark unverified rules as verified.
 - Treat later-phase placeholders (TicketBAI, SILTRA, Modelo 200, LPH/CCCat) as implemented.
 - Weaken tests or CI checks to obtain a passing run.
+- Share real client data, salts, or credentials in issues, pull requests, discussions, or logs.

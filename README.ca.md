@@ -59,7 +59,8 @@ Fes servir només identificadors sintètics a les proves. No confirmis la sal ni
 
 - Error de procediment, cas límit o documentació: obre una incidència en aquest repositori amb dades sintètiques.
 - Problema de seguretat o fuita de dades: segueix [`SECURITY.md`](SECURITY.md) i no publiquis el detall en una incidència oberta.
-- Conducta i contribucions: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md) i [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+- Conducta, contribucions i suport: [`CONTRIBUTING.md`](CONTRIBUTING.md), [`GOVERNANCE.md`](GOVERNANCE.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) i [`SUPPORT.md`](SUPPORT.md).
+- Aquest és un projecte públic de codi obert. Les contribucions es fan des d'un fork i una pull request. No comparteixis dades reals de clients.
 
 ## Límit local i protocol HTTP 422 / 402
 

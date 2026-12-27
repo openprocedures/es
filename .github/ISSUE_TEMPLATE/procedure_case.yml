@@ -1,0 +1,44 @@
+name: Procedure case
+description: Propose a synthetic edge case or a documentation correction for a procedure.
+title: "[case]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic identifiers only. Do not invent a calculation result if the rules are still unverified.
+  - type: input
+    id: procedure
+    attributes:
+      label: Procedure id
+      placeholder: es.aeat.303
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Case description
+      description: Describe the edge in plain language.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Synthetic input JSON
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: If the expected output is unknown, say so. Do not invent tax math.
+    validations:
+      required: true
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: Data confirmation
+      options:
+        - label: This case uses synthetic or anonymized data only.
+          required: true

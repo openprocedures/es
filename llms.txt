@@ -45,3 +45,5 @@ Later-phase placeholders, not implemented:
 - normative/: unverified registry and non-networking checker stub.
 - tests/: synthetic fixtures and automated checks.
 - LICENSE, LICENSE-MIT, LICENSE-APACHE: dual license MIT AND Apache-2.0.
+- CONTRIBUTING.md, GOVERNANCE.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md: public collaboration, review, and support rules.
+- .github/: issue forms, pull request template, CODEOWNERS, Dependabot, and CI.
