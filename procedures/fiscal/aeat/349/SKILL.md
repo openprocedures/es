@@ -1,14 +1,14 @@
 # SKILL.md — es.aeat.349
 
-Load only this folder plus the repository root contract.
+Carga solo esta carpeta y el contrato raíz del repositorio.
 
-1. Obey `AGENTS.md`: Draft-Only first, airlock first, client isolation, audit trail.
-2. Read `rules.yaml`. Status is `scaffold` and `rules_verified` is false. Halt calculations.
-3. Sanitize input with `airlock/sanitizer.py`.
-4. Validate the anonymized input against `input.schema.json`.
-5. Assemble a local draft. Do not invent rates, thresholds, deadlines, or BOE identifiers.
-6. Validate the output against `output.schema.json`, including the audit block.
-7. Write the draft only under the active client directory and append `audit_log.jsonl`.
-8. Show the human-review checklist and stop.
+1. Obedece `AGENTS.md`: Draft-Only primero, airlock primero, aislamiento de clientes y rastro de auditoría.
+2. Lee `rules.yaml`. El estado es `scaffold` y `rules_verified` es falso. Detén los cálculos.
+3. Sanitiza la entrada con `airlock/sanitizer.py`.
+4. Valida la entrada anonimizada contra `input.schema.json`.
+5. Monta un borrador local. No inventes tipos, umbrales, plazos ni identificadores BOE.
+6. Valida la salida contra `output.schema.json`, incluido el bloque de auditoría.
+7. Escribe el borrador solo bajo el directorio del cliente activo y añade `audit_log.jsonl`.
+8. Muestra la lista de revisión humana y detente.
 
-This procedure cannot submit a filing.
+Este procedimiento no puede presentar un trámite.

@@ -1,85 +1,91 @@
 # AGENTS.md — OpenProcedures España
 
-## 1. First directive: Draft-Only
+## 1. Primera directiva: Draft-Only
 
-All operations in this repository are limited to reading, validating, and generating local drafts, import files, and supporting reports for human review.
+Todas las operaciones de este repositorio se limitan a leer, validar y generar borradores locales, ficheros de importación e informes de apoyo para revisión humana.
 
-This repository has no technical capability to submit tax returns, census filings, labour filings, or any other irreversible action to AEAT, TGSS, the Commercial Registry, DEHú, or any other public administration. Electronic filing, digital-certificate use, and official presentation remain exclusively with the licensed human professional.
+Este repositorio no tiene capacidad técnica para presentar declaraciones, altas censales, trámites laborales ni ninguna otra acción irreversible ante la AEAT, la TGSS, el Registro Mercantil, DEHú u otra administración pública. La presentación electrónica, el certificado digital y la presentación oficial corresponden exclusivamente al profesional habilitado.
 
-If a requested action would submit, sign, pay, notify, or otherwise change an official record, halt and return a structured refusal. Do not invent a submission path.
+Si una acción pedida presentaría, firmaría, pagaría, notificaría o modificaría un registro oficial, detente y devuelve un rechazo estructurado. No inventes una vía de presentación.
 
-## 2. Airlock first
+## 2. Airlock primero
 
-Never read raw client files from the firm filesystem into model context.
+Nunca leas ficheros reales de clientes del sistema de ficheros del despacho hacia el contexto de un modelo.
 
-All ingestion of invoices, ledgers, payrolls, ERP exports, and free text must pass through the local airlock (`airlock/sanitizer.py`, patterns in `airlock/patterns_es.yaml`) before any content can reach a language model or leave the machine.
+Toda ingestión de facturas, libros, nóminas, exportaciones de ERP y texto libre debe pasar por el airlock local (`airlock/sanitizer.py`, patrones en `airlock/patterns_es.yaml`) antes de que cualquier contenido llegue a un modelo de lenguaje o salga de la máquina.
 
-- The airlock runs locally and performs no network access.
-- Tax identifiers (NIF, NIE, CIF), Spanish IBANs, emails, phones, and other configured personal-data patterns are replaced with referential tokens.
-- The local salt is never committed, never logged, and never placed in drafts, audit records, or model context.
+- El airlock se ejecuta en local y no accede a la red.
+- Los identificadores fiscales (NIF, NIE, CIF), IBAN españoles, correos, teléfonos y otros patrones configurados de datos personales se sustituyen por tokens referenciales.
+- La sal local nunca se confirma en git, nunca se registra y nunca se coloca en borradores, auditoría ni contexto de un modelo.
 
-## 3. Client isolation
+## 3. Aislamiento de clientes
 
-Client workspaces live only at `workspace/clients/<sha256_nif>/`, where the directory name is `sha256(normalized_identifier + local_salt)`. NIE and CIF follow the same scheme when they identify the client.
+Los espacios de trabajo de clientes viven solo en `workspace/clients/<sha256_nif>/`, donde el nombre del directorio es `sha256(normalized_identifier + local_salt)`. NIE y CIF siguen el mismo esquema cuando identifican al cliente.
 
-- The only writable client area is the active client's directory.
-- Refuse reads and writes that escape that directory, including `..` segments and symlink escapes.
-- Do not open another client's workspace during the same session.
-- `workspace/` client data is local and git-ignored.
+- La única zona escribible de cliente es el directorio del cliente activo.
+- Rechaza lecturas y escrituras que escapen de ese directorio, incluidos segmentos `..` y escapes por enlace simbólico.
+- No abras el espacio de trabajo de otro cliente en la misma sesión.
+- Los datos de cliente de `workspace/` son locales y están ignorados por git.
 
-## 4. Normative freshness
+## 4. Frescura normativa
 
-Before any procedure work, read `manifest.json` and the procedure `rules.yaml`.
+Antes de cualquier trabajo de procedimiento, lee `manifest.json` y el `rules.yaml` del procedimiento.
 
-Halt and emit a structured warning when any of the following is true:
+Detente y emite un aviso estructurado cuando ocurra cualquiera de estas condiciones:
 
-- `normative_status.last_verified_boe_id`, `normative_version`, `effective_from`, or `effective_to` is `null` or marked unverified.
-- The transaction date falls outside a verified validity window.
-- The procedure `status` is `scaffold` or `placeholder`.
-- `rules.yaml` declares that rules are not verified.
-- `liability_backed` is `false` and the caller asked for insured or binding output.
+- `normative_status.last_verified_boe_id`, `normative_version`, `effective_from` o `effective_to` es `null` o está marcado como no verificado.
+- La fecha de la operación queda fuera de una ventana de validez verificada.
+- El `status` del procedimiento es `scaffold` o `placeholder`.
+- `rules.yaml` declara que las reglas no están verificadas.
+- `liability_backed` es `false` y quien llama pidió una salida asegurada o vinculante.
 
-Do not invent tax rates, thresholds, deadlines, BOE identifiers, or normative versions. Do not treat scaffold schemas as verified calculation engines.
+No inventes tipos, umbrales, plazos, identificadores BOE ni versiones normativas. No trates los esquemas de andamiaje como motores de cálculo verificados.
 
-## 5. Mandatory audit trail
+## 5. Rastro de auditoría obligatorio
 
-A procedure run is incomplete unless the output contains the traceability block required by `output.schema.json`:
+Una ejecución de procedimiento está incompleta si la salida no contiene el bloque de trazabilidad exigido por `output.schema.json`:
 
-- `input_hash` — SHA-256 of the anonymized input
+- `input_hash`: SHA-256 de la entrada anonimizada
 - `rules_version`
 - `output_hash`
 - `verification_timestamp`
-- `human_review_checklist` — 3 to 5 points the advisor must review before approving the draft
+- `human_review_checklist`: de 3 a 5 puntos que el asesor debe revisar antes de aprobar el borrador
 
-Append the same event to `workspace/clients/<sha256_nif>/audit_log.jsonl`. Audit records must not contain raw identifiers or the local salt.
+Añade el mismo evento a `workspace/clients/<sha256_nif>/audit_log.jsonl`. Los registros de auditoría no deben contener identificadores en claro ni la sal local.
 
-## 6. Local OSS versus HTTP 402
+## 6. Código abierto local frente a HTTP 402
 
-Local open-source work in this repository is unauthenticated, draft-only, and runs on the firm's machine: airlock sanitization, schema validation, workspace isolation, audit trails, and scaffold draft assembly.
+El trabajo local de código abierto de este repositorio es sin autenticación, Draft-Only y se ejecuta en la máquina del despacho: anonimización del airlock, validación de esquemas, aislamiento de clientes, rastros de auditoría y montaje de borradores de andamiaje.
 
-Any HTTP 402 / x402 / MPP call is outside local execution. Before such a call, the protocol requires an HTTP 422 preflight that simulates cost, scope, and requirements so a human or budget policy can approve or refuse it. This repository does not implement those remote services and must not call them from airlock or procedure code.
+Cualquier llamada HTTP 402 / x402 / MPP queda fuera de la ejecución local. Antes de esa llamada, el protocolo exige un preflight HTTP 422 que simule coste, alcance y requisitos para que una persona o una política de presupuesto la apruebe o la rechace. Este repositorio no implementa esos servicios remotos y el código del airlock o de los procedimientos no debe llamarlos.
 
-If a task needs live DEHú access, PSD2 aggregation, binding doctrinal research, an insured oracle, or a human-node handoff, stop locally, prepare a dossier, and report that the step is outside this repository's draft-only local boundary.
+Si una tarea necesita acceso en vivo a DEHú, agregación PSD2, investigación doctrinal vinculante, un oráculo asegurado o un traspaso a un nodo humano, detente en local, prepara un expediente e informa de que el paso queda fuera del límite local Draft-Only de este repositorio.
 
-## 7. Execution protocol
+## 7. Protocolo de ejecución
 
-1. Load this file, `SKILL.md`, `manifest.json`, and the target procedure folder only.
-2. Confirm `execution_mode` is `DRAFT_ONLY` and `airlock_required` is `true`.
-3. Load the local salt from the environment or the git-ignored salt file. Abort if it is missing.
-4. Sanitize every client payload with the airlock.
-5. Resolve the client workspace from the sanitized or locally hashed identifier and confine all paths to that directory.
-6. Check normative freshness. If unverified, halt calculations and continue only with an explicitly unverified scaffold draft when the caller requested scaffold assembly.
-7. Validate input against `input.schema.json`.
-8. Produce a local draft that conforms to `output.schema.json`, including the audit block.
-9. Append the audit event. Present the human-review checklist. Stop.
+1. Carga este fichero, `SKILL.md`, `manifest.json` y solo la carpeta del procedimiento objetivo.
+2. Confirma que `execution_mode` es `DRAFT_ONLY` y que `airlock_required` es `true`.
+3. Carga la sal local desde el entorno o el fichero de sal ignorado por git. Aborta si falta.
+4. Sanitiza cada carga de cliente con el airlock.
+5. Resuelve el espacio de trabajo del cliente a partir del identificador sanitizado o hasheado en local y confina todas las rutas a ese directorio.
+6. Comprueba la frescura normativa. Si no está verificada, detén los cálculos y continúa solo con un borrador de andamiaje explícitamente no verificado cuando se haya pedido el montaje de andamiaje.
+7. Valida la entrada contra `input.schema.json`.
+8. Produce un borrador local conforme a `output.schema.json`, incluido el bloque de auditoría.
+9. Añade el evento de auditoría. Presenta la lista de revisión humana. Detente.
 
-## 8. What agents must not do
+## 8. Política de idioma
 
-- Submit filings or call administration APIs.
-- Bypass the airlock.
-- Write outside the active client directory.
-- Log or commit the salt or raw NIF/NIE/CIF values.
-- Mark unverified rules as verified.
-- Treat later-phase placeholders (TicketBAI, SILTRA, Modelo 200, LPH/CCCat) as implemented.
-- Weaken tests or CI checks to obtain a passing run.
-- Share real client data, salts, or credentials in issues, pull requests, discussions, or logs.
+El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está enteramente en español (castellano). No se incluye texto en catalán.
+
+Se conservan la sintaxis de los lenguajes de programación, los identificadores compartidos de la API del núcleo, los campos de protocolo, los textos de las licencias y el nombre del check de CI `scaffold`.
+
+## 9. Qué no deben hacer los agentes
+
+- Presentar trámites o llamar a APIs de administraciones.
+- Saltar el airlock.
+- Escribir fuera del directorio del cliente activo.
+- Registrar o confirmar la sal o valores reales de NIF/NIE/CIF.
+- Marcar como verificadas reglas que no lo están.
+- Tratar como implementados los marcadores de fase posterior (TicketBAI, SILTRA, Modelo 200, LPH/CCCat).
+- Debilitar tests o checks de CI para obtener un resultado positivo.
+- Compartir datos reales de clientes, sales o credenciales en incidencias, pull requests, debates o registros.

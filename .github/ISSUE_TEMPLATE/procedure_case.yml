@@ -1,44 +1,44 @@
-name: Procedure case
-description: Propose a synthetic edge case or a documentation correction for a procedure.
-title: "[case]: "
+name: Caso de procedimiento
+description: Propón un caso límite sintético o una corrección de documentación de un procedimiento.
+title: "[caso]: "
 labels: ["documentation"]
 body:
   - type: markdown
     attributes:
       value: |
-        Use synthetic identifiers only. Do not invent a calculation result if the rules are still unverified.
+        Usa solo identificadores sintéticos. No inventes un resultado de cálculo si las reglas siguen sin verificar.
   - type: input
     id: procedure
     attributes:
-      label: Procedure id
+      label: Identificador del procedimiento
       placeholder: es.aeat.303
     validations:
       required: true
   - type: textarea
     id: description
     attributes:
-      label: Case description
-      description: Describe the edge in plain language.
+      label: Descripción del caso
+      description: Describe el caso límite en lenguaje llano.
     validations:
       required: true
   - type: textarea
     id: input
     attributes:
-      label: Synthetic input JSON
+      label: JSON de entrada sintético
       render: json
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected result
-      description: If the expected output is unknown, say so. Do not invent tax math.
+      label: Resultado esperado
+      description: Si no se conoce la salida esperada, dilo. No inventes cálculo fiscal.
     validations:
       required: true
   - type: checkboxes
     id: synthetic
     attributes:
-      label: Data confirmation
+      label: Confirmación de datos
       options:
-        - label: This case uses synthetic or anonymized data only.
+        - label: Este caso usa solo datos sintéticos o anonimizados.
           required: true

@@ -1,1 +1,1 @@
-"""Normative registry package."""
+"""Paquete del registro normativo."""

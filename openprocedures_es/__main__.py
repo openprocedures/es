@@ -1,4 +1,4 @@
-"""CLI for the local draft-only scaffold flow."""
+"""CLI del flujo local de andamiaje Draft-Only."""
 
 from __future__ import annotations
 
@@ -12,20 +12,20 @@ from airlock.workspace import ClientWorkspace
 
 
 class ScaffoldCli:
-    """Command-line entry point with static actions only."""
+    """Punto de entrada de línea de órdenes con acciones estáticas únicamente."""
 
     @staticmethod
     def build_parser() -> argparse.ArgumentParser:
         parser = argparse.ArgumentParser(
-            description="Assemble a local draft-only OpenProcedures España scaffold draft."
+            description="Monta un borrador local Draft-Only del andamiaje de OpenProcedures España."
         )
-        parser.add_argument("--procedure", required=True, help="Procedure id, for example es.aeat.303")
-        parser.add_argument("--identifier", required=True, help="Client NIF, NIE, or CIF")
-        parser.add_argument("--input", required=True, help="Path to a JSON input file")
+        parser.add_argument("--procedure", required=True, help="Identificador del procedimiento, por ejemplo es.aeat.303")
+        parser.add_argument("--identifier", required=True, help="NIF, NIE o CIF del cliente")
+        parser.add_argument("--input", required=True, help="Ruta a un fichero JSON de entrada")
         parser.add_argument(
             "--repo-root",
             default=str(Path(__file__).resolve().parents[1]),
-            help="Repository root",
+            help="Raíz del repositorio",
         )
         return parser
 

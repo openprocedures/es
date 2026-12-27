@@ -15,15 +15,15 @@ class TestOssCollaboration:
         support = (REPO / "SUPPORT.md").read_text(encoding="utf-8")
         conduct = (REPO / "CODE_OF_CONDUCT.md").read_text(encoding="utf-8")
 
-        assert "Fork" in contributing or "fork" in contributing
-        assert "AI-assisted" in contributing
-        assert "real client data" in contributing
-        assert "Decision-making" in governance
-        assert "Releases and versioning" in governance
+        assert "fork" in contributing.lower()
+        assert "asistidas por IA" in contributing or "asistente" in contributing.lower()
+        assert "datos reales de clientes" in contributing
+        assert "Toma de decisiones" in governance
+        assert "Publicaciones y versionado" in governance
         assert "scaffold" in governance
-        assert "private vulnerability reporting" in security.lower() or "Private vulnerability reporting" in security
-        assert "Discussions" in support
-        assert "real client data" in conduct or "real personal or tax data" in conduct
+        assert "informes privados de vulnerabilidades" in security.lower()
+        assert "Discussions" in support or "Debates" in support
+        assert "datos reales de clientes" in conduct or "datos personales o fiscales reales" in conduct
 
     def test_ci_workflow_keeps_required_check_and_hardens_permissions(self) -> None:
         workflow = (REPO / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8")

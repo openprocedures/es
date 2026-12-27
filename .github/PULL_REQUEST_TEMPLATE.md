@@ -1,22 +1,23 @@
-## Summary
+## Resumen
 
-Describe the change and why it is needed.
+Describe el cambio y por qué hace falta.
 
-## Checklist
+## Lista de comprobación
 
-- [ ] I used a fork and this pull request targets `main`.
-- [ ] I did not include real client data, salts, credentials, or workspace files.
-- [ ] Draft-only behavior is unchanged: nothing submits filings or calls an administration.
-- [ ] Airlock, client isolation, and audit requirements still hold, or this change does not touch them.
-- [ ] I did not invent verified tax rules, rates, deadlines, or BOE identifiers.
-- [ ] Tests were added or updated, and `python3 -m pytest` passes locally.
-- [ ] Documentation stays consistent with the code and the dual license.
-- [ ] If an AI assistant wrote a substantial part of this change, I reviewed it and said so below.
+- [ ] He usado un fork y esta pull request apunta a `main`.
+- [ ] No he incluido datos reales de clientes, sales, credenciales ni ficheros de workspace.
+- [ ] El comportamiento Draft-Only no cambia: nada presenta trámites ni llama a una administración.
+- [ ] El airlock, el aislamiento de clientes y los requisitos de auditoría se mantienen, o este cambio no los toca.
+- [ ] No he inventado reglas fiscales, tipos, plazos ni identificadores BOE verificados.
+- [ ] Los tests se han añadido o actualizado, y `python3 -m pytest` pasa en local.
+- [ ] La documentación sigue coherente con el código y la licencia dual.
+- [ ] El texto de esta contribución está en español (castellano) y no incluye catalán.
+- [ ] Si un asistente de IA escribió una parte sustancial de este cambio, lo he revisado y lo indico abajo.
 
-## AI assistance
+## Asistencia de IA
 
-State whether an AI assistant was used, and what you reviewed.
+Indica si se usó un asistente de IA y qué revisaste.
 
-## Related issue
+## Incidencia relacionada
 
 Closes #

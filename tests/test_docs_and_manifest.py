@@ -15,7 +15,6 @@ REQUIRED_DOCS = [
     "LICENSE-APACHE",
     "README.md",
     "README.es.md",
-    "README.ca.md",
     "CONTRIBUTING.md",
     "GOVERNANCE.md",
     "SECURITY.md",
@@ -92,12 +91,12 @@ class TestDocsAndManifest:
         mit = (REPO / "LICENSE-MIT").read_text(encoding="utf-8")
         apache = (REPO / "LICENSE-APACHE").read_text(encoding="utf-8")
         assert "MIT AND Apache-2.0" in license_text
-        assert "choose either license" in license_text
+        assert "puede elegir cualquiera de las dos licencias" in license_text
         assert "Permission is hereby granted, free of charge" in mit
         assert "Apache License" in apache
         assert "Version 2.0, January 2004" in apache
         assert "END OF TERMS AND CONDITIONS" in apache
-        for readme in ("README.md", "README.es.md", "README.ca.md"):
+        for readme in ("README.md", "README.es.md"):
             content = (REPO / readme).read_text(encoding="utf-8")
             assert "MIT AND Apache-2.0" in content
 

@@ -1,11 +1,11 @@
 {
   "procedure_id": "es.aeat.130",
   "period": "SYNTHETIC-PERIOD",
-  "notes": "Synthetic scaffold example. No real client data.",
+  "notes": "Ejemplo sintético de andamiaje. Sin datos reales de clientes.",
   "records": [
     {
-      "label": "synthetic-record-1",
-      "detail": "Example line for schema validation only."
+      "label": "registro-sintetico-1",
+      "detail": "Línea de ejemplo solo para validar el esquema."
     }
   ]
 }

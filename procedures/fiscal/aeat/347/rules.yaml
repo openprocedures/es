@@ -9,4 +9,4 @@ human_review_checklist:
 - Comprobar que los terceros aparecen solo como tokens o datos sintéticos.
 - No aplicar umbrales inventados ni tratar el borrador como declaración verificada.
 - Completar la revisión humana.
-notes: No verified tax rules are declared in this scaffold.
+notes: Este andamiaje no declara reglas fiscales verificadas.

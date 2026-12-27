@@ -1,86 +1,86 @@
-# Governance
+# Gobernanza
 
-This document describes technical maintainership, review, releases, and the GitHub protections already applied to `openprocedures/es`. It does not describe commercial programs.
+Este documento describe el mantenimiento técnico, la revisión, las publicaciones y las protecciones de GitHub ya aplicadas a `openprocedures/es`. No describe programas comerciales.
 
-## Purpose
+## Propósito
 
-The repository is the public Spain reference scaffold for OpenProcedures. Maintainers keep the layout, safety contract, documentation, and tests consistent with the country-repository architecture.
+El repositorio es el andamiaje público de referencia de España para OpenProcedures. Los mantenedores mantienen el diseño, el contrato de seguridad, la documentación y los tests coherentes con la arquitectura de repositorio de país.
 
 ## Roles
 
-- **Maintainers** triage issues, review pull requests, merge changes that meet the rules, keep CI meaningful, and decide when a procedure may leave `scaffold` or `placeholder` status. The current code owner is `@acrespillo`, as recorded in `.github/CODEOWNERS`.
-- **Reviewers** check draft-only behavior, airlock coverage, client isolation, audit fields, license completeness, and the absence of invented verified rules.
-- **Contributors** propose documentation, synthetic cases, code, and tests from a fork.
+- **Mantenedores**: clasifican incidencias, revisan pull requests, fusionan cambios que cumplen las reglas, mantienen el CI significativo y deciden cuándo un procedimiento puede dejar el estado `scaffold` o `placeholder`. El propietario de código actual es `@acrespillo`, según `.github/CODEOWNERS`.
+- **Revisores**: comprueban el comportamiento Draft-Only, la cobertura del airlock, el aislamiento de clientes, los campos de auditoría, la integridad de las licencias y la ausencia de reglas verificadas inventadas.
+- **Contribuidores**: proponen documentación, casos sintéticos, código y tests desde un fork.
 
-## Decision-making
+## Toma de decisiones
 
-- Technical changes land through pull requests to `main`.
-- Safety regressions are rejected even if a feature appears convenient.
-- Normative metadata stays `null` or explicitly unverified until a recorded verification exists.
-- `liability_backed` remains `false` in this open repository.
-- Placeholder procedures stay unimplemented until a later phase adds real, reviewed rules.
-- Documentation and both full license texts must remain complete.
-- If maintainers disagree, the change stays unmerged until the safety and accuracy questions are resolved in the pull request or a linked issue.
-- Conduct issues follow `CODE_OF_CONDUCT.md`. Security issues follow `SECURITY.md`.
+- Los cambios técnicos entran mediante pull requests a `main`.
+- Las regresiones de seguridad se rechazan aunque una función parezca conveniente.
+- Los metadatos normativos siguen en `null` o explícitamente no verificados hasta que exista una verificación registrada.
+- `liability_backed` permanece en `false` en este repositorio abierto.
+- Los procedimientos marcador siguen sin implementar hasta que una fase posterior añada reglas reales y revisadas.
+- La documentación y ambos textos completos de licencia deben seguir completos.
+- Si los mantenedores discrepan, el cambio no se fusiona hasta resolver en la pull request o en una incidencia enlazada las cuestiones de seguridad y exactitud.
+- Los problemas de conducta siguen `CODE_OF_CONDUCT.md`. Los problemas de seguridad siguen `SECURITY.md`.
 
-## Review and merge rules
+## Reglas de revisión y fusión
 
-1. Open or reference an issue that describes the technical change.
-2. Submit a pull request from a fork or a branch.
-3. The required CI check `scaffold` must pass.
-4. Review conversations must be resolved.
-5. A maintainer review is recorded before merge.
-6. Do not merge failing checks by weakening them.
-7. Do not force-push or delete `main`.
+1. Abre o referencia una incidencia que describa el cambio técnico.
+2. Envía una pull request desde un fork o una rama.
+3. El check de CI obligatorio `scaffold` debe pasar.
+4. Las conversaciones de revisión deben estar resueltas.
+5. Queda registrada la revisión de un mantenedor antes de fusionar.
+6. No fusiones checks fallidos debilitándolos.
+7. No hagas force-push ni borres `main`.
 
-## Releases and versioning
+## Publicaciones y versionado
 
-This repository is still a scaffold. There is no published release yet.
+Este repositorio sigue siendo un andamiaje. Aún no hay una publicación.
 
-When releases begin:
+Cuando empiecen las publicaciones:
 
-- Use annotated Git tags of the form `vMAJOR.MINOR.PATCH`.
-- `MAJOR` changes when a documented contract breaks, such as `manifest.json`, schemas, or the draft-only safety contract.
-- `MINOR` changes when a procedure, adapter, or documented capability is added without breaking that contract.
-- `PATCH` changes for fixes that do not change the contract.
-- A release note must state whether procedures remain `scaffold` or `placeholder`, and must not claim verified tax rules unless that verification is recorded.
-- Tags are created from `main` after CI and review. Releases do not submit filings.
+- Usa etiquetas Git anotadas de la forma `vMAJOR.MINOR.PATCH`.
+- `MAJOR` cambia cuando se rompe un contrato documentado, como `manifest.json`, los esquemas o el contrato de seguridad Draft-Only.
+- `MINOR` cambia cuando se añade un procedimiento, un adaptador o una capacidad documentada sin romper ese contrato.
+- `PATCH` cambia en correcciones que no alteran el contrato.
+- Una nota de publicación debe indicar si los procedimientos siguen en `scaffold` o `placeholder`, y no debe afirmar reglas fiscales verificadas salvo que esa verificación esté registrada.
+- Las etiquetas se crean desde `main` después del CI y la revisión. Las publicaciones no presentan trámites.
 
-## Applied GitHub settings
+## Ajustes de GitHub aplicados
 
-These settings are already configured on the public repository. This pull request documents them and does not change repository settings.
+Estos ajustes ya están configurados en el repositorio público. Esta pull request los documenta y no cambia los ajustes del repositorio.
 
-Confirmed from repository metadata or the security API where the integration could read them:
+Confirmados desde los metadatos del repositorio o la API de seguridad cuando la integración pudo leerlos:
 
-- The repository is public.
-- Discussions are enabled.
-- Secret scanning is enabled.
-- Secret scanning push protection is enabled.
-- Dependabot security updates are enabled.
-- Private vulnerability reporting is enabled.
+- El repositorio es público.
+- Los debates (Discussions) están habilitados.
+- El análisis de secretos está habilitado.
+- La protección de envío del análisis de secretos está habilitada.
+- Las actualizaciones de seguridad de Dependabot están habilitadas.
+- Los informes privados de vulnerabilidades están habilitados.
 
-Configured by the maintainer, as stated on issue #1 (the integration token cannot read branch-protection or Actions-permission APIs):
+Configurados por el mantenedor, según la incidencia #1 (el token de la integración no puede leer las API de protección de rama ni de permisos de Actions):
 
-- `main` requires pull requests.
-- `main` requires passing CI.
-- `main` requires resolved conversations.
-- Protection applies to administrators.
-- Force pushes to `main` are blocked.
-- Deletion of `main` is blocked.
-- Dependabot alerts are enabled.
-- Workflow tokens default to read-only.
-- First-time external contributors' workflow runs require approval.
+- `main` exige pull requests.
+- `main` exige CI en verde.
+- `main` exige conversaciones resueltas.
+- La protección se aplica a los administradores.
+- Los force push a `main` están bloqueados.
+- El borrado de `main` está bloqueado.
+- Las alertas de Dependabot están habilitadas.
+- Los tokens de workflow son de solo lectura por defecto.
+- Las ejecuciones de workflow de contribuidores externos primerizos requieren aprobación.
 
-The required CI check name is `scaffold`. The workflow in `.github/workflows/ci.yml` runs that job on every pull request to `main`.
+El nombre del check de CI obligatorio es `scaffold`. El workflow de `.github/workflows/ci.yml` ejecuta ese trabajo en cada pull request hacia `main`.
 
-## Normative updates
+## Actualizaciones normativas
 
-`normative/boe_registry.json` starts unverified. `normative/scripts/check_boe_updates.py` does not contact official sources. A future verified update must record the source, the date, and the reviewer. Until then, agents halt calculations.
+`normative/boe_registry.json` empieza sin verificar. `normative/scripts/check_boe_updates.py` no contacta fuentes oficiales. Una actualización verificada futura debe registrar la fuente, la fecha y el revisor. Hasta entonces, los agentes detienen los cálculos.
 
-## Security reports
+## Informes de seguridad
 
-Follow `SECURITY.md`. Do not discuss undisclosed vulnerabilities in public issues.
+Sigue `SECURITY.md`. No comentes vulnerabilidades no divulgadas en incidencias públicas.
 
-## License
+## Licencia
 
-Repository materials are dual-licensed under MIT AND Apache-2.0, as stated in `LICENSE`.
+Los materiales del repositorio tienen licencia dual MIT AND Apache-2.0, como indica `LICENSE`.

@@ -1,47 +1,47 @@
-# Security policy
+# Política de seguridad
 
-## Scope
+## Alcance
 
-This policy covers the public OpenProcedures España repository: the local airlock, client isolation, audit trail, draft-only pipeline, documentation, CI, and the GitHub security settings applied to the repository.
+Esta política cubre el repositorio público OpenProcedures España: el airlock local, el aislamiento de clientes, el rastro de auditoría, el flujo Draft-Only, la documentación, el CI y los ajustes de seguridad de GitHub aplicados al repositorio.
 
-## Reporting a vulnerability
+## Cómo informar de una vulnerabilidad
 
-Report security issues privately. Do not open a public issue, discussion, or pull request that includes exploit details, real client data, salts, or credentials.
+Informa de los problemas de seguridad en privado. No abras una incidencia, un debate ni una pull request públicos que incluyan detalles de explotación, datos reales de clientes, sales o credenciales.
 
-Preferred channel: GitHub private vulnerability reporting for `openprocedures/es` is enabled. Use [Report a vulnerability](https://github.com/openprocedures/es/security/advisories/new).
+Canal preferido: los informes privados de vulnerabilidades de `openprocedures/es` están habilitados. Usa [Informar de una vulnerabilidad](https://github.com/openprocedures/es/security/advisories/new).
 
-Include:
+Incluye:
 
-- A description of the issue
-- The affected files or flow
-- Synthetic reproduction steps
-- The impact on draft-only mode, airlock, isolation, salt handling, or audit logs
+- Una descripción del problema
+- Los ficheros o el flujo afectados
+- Pasos de reproducción sintéticos
+- El impacto sobre el modo Draft-Only, el airlock, el aislamiento, el tratamiento de la sal o los registros de auditoría
 
-Do not send real NIF, NIE, CIF, IBAN, payroll, or invoice data.
+No envíes datos reales de NIF, NIE, CIF, IBAN, nóminas o facturas.
 
-## Expected safe behavior
+## Comportamiento seguro esperado
 
-- No tool submits filings or calls a public administration.
-- The airlock runs locally and performs no network access.
-- Client paths cannot escape `workspace/clients/<hash>/`.
-- The local salt is never committed or written to audit logs.
-- Audit records omit raw identifiers.
-- Pull requests from forks run with least-privilege workflow permissions and do not use `pull_request_target` to execute untrusted code.
+- Ninguna herramienta presenta trámites ni llama a una administración pública.
+- El airlock se ejecuta en local y no accede a la red.
+- Las rutas de cliente no pueden escapar de `workspace/clients/<hash>/`.
+- La sal local nunca se confirma ni se escribe en los registros de auditoría.
+- Los registros de auditoría omiten identificadores en claro.
+- Las pull requests desde forks se ejecutan con permisos mínimos de workflow y no usan `pull_request_target` para ejecutar código no confiable.
 
-## Repository security settings
+## Ajustes de seguridad del repositorio
 
-The following are enabled on this public repository: secret scanning, secret scanning push protection, Dependabot alerts and security updates, private vulnerability reporting, and Discussions. Workflow tokens default to read-only. First-time external contributors' workflow runs require approval.
+En este repositorio público están habilitados: análisis de secretos, protección de envío del análisis de secretos, alertas y actualizaciones de seguridad de Dependabot, informes privados de vulnerabilidades y debates (Discussions). Los tokens de workflow son de solo lectura por defecto. Las ejecuciones de workflow de contribuidores externos primerizos requieren aprobación.
 
-`main` requires pull requests, passing CI, and resolved conversations. Those rules apply to administrators. Force pushes and deletion of `main` are blocked.
+`main` exige pull requests, CI en verde y conversaciones resueltas. Esas reglas se aplican a los administradores. Los force push y el borrado de `main` están bloqueados.
 
-This file documents those settings. It does not change them.
+Este fichero documenta esos ajustes. No los cambia.
 
-## Out of scope for public reports
+## Fuera de alcance de los informes públicos
 
-- Requests to add filing submission
-- Requests to commit a real salt or real client workspace
-- Findings that depend only on missing verified tax rules in this scaffold, unless they also break a safety control
+- Peticiones para añadir presentación de trámites
+- Peticiones para confirmar una sal real o un workspace real de cliente
+- Hallazgos que dependen solo de la falta de reglas fiscales verificadas en este andamiaje, salvo que también rompan un control de seguridad
 
-## After a report
+## Después de un informe
 
-Maintainers acknowledge the report, reproduce it with synthetic data, and fix the safety control. Tests are added or strengthened. Checks are not weakened to hide a failure.
+Los mantenedores acusan recibo, reproducen el problema con datos sintéticos y corrigen el control de seguridad. Se añaden o refuerzan tests. No se debilitan checks para ocultar un fallo.

@@ -32,7 +32,7 @@ El airlock busca patrones configurados y los cambia por tokens:
 - IBAN español
 - Correos electrónicos
 - Teléfonos españoles
-- Líneas de dirección con prefijos habituales (Calle, Carrer, Avenida, y otros de `patterns_es.yaml`)
+- Líneas de dirección con prefijos habituales (Calle, Avenida, Plaza, y otros de `patterns_es.yaml`)
 
 Si un documento trae datos personales con un formato no cubierto, el personal debe detenerse y avisar al responsable. No debe pegar el texto en un modelo externo.
 

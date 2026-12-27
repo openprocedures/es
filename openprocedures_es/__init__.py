@@ -1,4 +1,4 @@
-"""OpenProcedures España scaffold package."""
+"""Paquete de andamiaje de OpenProcedures España."""
 
 from airlock.pipeline import DraftPipeline
 

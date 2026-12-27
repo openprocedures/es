@@ -1,1 +1,1 @@
-"""Normative maintenance scripts."""
+"""Scripts de mantenimiento normativo."""

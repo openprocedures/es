@@ -1,22 +1,26 @@
-OpenProcedures España — dual license (MIT AND Apache-2.0)
+OpenProcedures España — licencia dual (MIT AND Apache-2.0)
 
-This repository is dual-licensed under the MIT License and the Apache License,
-Version 2.0. A recipient may choose either license.
+Este repositorio tiene licencia dual: la licencia MIT y la licencia Apache,
+versión 2.0. Quien lo reciba puede elegir cualquiera de las dos licencias.
 
-SPDX identifier: MIT AND Apache-2.0
+Identificador SPDX: MIT AND Apache-2.0
 
-The complete license texts are provided in this repository:
+Los textos completos de las licencias están en este repositorio:
 
-- MIT License: LICENSE-MIT
-- Apache License, Version 2.0: LICENSE-APACHE
+- Licencia MIT: LICENSE-MIT
+- Licencia Apache, versión 2.0: LICENSE-APACHE
 
-You may use, copy, modify, and distribute this repository under the terms of
-the MIT License as set out in LICENSE-MIT, or under the terms of the Apache
-License, Version 2.0 as set out in LICENSE-APACHE. You do not need to comply
-with both licenses at once; choose the one that fits your use.
+Puedes usar, copiar, modificar y distribuir este repositorio según los términos
+de la licencia MIT recogidos en LICENSE-MIT, o según los términos de la
+licencia Apache, versión 2.0, recogidos en LICENSE-APACHE. No hace falta
+cumplir ambas licencias a la vez; elige la que encaje con tu uso.
 
-The Apache License 2.0 text in LICENSE-APACHE is the full license text
-previously published as LICENSE in this repository. It is unchanged.
+El texto de la licencia Apache 2.0 en LICENSE-APACHE es el texto completo
+publicado antes como LICENSE en este repositorio. No se ha modificado.
 
-Neither license grants trademark rights except as stated in the chosen license.
-The software is provided without warranty, as stated in the chosen license.
+Los textos de LICENSE-MIT y LICENSE-APACHE se conservan en su redacción
+original para no alterar las licencias.
+
+Ninguna de las dos licencias concede derechos de marca salvo lo que indique
+la licencia elegida. El software se ofrece sin garantía, según indique la
+licencia elegida.

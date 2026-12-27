@@ -1,47 +1,47 @@
-name: Bug report
-description: Report a defect in the scaffold, airlock, isolation, audit trail, docs, or CI.
-title: "[bug]: "
+name: Informe de error
+description: Informa de un defecto en el andamiaje, el airlock, el aislamiento, la auditoría, la documentación o el CI.
+title: "[error]: "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Do not paste real client data, NIF/NIE/CIF values, IBANs, payrolls, invoices, salts, or credentials.
-        Use synthetic examples only. Security vulnerabilities belong in a private report, not this form.
+        No pegues datos reales de clientes, valores NIF/NIE/CIF, IBAN, nóminas, facturas, sales ni credenciales.
+        Usa solo ejemplos sintéticos. Las vulnerabilidades de seguridad van en un informe privado, no en este formulario.
   - type: textarea
     id: summary
     attributes:
-      label: Summary
-      description: What failed, and what did you expect?
+      label: Resumen
+      description: ¿Qué falló y qué esperabas?
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: Synthetic reproduction
-      description: Steps and synthetic inputs only.
+      label: Reproducción sintética
+      description: Pasos y entradas sintéticas únicamente.
     validations:
       required: true
   - type: dropdown
     id: area
     attributes:
-      label: Area
+      label: Área
       options:
         - Airlock
-        - Client isolation
-        - Audit trail
-        - Procedure scaffold
-        - Documentation
+        - Aislamiento de clientes
+        - Rastro de auditoría
+        - Andamiaje de procedimiento
+        - Documentación
         - CI
-        - Other
+        - Otra
     validations:
       required: true
   - type: checkboxes
     id: safety
     attributes:
-      label: Safety confirmation
+      label: Confirmación de seguridad
       options:
-        - label: This report contains no real client data, salts, or credentials.
+        - label: Este informe no contiene datos reales de clientes, sales ni credenciales.
           required: true
-        - label: This is not a private security vulnerability report.
+        - label: Esto no es un informe privado de vulnerabilidad de seguridad.
           required: true

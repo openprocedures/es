@@ -1,15 +1,15 @@
 {
   "procedure_id": "es.aeat.303",
   "status": "scaffold",
-  "notes": "Synthetic edge-case fixture. Prorrata rules are not implemented or verified.",
+  "notes": "Fixture sintético de caso límite. Las reglas de prorrata no están implementadas ni verificadas.",
   "input": {
     "procedure_id": "es.aeat.303",
     "period": "SYNTHETIC-PERIOD",
-    "notes": "Placeholder case for a future prorrata scenario.",
+    "notes": "Caso marcador para un escenario futuro de prorrata.",
     "records": [
       {
         "label": "synthetic-prorrata-case",
-        "detail": "No calculation expected."
+        "detail": "No se espera ningún cálculo."
       }
     ]
   }

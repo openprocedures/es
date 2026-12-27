@@ -15,7 +15,7 @@ La sal no se incluye en el repositorio. Cárguela de una de estas fuentes:
 1. Variable de entorno `OPENPROCEDURES_LOCAL_SALT`
 2. Fichero local `workspace/.local_salt` (ignorado por git)
 
-La sal debe tener al menos 16 caracteres. No la registre en logs, borradores, auditoría ni contexto de un modelo.
+La sal debe tener al menos 16 caracteres. No la registre en registros, borradores, auditoría ni contexto de un modelo.
 
 El directorio de cada cliente se nombra `sha256(identificador_normalizado + sal_local)`. NIE y CIF usan el mismo esquema cuando identifican al cliente.
 

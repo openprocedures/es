@@ -1,4 +1,4 @@
-"""Normative freshness checks. Unverified metadata always halts calculations."""
+"""Comprobaciones de frescura normativa. Los metadatos no verificados detienen siempre los cálculos."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from typing import Any
 
 
 class NormativeGuard:
-    """Read manifest normative status and emit structured halt warnings."""
+    """Lee el estado normativo del manifiesto y emite avisos estructurados de parada."""
 
     UNVERIFIED_MARKERS = {None, "", "unverified", "UNVERIFIED"}
 
@@ -38,11 +38,11 @@ class NormativeGuard:
             "last_verified_date",
         ):
             if NormativeGuard.field_unverified(status.get(field)):
-                reasons.append(f"{field} is unverified")
+                reasons.append(f"{field} no está verificado")
         if status.get("liability_backed") is not False:
-            reasons.append("liability_backed must remain false until a verified insured oracle exists")
+            reasons.append("liability_backed debe permanecer en false hasta que exista un oráculo asegurado verificado")
         if procedure_status in {"scaffold", "placeholder"}:
-            reasons.append(f"procedure status is {procedure_status}")
+            reasons.append(f"el estado del procedimiento es {procedure_status}")
         halted = bool(reasons)
         return {
             "ok": not halted,
@@ -51,9 +51,9 @@ class NormativeGuard:
             "reasons": reasons,
             "liability_backed": False,
             "message": (
-                "Normative metadata is unverified or the procedure is scaffold-only. "
-                "Calculations are halted. Only an explicitly unverified local draft may be assembled."
+                "Los metadatos normativos no están verificados o el procedimiento es solo andamiaje. "
+                "Los cálculos se detienen. Solo puede montarse un borrador local explícitamente no verificado."
                 if halted
-                else "Normative metadata is inside a verified window."
+                else "Los metadatos normativos están dentro de una ventana verificada."
             ),
         }

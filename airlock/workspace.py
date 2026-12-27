@@ -1,4 +1,4 @@
-"""Client workspace isolation using salted identifier hashes."""
+"""Aislamiento del espacio de trabajo del cliente mediante hashes de identificador con sal."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 
 class ClientWorkspace:
-    """Derive and confine per-client directories."""
+    """Deriva y confina los directorios de cada cliente."""
 
     IDENTIFIER_RE = re.compile(
         r"^(?:"
@@ -46,8 +46,8 @@ class ClientWorkspace:
                 salt = salt_path.read_text(encoding="utf-8").strip()
         if len(salt) < 16:
             raise ValueError(
-                "local salt is missing or shorter than 16 characters; "
-                "set OPENPROCEDURES_LOCAL_SALT or workspace/.local_salt"
+                "falta la sal local o tiene menos de 16 caracteres; "
+                "define OPENPROCEDURES_LOCAL_SALT o workspace/.local_salt"
             )
         return salt
 
@@ -55,9 +55,9 @@ class ClientWorkspace:
     def client_hash(identifier: str, salt: str) -> str:
         normalized = ClientWorkspace.normalize_identifier(identifier)
         if not ClientWorkspace.IDENTIFIER_RE.match(normalized):
-            raise ValueError("identifier must be a synthetic or real NIF, NIE, or CIF format")
+            raise ValueError("el identificador debe tener formato NIF, NIE o CIF sintético o real")
         if not salt:
-            raise ValueError("local salt is required")
+            raise ValueError("hace falta la sal local")
         material = f"{normalized}{salt}".encode("utf-8")
         return hashlib.sha256(material).hexdigest()
 
@@ -84,7 +84,7 @@ class ClientWorkspace:
             resolved.relative_to(base)
         except ValueError as exc:
             raise PermissionError(
-                f"path escapes the active client directory: {candidate}"
+                f"la ruta escapa del directorio del cliente activo: {candidate}"
             ) from exc
         return resolved
 

@@ -1,11 +1,11 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security vulnerability
+  - name: Vulnerabilidad de seguridad
     url: https://github.com/openprocedures/es/security/advisories/new
-    about: Report a vulnerability privately. Do not open a public issue.
-  - name: Question or discussion
+    about: Informa de una vulnerabilidad en privado. No abras una incidencia pública.
+  - name: Pregunta o debate
     url: https://github.com/openprocedures/es/discussions
-    about: Ask a usage question. Do not share real client data.
-  - name: Support guide
+    about: Haz una pregunta de uso. No compartas datos reales de clientes.
+  - name: Guía de soporte
     url: https://github.com/openprocedures/es/blob/main/SUPPORT.md
-    about: See where to ask for help.
+    about: Consulta dónde pedir ayuda.

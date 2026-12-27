@@ -1,49 +1,49 @@
-# SKILL.md — OpenProcedures España root protocol
+# SKILL.md — protocolo raíz de OpenProcedures España
 
-## Purpose
+## Propósito
 
-Use this repository as a local, draft-only workspace for Spanish administrative procedures. The current tree is a scaffold: it sanitizes data, isolates clients, validates schemas, and writes unverified drafts with an audit trail. It does not calculate verified tax, labour, corporate, or homeowners' association results.
+Usa este repositorio como espacio de trabajo local y Draft-Only para procedimientos administrativos españoles. El árbol actual es un andamiaje: sanitiza datos, aísla clientes, valida esquemas y escribe borradores no verificados con rastro de auditoría. No calcula resultados verificados de impuestos, trabajo, sociedades ni comunidades de propietarios.
 
-## Load order
+## Orden de carga
 
-1. Read `AGENTS.md` and obey Draft-Only as the first directive.
-2. Read `manifest.json`. Confirm `execution_mode` is `DRAFT_ONLY`, `airlock_required` is `true`, and `pii_retention` is `ZERO`.
-3. Read this file.
-4. Load only the target procedure folder under `procedures/`.
+1. Lee `AGENTS.md` y obedece Draft-Only como primera directiva.
+2. Lee `manifest.json`. Confirma que `execution_mode` es `DRAFT_ONLY`, que `airlock_required` es `true` y que `pii_retention` es `ZERO`.
+3. Lee este fichero.
+4. Carga solo la carpeta del procedimiento objetivo bajo `procedures/`.
 
-## Local salt
+## Sal local
 
-Load the salt from `OPENPROCEDURES_LOCAL_SALT` or `workspace/.local_salt`. Abort if the salt is missing or shorter than 16 characters. Never print, log, commit, or place the salt in model context.
+Carga la sal desde `OPENPROCEDURES_LOCAL_SALT` o `workspace/.local_salt`. Aborta si falta o tiene menos de 16 caracteres. Nunca imprimas, registres, confirmes ni coloques la sal en el contexto de un modelo.
 
 ## Airlock
 
-Pass every invoice, ledger, payroll, export, and free-text payload through `airlock/sanitizer.py` before any other processing. The airlock is local and must not use the network.
+Pasa cada factura, libro, nómina, exportación y texto libre por `airlock/sanitizer.py` antes de cualquier otro proceso. El airlock es local y no debe usar la red.
 
-## Client workspace
+## Espacio de trabajo del cliente
 
-Derive the client directory as `sha256(normalized_identifier + local_salt)`. Confine every read and write to `workspace/clients/<hash>/`. Reject `..` and symlink escapes.
+Deriva el directorio del cliente como `sha256(normalized_identifier + local_salt)`. Confina cada lectura y escritura a `workspace/clients/<hash>/`. Rechaza `..` y escapes por enlace simbólico.
 
-## Normative check
+## Comprobación normativa
 
-If `manifest.json` normative fields are `null` or unverified, or the procedure status is `scaffold` or `placeholder`, halt calculations and emit the structured warning from `airlock/normative.py`. Scaffold assembly may continue only as an explicitly unverified local draft.
+Si los campos normativos de `manifest.json` son `null` o no verificados, o el estado del procedimiento es `scaffold` o `placeholder`, detén los cálculos y emite el aviso estructurado de `airlock/normative.py`. El montaje de andamiaje solo puede continuar como borrador local explícitamente no verificado.
 
-## Procedure run
+## Ejecución de un procedimiento
 
-For a scaffold AEAT procedure (`es.aeat.036`, `303`, `130`, `111`, `115`, `347`, `349`):
+Para un procedimiento AEAT de andamiaje (`es.aeat.036`, `303`, `130`, `111`, `115`, `347`, `349`):
 
-1. Sanitize the input.
-2. Validate against `input.schema.json`.
-3. Assemble a local draft. Do not invent rates, thresholds, or deadlines.
-4. Attach the audit block required by `output.schema.json`.
-5. Append `audit_log.jsonl`.
-6. Present the human-review checklist and stop.
+1. Sanitiza la entrada.
+2. Valida contra `input.schema.json`.
+3. Monta un borrador local. No inventes tipos, umbrales ni plazos.
+4. Adjunta el bloque de auditoría exigido por `output.schema.json`.
+5. Añade `audit_log.jsonl`.
+6. Presenta la lista de revisión humana y detente.
 
-Placeholder procedures (`TicketBAI`, `SILTRA`, `Modelo 200`, `LPH/CCCat`) return `PLACEHOLDER_NOT_IMPLEMENTED`.
+Los procedimientos marcador (`TicketBAI`, `SILTRA`, `Modelo 200`, `LPH/CCCat`) devuelven `PLACEHOLDER_NOT_IMPLEMENTED`.
 
-## HTTP 422 / 402 boundary
+## Límite HTTP 422 / 402
 
-Local tools in this repository do not perform HTTP 402 calls. If a task requires a remote x402 / MPP service listed in `manifest.json`, the protocol requires an HTTP 422 preflight first. This repository does not implement those remote services. Do not call them from airlock or procedure code.
+Las herramientas locales de este repositorio no realizan llamadas HTTP 402. Si una tarea requiere un servicio remoto x402 / MPP listado en `manifest.json`, el protocolo exige primero un preflight HTTP 422. Este repositorio no implementa esos servicios remotos. No los llames desde el airlock ni desde el código de procedimientos.
 
-## Forbidden actions
+## Acciones prohibidas
 
-Do not submit filings, sign with a digital certificate, or call AEAT, TGSS, the Commercial Registry, or any other administration.
+No presentes trámites, no firmes con certificado digital y no llames a la AEAT, la TGSS, el Registro Mercantil ni ninguna otra administración.

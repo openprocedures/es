@@ -1,4 +1,4 @@
-"""Spain-specific local airlock package."""
+"""Paquete del airlock local específico de España."""
 
 from airlock.audit import AuditTrail
 from airlock.pipeline import DraftPipeline

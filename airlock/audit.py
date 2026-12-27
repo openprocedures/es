@@ -1,4 +1,4 @@
-"""Audit trail builder and per-client JSONL writer."""
+"""Constructor del rastro de auditoría y escritor JSONL por cliente."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from airlock.workspace import ClientWorkspace
 
 
 class AuditTrail:
-    """Build traceability blocks and append client audit events."""
+    """Construye bloques de trazabilidad y añade eventos de auditoría del cliente."""
 
     REQUIRED_FIELDS = (
         "input_hash",
@@ -49,7 +49,7 @@ class AuditTrail:
         verification_timestamp: str | None = None,
     ) -> dict[str, Any]:
         if not 3 <= len(human_review_checklist) <= 5:
-            raise ValueError("human_review_checklist must contain 3 to 5 points")
+            raise ValueError("human_review_checklist debe contener de 3 a 5 puntos")
         block = {
             "input_hash": AuditTrail.sha256_hex(anonymized_input),
             "rules_version": rules_version,
@@ -64,12 +64,12 @@ class AuditTrail:
     def validate_block(block: dict[str, Any]) -> None:
         missing = [field for field in AuditTrail.REQUIRED_FIELDS if field not in block]
         if missing:
-            raise ValueError(f"audit block missing fields: {', '.join(missing)}")
+            raise ValueError(f"faltan campos en el bloque de auditoría: {', '.join(missing)}")
         checklist = block["human_review_checklist"]
         if not isinstance(checklist, list) or not 3 <= len(checklist) <= 5:
-            raise ValueError("human_review_checklist must contain 3 to 5 points")
+            raise ValueError("human_review_checklist debe contener de 3 a 5 puntos")
         if any(not isinstance(item, str) or not item.strip() for item in checklist):
-            raise ValueError("human_review_checklist items must be non-empty strings")
+            raise ValueError("los elementos de human_review_checklist deben ser cadenas no vacías")
 
     @staticmethod
     def append_event(
@@ -79,7 +79,7 @@ class AuditTrail:
     ) -> Path:
         serialized = AuditTrail.canonical_dumps(event)
         if salt and salt in serialized:
-            raise ValueError("refusing to write the local salt into the audit log")
+            raise ValueError("se rechaza escribir la sal local en el registro de auditoría")
         log_path = ClientWorkspace.confine(client_directory, "audit_log.jsonl")
         log_path.parent.mkdir(parents=True, exist_ok=True)
         with log_path.open("a", encoding="utf-8") as handle:

@@ -1,6 +1,6 @@
 {
   "name": "openprocedures-es",
-  "description": "Draft-only Spain reference repository for OpenProcedures. Exposes local discovery of scaffold procedures, the airlock, and audit requirements. No tool in this descriptor can submit filings or call a public administration.",
+  "description": "Repositorio de referencia de España de OpenProcedures en modo Draft-Only. Expone el descubrimiento local de procedimientos de andamiaje, el airlock y los requisitos de auditoría. Ninguna herramienta de este descriptor puede presentar trámites ni llamar a una administración pública.",
   "jurisdiction": "ES",
   "execution_mode": "DRAFT_ONLY",
   "airlock_required": true,
@@ -10,17 +10,17 @@
   "tools": [
     {
       "name": "describe_repository",
-      "description": "Return manifest metadata, draft-only limits, and procedure status.",
+      "description": "Devuelve los metadatos del manifiesto, los límites Draft-Only y el estado de los procedimientos.",
       "side_effects": "none"
     },
     {
       "name": "sanitize_local_payload",
-      "description": "Run the local airlock on text or JSON. No network access.",
+      "description": "Ejecuta el airlock local sobre texto o JSON. Sin acceso a la red.",
       "side_effects": "local_only"
     },
     {
       "name": "assemble_scaffold_draft",
-      "description": "Validate anonymized input and write a local unverified draft with an audit block.",
+      "description": "Valida la entrada anonimizada y escribe un borrador local no verificado con bloque de auditoría.",
       "side_effects": "local_draft_write"
     }
   ],

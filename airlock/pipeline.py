@@ -1,4 +1,4 @@
-"""Draft-only core flow: airlock, isolation, schema validation, audit."""
+"""Flujo central Draft-Only: airlock, aislamiento, validación de esquemas y auditoría."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from airlock.workspace import ClientWorkspace
 
 
 class DraftPipeline:
-    """Assemble a local unverified draft. Never submits filings."""
+    """Monta un borrador local no verificado. Nunca presenta trámites."""
 
     PLACEHOLDER_IDS = {
         "es.foral.ticketbai",
@@ -36,7 +36,7 @@ class DraftPipeline:
         with rules_path.open(encoding="utf-8") as handle:
             data = yaml.safe_load(handle)
         if not isinstance(data, dict):
-            raise ValueError("rules.yaml must contain a mapping")
+            raise ValueError("rules.yaml debe contener un mapa")
         return data
 
     @staticmethod
@@ -48,7 +48,7 @@ class DraftPipeline:
         for entry in manifest.get("capabilities", {}).get("placeholder_procedures", []):
             if entry.get("id") == procedure_id:
                 return Path(repo_root) / entry["path"]
-        raise FileNotFoundError(f"unknown procedure id: {procedure_id}")
+        raise FileNotFoundError(f"identificador de procedimiento desconocido: {procedure_id}")
 
     @staticmethod
     def validate_schema(instance: Any, schema: dict[str, Any]) -> None:
@@ -56,7 +56,7 @@ class DraftPipeline:
         errors = sorted(validator.iter_errors(instance), key=lambda err: list(err.path))
         if errors:
             messages = "; ".join(error.message for error in errors)
-            raise ValueError(f"schema validation failed: {messages}")
+            raise ValueError(f"falló la validación del esquema: {messages}")
 
     @staticmethod
     def refuse_submission(action: str) -> dict[str, Any]:
@@ -65,8 +65,8 @@ class DraftPipeline:
             "code": "DRAFT_ONLY",
             "action": action,
             "message": (
-                "This repository cannot submit filings or perform irreversible "
-                "actions against any public administration."
+                "Este repositorio no puede presentar trámites ni realizar acciones "
+                "irreversibles ante ninguna administración pública."
             ),
         }
 
@@ -81,7 +81,7 @@ class DraftPipeline:
         repo_root = Path(repo_root)
         manifest = NormativeGuard.load_manifest(repo_root)
         if manifest.get("repository", {}).get("execution_mode") != "DRAFT_ONLY":
-            raise RuntimeError("manifest execution_mode must be DRAFT_ONLY")
+            raise RuntimeError("execution_mode del manifiesto debe ser DRAFT_ONLY")
 
         local_salt = salt if salt is not None else ClientWorkspace.load_salt(repo_root)
         procedure_path = DraftPipeline.procedure_dir(repo_root, procedure_id)
@@ -94,13 +94,13 @@ class DraftPipeline:
                 "code": "PLACEHOLDER_NOT_IMPLEMENTED",
                 "procedure_id": procedure_id,
                 "status": "placeholder",
-                "message": "This procedure is a later-phase placeholder and is not implemented.",
+                "message": "Este procedimiento es un marcador de fase posterior y no está implementado.",
             }
 
         freshness = NormativeGuard.check(manifest, procedure_status=status)
         sanitized_input = AirlockSanitizer.sanitize_json(raw_input, local_salt)
         if AirlockSanitizer.contains_raw_pattern(AuditTrail.canonical_dumps(sanitized_input)):
-            raise RuntimeError("airlock failed to remove configured personal-data patterns")
+            raise RuntimeError("el airlock no eliminó los patrones configurados de datos personales")
 
         client_directory = ClientWorkspace.client_dir(
             identifier, local_salt, repo_root=repo_root, create=True
@@ -137,9 +137,9 @@ class DraftPipeline:
                 "kind": "scaffold_assembly",
                 "anonymized_input": sanitized_input,
                 "notes": (
-                    "Scaffold draft only. No tax, labour, corporate, or HOA "
-                    "calculation was performed. A human professional must review "
-                    "this file before any official use."
+                    "Solo borrador de andamiaje. No se realizó ningún cálculo fiscal, "
+                    "laboral, societario ni de comunidades. Un profesional debe revisar "
+                    "este fichero antes de cualquier uso oficial."
                 ),
             },
         }

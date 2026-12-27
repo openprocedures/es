@@ -1,31 +1,31 @@
-name: Documentation
-description: Report missing, unclear, or inaccurate documentation.
+name: Documentación
+description: Informa de documentación ausente, poco clara o inexacta.
 title: "[docs]: "
 labels: ["documentation"]
 body:
   - type: input
     id: path
     attributes:
-      label: File path
+      label: Ruta del fichero
       placeholder: README.md
     validations:
       required: true
   - type: textarea
     id: problem
     attributes:
-      label: What is wrong or missing?
+      label: ¿Qué falta o qué está mal?
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Suggested correction
+      label: Corrección sugerida
     validations:
       required: false
   - type: checkboxes
     id: nodata
     attributes:
-      label: Data confirmation
+      label: Confirmación de datos
       options:
-        - label: This report contains no real client data.
+        - label: Este informe no contiene datos reales de clientes.
           required: true

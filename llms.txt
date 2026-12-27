@@ -1,27 +1,26 @@
 # OpenProcedures España
 
-> Draft-only Spain reference repository. Local airlock, salted client isolation, audit trails. No filing submission.
+> Repositorio de referencia de España en modo Draft-Only. Airlock local, aislamiento de clientes con sal e historial de auditoría. Sin presentación de trámites.
 
-## Entry points
+## Puntos de entrada
 
-- AGENTS.md: operational contract for agents. First directive is Draft-Only.
-- SKILL.md: root execution protocol.
-- manifest.json: jurisdiction, DRAFT_ONLY flags, unverified normative status, procedure index, HTTP 422/402 protocol fields.
-- .well-known/mcp.json: discovery descriptor with no submission capability.
-- README.md / README.es.md: Spanish firm landing pages.
-- README.ca.md: Catalan firm landing page.
+- AGENTS.md: contrato operativo para agentes. La primera directiva es Draft-Only.
+- SKILL.md: protocolo raíz de ejecución.
+- manifest.json: jurisdicción, indicadores DRAFT_ONLY, estado normativo no verificado, índice de procedimientos y campos de protocolo HTTP 422/402.
+- .well-known/mcp.json: descriptor de descubrimiento sin capacidad de presentación.
+- README.md / README.es.md: páginas de aterrizaje en español para despachos.
 
-## Safety
+## Seguridad
 
-- Airlock first: airlock/sanitizer.py and airlock/patterns_es.yaml.
-- Salt: OPENPROCEDURES_LOCAL_SALT or workspace/.local_salt. Never commit or log the salt.
-- Client directories: workspace/clients/<sha256(NIF+local_salt)>/.
-- Audit: output.schema.json traceability block plus audit_log.jsonl.
-- Normative metadata is unverified. Halt calculations when freshness checks fail.
+- Airlock primero: airlock/sanitizer.py y airlock/patterns_es.yaml.
+- Sal: OPENPROCEDURES_LOCAL_SALT o workspace/.local_salt. Nunca confirmes ni registres la sal.
+- Directorios de cliente: workspace/clients/<sha256(NIF+local_salt)>/.
+- Auditoría: bloque de trazabilidad de output.schema.json más audit_log.jsonl.
+- Los metadatos normativos no están verificados. Detén los cálculos si falla la comprobación de frescura.
 
-## Procedures
+## Procedimientos
 
-Scaffold only, calculations not implemented:
+Solo andamiaje; el cálculo no está implementado:
 
 - procedures/fiscal/aeat/036
 - procedures/fiscal/aeat/303
@@ -31,19 +30,23 @@ Scaffold only, calculations not implemented:
 - procedures/fiscal/aeat/347
 - procedures/fiscal/aeat/349
 
-Later-phase placeholders, not implemented:
+Marcadores de fase posterior, no implementados:
 
 - procedures/fiscal/foral/ticketbai
 - procedures/laboral/tgss-siltra
 - procedures/mercantil/sociedades-200
 - procedures/finques/lph-cccat
 
-## Other directories
+## Otros directorios
 
-- compliance/: draft Despacho Seguro pack, pending professional review.
-- integrations/: adapter placeholders, not implemented.
-- normative/: unverified registry and non-networking checker stub.
-- tests/: synthetic fixtures and automated checks.
-- LICENSE, LICENSE-MIT, LICENSE-APACHE: dual license MIT AND Apache-2.0.
-- CONTRIBUTING.md, GOVERNANCE.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md: public collaboration, review, and support rules.
-- .github/: issue forms, pull request template, CODEOWNERS, Dependabot, and CI.
+- compliance/: pack Despacho Seguro en borrador, pendiente de revisión profesional.
+- integrations/: marcadores de adaptadores, no implementados.
+- normative/: registro no verificado y stub de comprobación sin red.
+- tests/: fixtures sintéticos y comprobaciones automáticas.
+- LICENSE, LICENSE-MIT, LICENSE-APACHE: licencia dual MIT AND Apache-2.0.
+- CONTRIBUTING.md, GOVERNANCE.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md: reglas públicas de colaboración, revisión y soporte.
+- .github/: formularios de incidencias, plantilla de pull request, CODEOWNERS, Dependabot y CI.
+
+## Idioma
+
+Este repositorio está enteramente en español (castellano). El inglés es el idioma principal de OpenProcedures. No hay texto en catalán.

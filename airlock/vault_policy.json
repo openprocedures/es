@@ -30,5 +30,5 @@
     "airlock_calls_allowed": false,
     "procedure_calls_allowed": false
   },
-  "notes": "Draft retention rules for the local vault. A qualified professional must review this policy before a firm relies on it. No real salt belongs in this file."
+  "notes": "Reglas de retención en borrador para el vault local. Un profesional cualificado debe revisar esta política antes de que un despacho se apoye en ella. Este fichero no contiene una sal real."
 }

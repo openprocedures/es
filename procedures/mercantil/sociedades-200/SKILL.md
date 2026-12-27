@@ -1,5 +1,5 @@
 # SKILL.md — es.mercantil.200
 
-This procedure is a later-phase placeholder and is not implemented.
+Este procedimiento es un marcador de fase posterior y no está implementado.
 
-If asked to run `es.mercantil.200`, halt and return `PLACEHOLDER_NOT_IMPLEMENTED`. Do not invent rules, files, or calculations. Do not submit anything to an administration.
+Si se pide ejecutar `es.mercantil.200`, detente y devuelve `PLACEHOLDER_NOT_IMPLEMENTED`. No inventes reglas, ficheros ni cálculos. No presentes nada ante una administración.

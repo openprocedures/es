@@ -69,3 +69,5 @@ El trabajo de este repositorio es local, gratuito y sin autenticación: airlock,
 ## Licencia
 
 Licencia dual: **MIT AND Apache-2.0**. El destinatario puede elegir la licencia MIT o la Apache 2.0. Textos completos: [`LICENSE-MIT`](LICENSE-MIT) y [`LICENSE-APACHE`](LICENSE-APACHE). Resumen: [`LICENSE`](LICENSE).
+
+Este repositorio está enteramente en español (castellano). El inglés es el idioma principal de OpenProcedures.

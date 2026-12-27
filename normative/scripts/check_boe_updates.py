@@ -1,7 +1,7 @@
-"""Non-networking stub for official-source freshness checks.
+"""Stub sin red para comprobaciones de frescura de fuentes oficiales.
 
-This class does not contact the BOE, DOGC, AEAT, or any other remote service.
-It reports that official checking is not implemented.
+Esta clase no contacta el BOE, el DOGC, la AEAT ni ningún otro servicio remoto.
+Informa de que la comprobación oficial no está implementada.
 """
 
 from __future__ import annotations
@@ -12,7 +12,7 @@ from typing import Any
 
 
 class BoeUpdateChecker:
-    """Local stub that refuses to claim a live normative verification."""
+    """Stub local que se niega a afirmar una verificación normativa en vivo."""
 
     @staticmethod
     def registry_path(repo_root: Path | None = None) -> Path:
@@ -35,8 +35,8 @@ class BoeUpdateChecker:
             "verified": False,
             "registry_status": registry.get("status", "unverified"),
             "message": (
-                "Official BOE/DOGC checking is not implemented. "
-                "This stub performs no network access and does not verify sources."
+                "La comprobación oficial BOE/DOGC no está implementada. "
+                "Este stub no accede a la red y no verifica fuentes."
             ),
         }
 

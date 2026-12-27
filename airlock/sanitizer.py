@@ -1,4 +1,4 @@
-"""Local deterministic airlock sanitizer for Spain personal-data patterns."""
+"""Sanitizador local y determinista del airlock para patrones de datos personales de España."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import yaml
 
 
 class AirlockSanitizer:
-    """Replace configured personal-data patterns with referential tokens."""
+    """Sustituye los patrones configurados de datos personales por tokens referenciales."""
 
     DEFAULT_PATTERNS_PATH = Path(__file__).resolve().parent / "patterns_es.yaml"
 
@@ -21,7 +21,7 @@ class AirlockSanitizer:
         with path.open(encoding="utf-8") as handle:
             data = yaml.safe_load(handle)
         if not isinstance(data, dict) or "patterns" not in data:
-            raise ValueError("patterns file must contain a patterns list")
+            raise ValueError("el fichero de patrones debe contener una lista patterns")
         return data
 
     @staticmethod
@@ -31,7 +31,7 @@ class AirlockSanitizer:
     @staticmethod
     def token_for(kind: str, value: str, salt: str) -> str:
         if not salt:
-            raise ValueError("local salt is required for deterministic tokens")
+            raise ValueError("hace falta la sal local para generar tokens deterministas")
         material = f"{salt}:{kind}:{AirlockSanitizer.normalize_identifier(value)}"
         digest = hashlib.sha256(material.encode("utf-8")).hexdigest()[:16]
         return f"[{kind}:{digest}]"
@@ -43,7 +43,7 @@ class AirlockSanitizer:
         patterns_path: Path | None = None,
     ) -> dict[str, Any]:
         if text is None:
-            raise ValueError("text is required")
+            raise ValueError("hace falta el texto")
         catalog = AirlockSanitizer.load_patterns(patterns_path)
         sanitized = text
         replacements: list[dict[str, str]] = []

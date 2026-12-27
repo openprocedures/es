@@ -1,32 +1,32 @@
-# Code of conduct
+# Código de conducta
 
-## Our standard
+## Nuestro estándar
 
-This public repository is used by advisors, developers, and agents who handle sensitive professional work. Participants are expected to:
+Este repositorio público lo usan asesores, desarrolladores y agentes que tratan trabajo profesional sensible. Se espera que quienes participan:
 
-- Treat others with respect, including people who do not write code.
-- Keep client confidentiality. Never paste real personal or tax data into issues, pull requests, discussions, tests, commits, or chat logs.
-- Describe the scaffold honestly. Do not claim that unverified procedures are stable or legally approved.
-- Review safety controls in good faith and accept corrections.
-- Credit sources when reporting a possible administrative criterion change.
-- Follow `CONTRIBUTING.md` when using a fork, an AI assistant, or a procedure-case report.
+- Traten a los demás con respeto, incluidas las personas que no programan.
+- Guarden la confidencialidad de los clientes. Nunca peguen datos personales o fiscales reales en incidencias, pull requests, debates, tests, commits o registros de chat.
+- Describan el andamiaje con honestidad. No afirmen que procedimientos no verificados son estables o están aprobados jurídicamente.
+- Revisen los controles de seguridad de buena fe y acepten correcciones.
+- Citen las fuentes al informar de un posible cambio de criterio administrativo.
+- Sigan `CONTRIBUTING.md` al usar un fork, un asistente de IA o un informe de caso de procedimiento.
 
-## Unacceptable behavior
+## Conducta inaceptable
 
-- Harassment, insults, or discriminatory language.
-- Publishing another person's private data or a firm's client files.
-- Pressuring others to bypass draft-only, airlock, or isolation controls.
-- Misrepresenting legal, tax, or license status.
-- Retaliation against someone who reports a security or conduct concern.
+- Acoso, insultos o lenguaje discriminatorio.
+- Publicar datos privados de otra persona o ficheros de clientes de un despacho.
+- Presionar a otras personas para saltarse los controles Draft-Only, del airlock o de aislamiento.
+- Falsear el estado legal, fiscal o de licencia.
+- Represalias contra quien informe de un problema de seguridad o de conducta.
 
-## Scope
+## Alcance
 
-This code applies in repository issues, pull requests, reviews, discussions, and related project spaces.
+Este código se aplica en incidencias, pull requests, revisiones, debates y espacios relacionados del proyecto.
 
-## Enforcement
+## Aplicación
 
-Maintainers may edit or remove comments, reject contributions, or restrict participation when this code is breached. Report conduct concerns privately to the maintainers. Security incidents follow `SECURITY.md`. Sharing real client data is both a conduct breach and a security incident.
+Los mantenedores pueden editar o retirar comentarios, rechazar contribuciones o restringir la participación cuando se incumpla este código. Informa de problemas de conducta en privado a los mantenedores. Los incidentes de seguridad siguen `SECURITY.md`. Compartir datos reales de clientes es a la vez un incumplimiento de conducta y un incidente de seguridad.
 
-## Attribution
+## Atribución
 
-This is the project code of conduct for `openprocedures/es`. Read it together with `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, and `SUPPORT.md`.
+Este es el código de conducta del proyecto `openprocedures/es`. Léelo junto con `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md` y `SUPPORT.md`.

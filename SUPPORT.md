@@ -1,35 +1,35 @@
-# Support
+# Soporte
 
-This file explains where to ask for help on the public `openprocedures/es` repository.
+Este fichero explica dónde pedir ayuda en el repositorio público `openprocedures/es`.
 
-## Before you write
+## Antes de escribir
 
-- Read `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, and `SECURITY.md`.
-- Use synthetic data only. Do not share real client data, NIF/NIE/CIF values, IBANs, payrolls, invoices, salts, or credentials.
-- This project does not present filings and does not give verified tax advice. Procedures in the current tree are scaffolds or later-phase placeholders.
+- Lee `README.md`, `CONTRIBUTING.md`, `AGENTS.md` y `SECURITY.md`.
+- Usa solo datos sintéticos. No compartas datos reales de clientes, valores NIF/NIE/CIF, IBAN, nóminas, facturas, sales ni credenciales.
+- Este proyecto no presenta trámites y no ofrece asesoramiento fiscal verificado. Los procedimientos del árbol actual son andamiajes o marcadores de fase posterior.
 
-## Where to go
+## Dónde acudir
 
-| Need | Channel |
+| Necesidad | Canal |
 | --- | --- |
-| Usage question or design discussion | [GitHub Discussions](https://github.com/openprocedures/es/discussions) |
-| Bug, documentation error, or procedure case | GitHub issue forms |
-| Proposed code or documentation change | Fork and pull request, following `CONTRIBUTING.md` |
-| Security vulnerability | [Private vulnerability report](https://github.com/openprocedures/es/security/advisories/new) |
-| Conduct concern | Contact the maintainers privately; see `CODE_OF_CONDUCT.md` |
+| Pregunta de uso o debate de diseño | [Debates de GitHub](https://github.com/openprocedures/es/discussions) |
+| Error, fallo de documentación o caso de procedimiento | Formularios de incidencias de GitHub |
+| Cambio propuesto de código o documentación | Fork y pull request, según `CONTRIBUTING.md` |
+| Vulnerabilidad de seguridad | [Informe privado de vulnerabilidad](https://github.com/openprocedures/es/security/advisories/new) |
+| Problema de conducta | Contacta en privado con los mantenedores; consulta `CODE_OF_CONDUCT.md` |
 
-## What maintainers can help with
+## En qué pueden ayudar los mantenedores
 
-- Clarifying how the scaffold, airlock, isolation, and audit trail work
-- Reviewing synthetic procedure cases
-- Reviewing pull requests against the safety contract
+- Aclarar cómo funcionan el andamiaje, el airlock, el aislamiento y el rastro de auditoría
+- Revisar casos de procedimiento sintéticos
+- Revisar pull requests frente al contrato de seguridad
 
-## What this channel is not
+## Qué no es este canal
 
-- A filing desk for AEAT, TGSS, or any other administration
-- A place to send client files for processing
-- A substitute for a licensed professional's review
+- Una ventanilla de presentación ante la AEAT, la TGSS u otra administración
+- Un lugar para enviar ficheros de clientes para su tratamiento
+- Un sustituto de la revisión de un profesional habilitado
 
-## Response
+## Respuesta
 
-Maintainers review public issues and pull requests as time allows. Security reports use the private channel and are handled under `SECURITY.md`.
+Los mantenedores revisan incidencias y pull requests públicas según disponibilidad. Los informes de seguridad usan el canal privado y se tratan según `SECURITY.md`.

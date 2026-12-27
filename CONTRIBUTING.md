@@ -1,75 +1,81 @@
-# Contributing to OpenProcedures España
+# Cómo contribuir a OpenProcedures España
 
-This is a public open-source project. Contributions are welcome when they keep the Spain reference repository accurate, local-first, and safe for professional review.
+Este es un proyecto público de código abierto. Las contribuciones son bienvenidas cuando mantienen el repositorio de referencia de España preciso, local y seguro para la revisión profesional.
 
-## How to contribute
+## Política de idioma
 
-1. Read `AGENTS.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, and this file.
-2. Open or comment on an issue using the GitHub issue forms. Do not paste real client data.
-3. Fork `openprocedures/es`.
-4. Create a branch on your fork.
-5. Make the change, add or strengthen tests, and run `python3 -m pytest`.
-6. Open a pull request against `main` on `openprocedures/es`.
-7. Wait for the required `scaffold` CI check and a maintainer review.
+El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está enteramente en español (castellano). No incluyas texto en catalán.
 
-Direct pushes to `main` are not the contribution path. Use a fork and a pull request.
+Se conservan la sintaxis de programación, los identificadores compartidos de la API del núcleo, los campos de protocolo, los textos de las licencias y el nombre del check de CI `scaffold`.
 
-## What this repository accepts
+## Cómo contribuir
 
-- Corrections to documentation that describe the scaffold as it actually behaves.
-- Synthetic or anonymized procedure cases under `tests/cases/` or a procedure `examples/` folder.
-- Airlock pattern fixes that improve detection without sending data off the machine.
-- Tests that strengthen draft-only, isolation, audit, or schema checks.
-- Reports of AEAT or other administrative criterion changes, with a public source cited for later verification.
+1. Lee `AGENTS.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md` y este fichero.
+2. Abre o comenta una incidencia con los formularios de GitHub. No pegues datos reales de clientes.
+3. Haz un fork de `openprocedures/es`.
+4. Crea una rama en tu fork.
+5. Haz el cambio, añade o refuerza tests y ejecuta `python3 -m pytest`.
+6. Abre una pull request contra `main` en `openprocedures/es`.
+7. Espera el check de CI obligatorio `scaffold` y la revisión de un mantenedor.
 
-## What this repository does not accept
+Los envíos directos a `main` no son la vía de contribución. Usa un fork y una pull request.
 
-- Real client data, real NIF/NIE/CIF values, IBANs, payrolls, invoices, or any other personal or tax data.
-- The local salt, vault keys, or workspace client directories.
-- Tax rates, thresholds, deadlines, BOE identifiers, or normative versions presented as verified unless a maintainer has recorded that verification.
-- Code or docs that submit filings or call a public administration.
-- Weakened tests or CI checks.
-- Empty documentation pages.
+## Qué acepta este repositorio
 
-Sharing real client data in an issue, pull request, discussion, commit, or Actions log is prohibited. Maintainers will remove the content and may restrict the account.
+- Correcciones de documentación que describan el andamiaje tal como se comporta.
+- Casos de procedimiento sintéticos o anonimizados en `tests/cases/` o en la carpeta `examples/` de un procedimiento.
+- Correcciones de patrones del airlock que mejoren la detección sin enviar datos fuera de la máquina.
+- Tests que refuercen Draft-Only, aislamiento, auditoría o esquemas.
+- Avisos de cambios de criterio de la AEAT u otra administración, con una fuente pública citada para verificación posterior.
 
-## How to propose a procedure case
+## Qué no acepta este repositorio
 
-1. Use synthetic identifiers only.
-2. Describe the intended edge in plain language.
-3. Include the anonymized input JSON.
-4. If an expected output is not yet known, say so. Do not invent a calculation result.
-5. Use the procedure-case issue form or a pull request. No programming experience is required for a written case report.
+- Datos reales de clientes, valores reales de NIF/NIE/CIF, IBAN, nóminas, facturas u otros datos personales o fiscales.
+- La sal local, las claves del vault o los directorios de workspace de clientes.
+- Tipos, umbrales, plazos, identificadores BOE o versiones normativas presentados como verificados salvo que un mantenedor haya registrado esa verificación.
+- Código o documentación que presente trámites o llame a una administración pública.
+- Tests o checks de CI debilitados.
+- Páginas de documentación vacías.
 
-## AI-assisted contributions
+Está prohibido compartir datos reales de clientes en una incidencia, pull request, debate, commit o registro de Actions. Los mantenedores retirarán el contenido y pueden restringir la cuenta.
 
-You may use an AI coding assistant. You remain responsible for the contribution.
+## Cómo proponer un caso de procedimiento
 
-- Review every generated file before you open the pull request.
-- Do not paste real client data, salts, or credentials into an assistant.
-- Follow `AGENTS.md`: draft-only, airlock first, client isolation, and audit trails.
-- Say in the pull request if an assistant wrote a substantial part of the change.
-- Do not submit unverified legal or tax rules as if they were checked.
+1. Usa solo identificadores sintéticos.
+2. Describe el caso límite en lenguaje llano.
+3. Incluye el JSON de entrada anonimizado.
+4. Si aún no se conoce la salida esperada, dilo. No inventes un resultado de cálculo.
+5. Usa el formulario de caso de procedimiento o una pull request. No hace falta saber programar para un informe escrito.
 
-## Review and merge
+## Contribuciones asistidas por IA
 
-- Maintainers review safety first: draft-only, airlock, isolation, salt handling, and audit fields.
-- Procedure changes stay marked `scaffold` or `placeholder` until verified rules exist.
-- Documentation must stay consistent with `manifest.json` and the license files.
-- The required CI check named `scaffold` must pass.
-- Review conversations must be resolved.
-- A maintainer review is required before merge.
-- See `GOVERNANCE.md` for decision-making, roles, releases, and branch protection.
+Puedes usar un asistente de programación con IA. Sigues siendo responsable de la contribución.
 
-## Development
+- Revisa cada fichero generado antes de abrir la pull request.
+- No pegues datos reales de clientes, sales ni credenciales en un asistente.
+- Sigue `AGENTS.md`: Draft-Only, airlock primero, aislamiento de clientes y rastros de auditoría.
+- Indica en la pull request si un asistente escribió una parte sustancial del cambio.
+- No presentes reglas legales o fiscales no verificadas como si estuvieran comprobadas.
+
+## Revisión y fusión
+
+- Los mantenedores revisan primero la seguridad: Draft-Only, airlock, aislamiento, tratamiento de la sal y campos de auditoría.
+- Los cambios de procedimiento siguen marcados `scaffold` o `placeholder` hasta que existan reglas verificadas.
+- La documentación debe seguir coherente con `manifest.json` y los ficheros de licencia.
+- El check de CI obligatorio llamado `scaffold` debe pasar.
+- Las conversaciones de revisión deben estar resueltas.
+- Hace falta la revisión de un mantenedor antes de fusionar.
+- Consulta `GOVERNANCE.md` para la toma de decisiones, los roles, las publicaciones y la protección de rama.
+
+## Desarrollo
 
 ```bash
 python3 -m pip install -r requirements.txt
 python3 -m pytest
 ```
 
-Follow `AGENTS.md` while working in this repository.
+Sigue `AGENTS.md` mientras trabajas en este repositorio.
 
-## License of contributions
+## Licencia de las contribuciones
 
-By submitting a contribution you agree that it may be distributed under the repository dual license, MIT AND Apache-2.0. You may choose either license as a recipient; contributions are accepted so that recipients keep that choice.
+Al enviar una contribución aceptas que pueda distribuirse bajo la licencia dual del repositorio, MIT AND Apache-2.0. Quien la reciba puede elegir cualquiera de las dos licencias; las contribuciones se aceptan para que quien las reciba conserve esa elección.
