@@ -37,7 +37,7 @@ openprocedures-es demo
 
 ## Human review
 
-Read [`DISCLAIMER.md`](DISCLAIMER.md). Some rules are cited and tested; others remain `unverified`. Do not treat a draft as a filed return.
+Read [`DISCLAIMER.md`](DISCLAIMER.md) and [`VERIFICATION.md`](VERIFICATION.md). Some rules are cited and tested; others remain `unverified`. Do not treat a draft as a filed return.
 
 ## CI
 

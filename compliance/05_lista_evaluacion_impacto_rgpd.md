@@ -1,6 +1,7 @@
 # Lista de evaluación de impacto (art. 35 RGPD) — borrador
 
-**Estado:** borrador inicial. No es una EIPD aprobada ni asesoramiento jurídico.
+**Estado:** borrador inicial. No es una EIPD aprobada ni asesoramiento jurídico.  
+Fuente consultada: Reglamento (UE) 2016/679, artículo 35, EUR-Lex, 2026-12-27.
 
 Usar solo como lista de trabajo del despacho:
 

@@ -4,9 +4,29 @@ citations:
   - source: Guía práctica AEAT de cumplimentación del modelo 036, capítulo de retenciones
     url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/guia-practica-cumplimentacion-modelo-censal-036/capitulo-09-retenciones-ingresos-cuenta.html
     accessed: "2026-12-27"
+  - source: AEAT guía 036, régimen general de IVA, casilla 510
+    url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/guia-practica-cumplimentacion-modelo-censal-036/capitulo-06-impuesto-sobre-valor-anadido/regimenes-aplicables/regimen-general-modelo-036.html
+    accessed: "2026-12-27"
+  - source: AEAT guía 036, modelo 111, casillas 700 y 701
+    url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/guia-practica-cumplimentacion-modelo-censal-036/capitulo-09-retenciones-ingresos-cuenta/modelo-111.html
+    accessed: "2026-12-27"
+  - source: AEAT guía 036, modelo 115, casilla 702
+    url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/guia-practica-cumplimentacion-modelo-censal-036/capitulo-09-retenciones-ingresos-cuenta/modelo-115.html
+    accessed: "2026-12-27"
+phase1_boxes:
+  verification_status: verified
+  boxes:
+    "510": Alta o baja en IVA régimen general
+    "701": Obligación de retener por actividades económicas, modelo 111
+    "721": Fecha de la casilla 701
+    "702": Obligación de retener por arrendamiento urbano, modelo 115
+    "722": Fecha de la casilla 702
+  unused_in_phase1:
+    "700": Retenciones del trabajo; la Fase 1 rechaza empleados
 notes: >
-  La matriz de obligaciones de Fase 1 es una ayuda de trabajo. Las casillas
-  concretas del impreso 036 no se han verificado una a una y quedan unverified.
+  Las casillas 510, 701, 721, 702 y 722 del subconjunto de Fase 1 están
+  citadas. El impreso 036 completo, con identificación, IAE, ROI y el resto
+  de casillas, sigue unverified: el motor no cumplimenta el alta censal.
 onboarding_questions:
   - id: jurisdiction
     prompt: ¿La actividad se desarrolla en territorio común, sin IGIC, TicketBAI ni régimen foral?

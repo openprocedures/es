@@ -153,6 +153,7 @@ class TestPhase1Engine:
         assert result["table"] == "general"
         assert result["tramo"] == 2
         assert result["base_min_eur"] == "960.78"
+        assert result["cuota_min_orientativa_eur"] == "302.65"
 
     def test_cli_demo_exit_zero(self) -> None:
         assert Phase1Cli.main(["demo", "--repo-root", str(REPO)]) == 0

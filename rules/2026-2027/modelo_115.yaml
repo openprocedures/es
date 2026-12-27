@@ -13,10 +13,33 @@ boxes:
   "03": Retenciones e ingresos a cuenta
   "04": Resultado de declaraciones anteriores, solo complementaria
   "05": Resultado a ingresar (03-04)
+exemptions:
+  verification_status: verified
+  automatic_application: false
+  citations:
+    - source: Artículo 75.3.g Reglamento IRPF, exclusiones de retención
+      url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820
+      accessed: "2026-12-27"
+    - source: AEAT rentas no sometidas a retención, arrendamiento urbano
+      url: https://sede.agenciatributaria.gob.es/Sede/irpf/retenciones-ingresos-cuenta-pagos-fraccionados/retenciones-ingresos-cuenta/rentas-sometidas-retencion-ingreso-cuenta.html
+      accessed: "2026-12-27"
+    - source: AEAT folleto actividades económicas, modelos 115 y 180
+      url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones/7_3-retenciones-arrendamiento-bienes-inmuebles-180.html
+      accessed: "2026-12-27"
+  annual_rent_threshold_eur: "900.00"
+  cases:
+    - id: rentas_anuales_no_superiores_900
+      rule: No hay retención si las rentas al mismo arrendador no superan 900 euros anuales, IVA excluido.
+    - id: arrendador_iae_grupo_861
+      rule: No hay retención si el arrendador acredita epígrafe que faculte el arrendamiento y la cuota IAE no resulta cero.
+    - id: vivienda_empleados
+      rule: No hay retención en el arrendamiento de vivienda por empresas para sus empleados.
 exemptions_requiring_human_review:
   - rentas_anuales_no_superiores_900
   - arrendador_iae_grupo_861
   - vivienda_empleados
 notes: >
-  El umbral de 900 euros anuales y las demás exclusiones no se aplican de
-  forma automática. Si aparecen, el motor marca yellow y exige revisión humana.
+  Las exclusiones están citadas. El motor no las aplica de forma automática:
+  el umbral de 900 euros es anual por arrendador, la exclusión IAE exige
+  acreditación y la vivienda de empleados depende del caso. Si aparecen, el
+  motor marca yellow y exige revisión humana.

@@ -22,7 +22,7 @@ Fuente: Manual práctico IVA 2026, contenido del modelo 349, e instrucciones AEA
 - Clave I: adquisiciones intracomunitarias de servicios.
 - Base imponible en euros de cada operador, según el borrador.
 - NIF-IVA del operador UE: reidentificación local; no está en el borrador anonimizado.
-- Periodicidad mensual o trimestral: `unverified` en este repositorio; sigue las instrucciones vigentes del 349.
+- Periodicidad: la regla general es mensual. La trimestral solo cabe si ni el trimestre ni los cuatro anteriores superan 50.000 euros sin IVA en las operaciones que deban consignarse. El motor no decide la periodicidad: revisión humana.
 
 ## Comprobaciones humanas
 

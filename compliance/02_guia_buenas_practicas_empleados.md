@@ -21,7 +21,7 @@ Ayuda al personal administrativo a saber qué puede pasar por OpenProcedures Esp
 - Copiar NIF, NIE, CIF, IBAN o nombres reales a un chat, un ticket o un ejemplo de prueba.
 - Compartir la sal local (`OPENPROCEDURES_LOCAL_SALT` o `workspace/.local_salt`).
 - Abrir la carpeta de un cliente mientras se trabaja con otro.
-- Tratar un borrador como si fuera una liquidación verificada. Los procedimientos actuales están en estado `scaffold` y no calculan reglas fiscales verificadas.
+- Tratar un borrador como si fuera una liquidación verificada. La Fase 1 calcula borradores; varias reglas siguen `unverified` y `liability_backed` es falso.
 - Usar TicketBAI, SILTRA, Modelo 200 o LPH/CCCat como si estuvieran implementados. Son marcadores de fase posterior.
 
 ## Qué bloquea o sustituye el airlock

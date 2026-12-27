@@ -4,7 +4,7 @@ citations:
   - source: Manual práctico IVA 2026, contenido del modelo 349
     url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-recapitulativa-operac-intracomunitarias-modelo-349/contenido-modelo-349.html
     accessed: "2026-12-27"
-  - source: Instrucciones AEAT modelo 349, claves de operación
+  - source: Instrucciones AEAT modelo 349, claves de operación y plazo
     url: https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/GI28/instr_mod_349.pdf
     accessed: "2026-12-27"
 keys:
@@ -13,10 +13,32 @@ keys:
   S: Prestaciones intracomunitarias de servicios realizadas por el declarante
   I: Adquisiciones intracomunitarias de servicios
   T: Operaciones triangulares
+  M: Entregas comunitarias posteriores a una importación exenta
+  H: Entregas posteriores a importación exenta efectuadas por representante fiscal
+  R: Transferencias en acuerdos de ventas de bienes en consigna
+  D: Devoluciones de bienes en acuerdos de ventas en consigna
+  C: Sustituciones del destinatario en ventas de bienes en consigna
 phase1_supported_keys:
   - S
   - I
+periodicity:
+  verification_status: verified
+  default: monthly
+  quarterly_if_under_eur: "50000.00"
+  quarterly_lookback_quarters: 4
+  citations:
+    - source: Instrucciones AEAT modelo 349, plazo de presentación
+      url: https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/GI28/instr_mod_349.pdf
+      accessed: "2026-12-27"
+    - source: AEAT plazos de presentación del modelo 349
+      url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-349-decla_____n-recapitulativa-operaciones-intracomunitarias_/plazos-presentacion.html
+      accessed: "2026-12-27"
+  notes: >
+    La regla general es mensual. La trimestral solo cabe si ni el trimestre
+    ni los cuatro anteriores superan 50.000 euros sin IVA en entregas y
+    prestaciones que deban consignarse. El motor no decide la periodicidad:
+    exige revisión humana porque no reconstruye los cuatro trimestres previos.
 notes: >
   La Fase 1 de autónomos de servicios usa sobre todo las claves S e I.
-  Las claves de bienes y triangulares se aceptan si aparecen, pero el caso
-  triangular de tests/cases permanece como escenario de revisión.
+  Las claves de bienes, triangulares y consigna se aceptan si aparecen, pero
+  el caso triangular de tests/cases permanece como escenario de revisión.

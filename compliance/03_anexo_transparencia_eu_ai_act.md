@@ -35,9 +35,10 @@ Antes de que un agente vea contenido de clientes, el airlock local debe sustitui
 
 ## 4. Límites que deben comunicarse
 
-- Los procedimientos AEAT del árbol actual son andamiaje: no aplican reglas fiscales verificadas.
+- La Fase 1 calcula borradores deterministas. Algunas reglas están citadas; otras siguen `unverified`.
 - TicketBAI, SILTRA, Modelo 200 y LPH/CCCat no están implementados.
-- Los metadatos normativos no están verificados.
+- Los metadatos normativos globales de `manifest.json` no están verificados.
+- Fuente consultada, sin dictamen jurídico: Reglamento (UE) 2024/1689, EUR-Lex, 2026-12-27.
 - `liability_backed` es falso: no hay cobertura de responsabilidad civil asociada a la salida.
 - La herramienta no puede presentar trámites.
 

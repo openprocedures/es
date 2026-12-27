@@ -24,4 +24,5 @@ suplidos_excluded_from_tax_base: true
 notes: >
   El tipo general del 21 por ciento y los reducidos del 10 y 4 por ciento están
   citados. El motor no decide el tipo de un bien concreto: usa el tipo informado
-  en la factura y rechaza tipos no listados.
+  en la factura y rechaza tipos no listados. El tipo cero existe en la norma;
+  las casillas 150 a 152 del 303 no se calculan en Fase 1.

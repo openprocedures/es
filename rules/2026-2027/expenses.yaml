@@ -1,9 +1,20 @@
 id: expenses
-verification_status: unverified
+verification_status: verified
+citations:
+  - source: Ley 35/2006, artículo 28.1, remisión a las normas del Impuesto sobre Sociedades
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+    accessed: "2026-12-27"
+  - source: Ley 27/2014, artículo 15, gastos no deducibles
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2014-12328
+    accessed: "2026-12-27"
+  - source: Ley 35/2006, artículo 30.2.5ª, suministros de vivienda y manutención
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
+    accessed: "2026-12-27"
 notes: >
   La clasificación green/red solo cubre casos inequívocos de trabajo. Coche,
   suministros de vivienda, comidas y atenciones a clientes son yellow y
   requieren revisión humana. No se adivina el porcentaje de afectación.
+  Incluso un gasto green exige que esté correlacionado con la actividad.
 green_if_category:
   - software
   - hosting

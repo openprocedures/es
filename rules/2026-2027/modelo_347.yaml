@@ -10,6 +10,31 @@ citations:
 threshold_eur: "3005.06"
 amount_includes_vat: true
 aggregation: annual_by_counterparty_hash
+record_design:
+  verification_status: verified
+  citations:
+    - source: Diseños lógicos AEAT modelo 347, ejercicio 2025 y siguientes
+      url: https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/DR_300_399/archivos/347.pdf
+      accessed: "2026-12-27"
+    - source: Orden HAC/1431/2025, BOE-A-2025-25390
+      url: https://www.boe.es/buscar/doc.php?id=BOE-A-2025-25390
+      accessed: "2026-12-27"
+  record_types:
+    "1": Registro del declarante
+    "2": Registro de declarado o de inmueble
+  keys:
+    A: Adquisiciones de bienes y servicios superiores a 3.005,06 euros
+    B: Entregas de bienes y prestaciones de servicios superiores a 3.005,06 euros
+    C: Cobros por cuenta de terceros superiores a 300,51 euros
+    D: Adquisiciones al margen de actividad empresarial por entidades tasadas
+    E: Subvenciones, auxilios y ayudas de Administraciones Públicas
+    F: Ventas de agencia de viaje
+    G: Compras de agencia de viaje
+  quarterly_breakdown: true
+  file_generation: false
 notes: >
   La agregación usa sha256(salt + NIF normalizado). El umbral se evalúa sobre
   el año natural. Un trimestre aislado no cierra la obligación anual.
+  El diseño de registro, las claves A a G y el desglose trimestral están
+  citados. El motor no genera el fichero de 500 posiciones: el profesional
+  transcribe en la Sede tras reidentificar a cada tercero.

@@ -8,7 +8,7 @@ Fuente: instrucciones AEAT del modelo 130. Las casillas 08 a 11 (actividades agr
 
 1. Abre el borrador local del trimestre y confirma que los importes son acumulados desde el 1 de enero.
 2. Revisa los gastos `yellow` antes de aceptarlos en la casilla 02.
-3. Confirma los gastos de difícil justificación: 10 por ciento con tope 3.000 euros en 2026; 5 por ciento con tope 2.000 euros en 2027, sujetos a revisión.
+3. Confirma los gastos de difícil justificación: 5 por ciento con tope 2.000 euros en los pagos 1T a 3T de 2026 y en 2027; 10 por ciento con tope 3.000 euros en el 4T de 2026, sujetos a revisión.
 
 ## Presentación manual con FNMT o Cl@ve
 

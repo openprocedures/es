@@ -35,20 +35,22 @@ class RulesCatalog:
         return str(RulesCatalog.load_file(repo_root, "manifest.yaml")["rules_version"])
 
     @staticmethod
+    def _collect_citations(node: Any, found: list[str]) -> None:
+        if isinstance(node, dict):
+            for item in node.get("citations") or []:
+                if isinstance(item, dict) and item.get("source"):
+                    found.append(str(item["source"]))
+            for value in node.values():
+                RulesCatalog._collect_citations(value, found)
+        elif isinstance(node, list):
+            for value in node:
+                RulesCatalog._collect_citations(value, found)
+
+    @staticmethod
     def citations(repo_root: Path) -> list[str]:
         found: list[str] = []
         for path in sorted(RulesCatalog.root(repo_root).glob("*.yaml")):
-            data = RulesCatalog.load_file(repo_root, path.name)
-            for item in data.get("citations") or []:
-                source = item.get("source")
-                if source:
-                    found.append(str(source))
-            for nested in data.values():
-                if isinstance(nested, dict):
-                    for item in nested.get("citations") or []:
-                        source = item.get("source")
-                        if source:
-                            found.append(str(source))
+            RulesCatalog._collect_citations(RulesCatalog.load_file(repo_root, path.name), found)
         unique: list[str] = []
         for item in found:
             if item not in unique:
