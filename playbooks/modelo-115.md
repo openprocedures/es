@@ -2,7 +2,7 @@
 
 **DRAFT — PENDING HUMAN REVIEW.** Esta guía no presenta el modelo.
 
-Fuente: diseño de registro AEAT modelo 115 versión 1.2, campos 01 a 05, y artículo 100 del Reglamento IRPF (retención 19 por ciento). Las exclusiones (rentas anuales no superiores a 900 euros, arrendador del grupo IAE 861 y otras) quedan `unverified` para aplicación automática: el motor no las aplica solo.
+Fuente: diseño de registro AEAT modelo 115 versión 1.2, campos 01 a 05, y artículo 100 del Reglamento IRPF (retención 19 por ciento). Las exclusiones del artículo 75.3.g del Reglamento IRPF (rentas anuales no superiores a 900 euros, arrendador del grupo IAE 861 y vivienda de empleados) están citadas. El motor no las aplica solo: marca revisión humana.
 
 ## Antes de abrir la Sede
 

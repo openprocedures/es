@@ -15,7 +15,7 @@ La herramienta:
 
 ## Estado de verificación
 
-Algunas reglas de `rules/2026-2027/` citan fuentes oficiales y tienen tests. Otras permanecen `unverified`. Una regla solo puede marcarse `verified` si hay cita y tests superados. Aunque una regla esté citada, el resultado sigue siendo un borrador.
+Algunas reglas de `rules/2026-2027/` citan fuentes oficiales y tienen tests. Otras permanecen `unverified`. Una regla solo puede marcarse `verified` si hay cita y tests superados. Aunque una regla esté citada, el resultado sigue siendo un borrador. La matriz vigente está en `VERIFICATION.md`.
 
 `liability_backed` es `false`. No hay cobertura de responsabilidad civil asociada a la salida.
 

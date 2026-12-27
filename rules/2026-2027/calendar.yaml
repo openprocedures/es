@@ -2,7 +2,7 @@ id: calendar
 verification_status: verified
 citations:
   - source: Instrucciones AEAT modelo 303 2026, plazos trimestrales
-    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2026.html
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2026/instrucciones-02-12-2t-4t-2026.html
     accessed: "2026-12-27"
   - source: Instrucciones AEAT modelo 130, plazos
     url: https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html
@@ -10,8 +10,14 @@ citations:
   - source: Instrucciones AEAT modelo 111, plazos trimestrales
     url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/pagos-cuenta/modelo-111-reten_____moniales-imputaciones-renta-autoliquidacion_/instrucciones.html
     accessed: "2026-12-27"
+  - source: AEAT procedimiento modelo 115, veinte primeros días del trimestre siguiente
+    url: https://sede.agenciatributaria.gob.es/Sede/procedimientos/GH02.shtml
+    accessed: "2026-12-27"
   - source: AEAT plazo modelo 347
     url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazo-presentacion-modelo-347.html
+    accessed: "2026-12-27"
+  - source: AEAT plazos de presentación modelo 347, campaña 2027
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazos-presentacion.html
     accessed: "2026-12-27"
 quarterly:
   "1T": {open: "04-01", close: "04-20"}
@@ -20,7 +26,7 @@ quarterly:
   "4T_303_130": {open: "01-01", close: "01-30"}
   "4T_111_115": {open: "01-01", close: "01-20"}
 annual:
-  modelo_347: {month: 2, note: febrero del año siguiente}
+  modelo_347: {month: 2, note: febrero del año siguiente; la campaña 2027 abre el 1 de febrero y cierra el 1 de marzo}
 notes: >
   Si el vencimiento cae en sábado o inhábil, las instrucciones oficiales lo
   trasladan al siguiente día hábil. El motor no calcula el calendario laboral.

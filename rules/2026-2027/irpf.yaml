@@ -13,6 +13,7 @@ gastos_dificil_justificacion:
   "2026":
     rate: "0.10"
     annual_cap: "3000.00"
+    applies_from_period: "4T"
     verification_status: verified
     citations:
       - source: Real Decreto-ley 43/2026, disposición adicional sexagésima séptima LIRPF
@@ -22,7 +23,22 @@ gastos_dificil_justificacion:
         url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27040
         accessed: "2026-12-27"
       - source: AEAT novedades normativa 2026
-        url: https://www3.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026.html
+        url: https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026.html
+        accessed: "2026-12-27"
+    notes: >
+      El incremento al 10 por ciento y el tope de 3.000 euros rigen el periodo
+      impositivo 2026 y el pago fraccionado del cuarto trimestre. Los pagos 1T,
+      2T y 3T de 2026 usan la regla general del artículo 30 del Reglamento IRPF.
+  "2026_pagos_1t_3t":
+    rate: "0.05"
+    annual_cap: "2000.00"
+    verification_status: verified
+    citations:
+      - source: Artículo 30.2ª Reglamento IRPF, Real Decreto 439/2007
+        url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820
+        accessed: "2026-12-27"
+      - source: AEAT novedades normativa 2026, aplicación en el 4T
+        url: https://sede.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026.html
         accessed: "2026-12-27"
   "2027":
     rate: "0.05"
@@ -30,7 +46,10 @@ gastos_dificil_justificacion:
     verification_status: verified
     citations:
       - source: Artículo 30.2ª Reglamento IRPF, Real Decreto 439/2007
-        url: https://www.hacienda.gob.es/DocLeyes/onlinelt/C02.02.2007.03.30rd.439.irpf.regl_te_15244.htm
+        url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820
+        accessed: "2026-12-27"
+      - source: Ley 35/2006, artículo 30.2.4ª, tope 2.000 euros
+        url: https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764
         accessed: "2026-12-27"
     notes: >
       Para 2027 se aplica la regla general del artículo 30, salvo prórroga

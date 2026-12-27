@@ -13,7 +13,7 @@ Este repositorio no es el responsable del tratamiento. El responsable es el desp
 
 ## 2. Encargo y alcance de la herramienta
 
-OpenProcedures España es un andamiaje local de ayuda procedimental. En el estado actual:
+OpenProcedures España es una herramienta local de ayuda procedimental. En el estado actual:
 
 - trata datos únicamente en la máquina del despacho;
 - anonimiza identificadores mediante el airlock local antes de cualquier otro proceso;
@@ -54,5 +54,6 @@ El despacho debe documentar cómo atiende acceso, rectificación, supresión, op
 
 ## 8. Revisión
 
-Fecha de la plantilla: andamiaje inicial.  
+Fecha de la plantilla: 2026-12-27.  
+Fuente consultada, sin revisión jurídica profesional: Reglamento (UE) 2016/679, artículo 30, EUR-Lex.  
 Próxima revisión: cuando un profesional cualificado adapte el texto al despacho real.

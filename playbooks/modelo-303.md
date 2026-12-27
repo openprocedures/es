@@ -30,7 +30,7 @@ Régimen general, tipos verificados:
 - Casilla 45: total a deducir.
 - Casilla 46: resultado del régimen general.
 - Casilla 59: prestaciones intracomunitarias de servicios. Crúzala con el 349 si hay ROI.
-- Casillas 64, 66, 69 y 71: suma de resultados, atribución al Estado, resultado y resultado de la liquidación.
+- Casillas 64, 66, 69 y 71: suma de resultados, atribución al Estado, resultado de la autoliquidación y resultado de la liquidación. En el flujo simplificado, 69 y 71 coinciden con 66 si no hay compensación de periodos anteriores.
 
 ## Comprobaciones humanas
 

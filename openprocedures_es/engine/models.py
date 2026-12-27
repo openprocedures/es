@@ -146,7 +146,11 @@ class Phase1Models:
             elif classified["risk_level"] == "yellow":
                 yellow.append(record.get("composite_key"))
         net_before = income - expenses
-        gdj_rules = (rules.get("gastos_dificil_justificacion") or {}).get(str(year)) or {}
+        gdj_block = rules.get("gastos_dificil_justificacion") or {}
+        if year == 2026 and period != "4T":
+            gdj_rules = gdj_block.get("2026_pagos_1t_3t") or {}
+        else:
+            gdj_rules = gdj_block.get(str(year)) or {}
         gdj = Money.parse("0")
         if net_before > 0 and gdj_rules:
             gdj = Money.mul(net_before, gdj_rules.get("rate", "0"))
@@ -187,11 +191,19 @@ class Phase1Models:
             "boxes": boxes,
             "gastos_dificil_justificacion": Money.format(gdj),
             "yellow_expenses": yellow,
-            "verification_status": "verified",
+            "verification_status": RulesCatalog.load_file(repo_root, "modelo_130.yaml").get(
+                "verification_status", "unverified"
+            ),
             "citations": [
                 "Instrucciones AEAT modelo 130",
                 "Artículo 30 Reglamento IRPF / DA 67ª LIRPF 2026",
             ],
+            "gastos_dificil_justificacion_rule": {
+                "rate": gdj_rules.get("rate"),
+                "annual_cap": gdj_rules.get("annual_cap"),
+                "period": period,
+                "year": year,
+            },
         }
 
     @staticmethod
@@ -234,10 +246,19 @@ class Phase1Models:
         base = Money.parse("0")
         withheld = Money.parse("0")
         review = []
+        annual_by_landlord: dict[str, Any] = defaultdict(lambda: Money.parse("0"))
+        threshold = Money.parse(
+            ((rules.get("exemptions") or {}).get("annual_rent_threshold_eur")) or "900.00"
+        )
         for record in received:
-            if not Phase1Models._in_period(str(record.get("fecha")), year, period):
-                continue
             if str(record.get("categoria") or "") != "alquiler":
+                continue
+            fecha = str(record.get("fecha") or "")
+            if fecha.startswith(str(year)):
+                annual_by_landlord[str(record.get("counterparty_hash") or "")] += Money.parse(
+                    record.get("base_eur")
+                )
+            if not Phase1Models._in_period(fecha, year, period):
                 continue
             perceptores.add(str(record.get("counterparty_hash")))
             line_base = Money.parse(record.get("base_eur"))
@@ -247,6 +268,16 @@ class Phase1Models:
             withheld += declared if declared > 0 else expected
             if declared and declared != expected:
                 review.append("la retención de alquiler no coincide con el 19 por ciento de la base sin IVA")
+        for digest, annual in sorted(annual_by_landlord.items()):
+            if digest and annual <= threshold:
+                review.append(
+                    "posible exclusión de retención: rentas anuales no superiores a 900 euros; revisión humana"
+                )
+                break
+        if perceptores:
+            review.append(
+                "las exclusiones IAE 861 y vivienda de empleados no se aplican solas; revisión humana"
+            )
         boxes = {
             "01": str(len(perceptores)),
             "02": Money.format(base),
@@ -280,14 +311,62 @@ class Phase1Models:
             if not key:
                 continue
             totals[key] += Money.parse(record.get("total_eur"))
+        quarterly: dict[str, dict[str, Any]] = defaultdict(
+            lambda: {
+                "1T": Money.parse("0"),
+                "2T": Money.parse("0"),
+                "3T": Money.parse("0"),
+                "4T": Money.parse("0"),
+            }
+        )
+        keys_seen: dict[str, set[str]] = defaultdict(set)
+        for record in issued:
+            fecha = str(record.get("fecha") or "")
+            if not fecha.startswith(str(year)):
+                continue
+            key = str(record.get("counterparty_hash") or "")
+            if not key:
+                continue
+            month = int(fecha[5:7]) if len(fecha) >= 7 else 0
+            quarter = {1: "1T", 2: "1T", 3: "1T", 4: "2T", 5: "2T", 6: "2T", 7: "3T", 8: "3T", 9: "3T"}.get(
+                month, "4T"
+            )
+            quarterly[key][quarter] += Money.parse(record.get("total_eur"))
+            keys_seen[key].add("B")
+        for record in received:
+            fecha = str(record.get("fecha") or "")
+            if not fecha.startswith(str(year)):
+                continue
+            key = str(record.get("counterparty_hash") or "")
+            if not key:
+                continue
+            month = int(fecha[5:7]) if len(fecha) >= 7 else 0
+            quarter = {1: "1T", 2: "1T", 3: "1T", 4: "2T", 5: "2T", 6: "2T", 7: "3T", 8: "3T", 9: "3T"}.get(
+                month, "4T"
+            )
+            quarterly[key][quarter] += Money.parse(record.get("total_eur"))
+            keys_seen[key].add("A")
         declared = []
         for key, amount in sorted(totals.items()):
             if amount > threshold:
-                declared.append({"counterparty_hash": key, "importe_eur": Money.format(amount)})
+                declared.append(
+                    {
+                        "counterparty_hash": key,
+                        "importe_eur": Money.format(amount),
+                        "claves_sugeridas": sorted(keys_seen.get(key) or []),
+                        "desglose_trimestral": {
+                            quarter: Money.format(quarterly[key][quarter])
+                            for quarter in ("1T", "2T", "3T", "4T")
+                        },
+                    }
+                )
+        design = rules.get("record_design") or {}
         return {
             "procedure": "es.aeat.347",
             "threshold_eur": Money.format(threshold),
             "counterparties": declared,
+            "record_design_verified": design.get("verification_status") == "verified",
+            "file_generation": False,
             "verification_status": rules.get("verification_status", "unverified"),
             "citations": [item.get("source") for item in rules.get("citations") or []],
         }
@@ -318,11 +397,18 @@ class Phase1Models:
             for (clave, digest), amount in sorted(grouped.items())
         ]
         status = "blocked" if alerts else "draft"
+        periodicity = rules.get("periodicity") or {}
         return {
             "procedure": "es.aeat.349",
             "status": status,
             "alerts": alerts,
             "lines": lines,
+            "periodicity": {
+                "verification_status": periodicity.get("verification_status", "unverified"),
+                "decision": "human_review",
+                "default": periodicity.get("default"),
+                "quarterly_if_under_eur": periodicity.get("quarterly_if_under_eur"),
+            },
             "verification_status": rules.get("verification_status", "unverified"),
             "citations": [item.get("source") for item in rules.get("citations") or []],
         }
@@ -338,10 +424,21 @@ class Phase1Models:
         if context.get("roi_intracommunity"):
             obligations.extend((rules.get("obligation_matrix") or {}).get("if_roi_and_intracommunity") or [])
         obligations.extend((rules.get("obligation_matrix") or {}).get("if_counterparty_over_347_threshold") or [])
+        phase1_boxes = rules.get("phase1_boxes") or {}
+        suggested_boxes = ["510"]
+        if context.get("pays_professional_withholding"):
+            suggested_boxes.extend(["701", "721"])
+        if context.get("pays_urban_rent_withholding"):
+            suggested_boxes.extend(["702", "722"])
         return {
             "procedure": "es.aeat.036",
             "onboarding_questions": rules.get("onboarding_questions"),
             "obligations": obligations,
+            "phase1_boxes": {
+                "verification_status": phase1_boxes.get("verification_status", "unverified"),
+                "suggested": suggested_boxes,
+                "labels": phase1_boxes.get("boxes") or {},
+            },
             "verification_status": "unverified",
             "citations": [item.get("source") for item in rules.get("citations") or []],
         }

@@ -91,7 +91,8 @@ class Phase1Onboarding:
             "modelo_036": modelo_036,
             "verification_status": "unverified",
             "hint": (
-                "Las casillas concretas del impreso 036 siguen unverified. "
+                "Las casillas 510, 701, 721, 702 y 722 del subconjunto de Fase 1 están citadas. "
+                "El impreso 036 completo sigue unverified. "
                 "El alta censal se presenta fuera de esta herramienta."
             ),
         }

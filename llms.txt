@@ -4,7 +4,8 @@
 
 ## Alcance
 
-- rules_version: 2026-2027.1
+- rules_version: 2026-2027.2
+- verification_matrix: VERIFICATION.md
 - Incluye: 036 (matriz), libros registro, 303, 130, 111, 115, 347, 349, validador estructural de factura, RETA 2026 orientativo.
 - Fuera: IGIC, TicketBAI, Navarra, módulos, empleados, prorrata, recargo, SL, OSS/IOSS, anuales, 402/x402.
 

@@ -30,7 +30,7 @@ La demo no necesita variables de entorno. Usa datos sintéticos y escribe libros
 
 ## Revisión humana
 
-Lee [`DISCLAIMER.md`](DISCLAIMER.md). Algunas reglas están citadas y probadas; otras siguen `unverified`. Un borrador no es una declaración presentada.
+Lee [`DISCLAIMER.md`](DISCLAIMER.md) y [`VERIFICATION.md`](VERIFICATION.md). Algunas reglas están citadas y probadas; otras siguen `unverified`. Un borrador no es una declaración presentada.
 
 ## CI
 

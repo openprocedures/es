@@ -36,12 +36,17 @@ class RetaProjector:
 
     @staticmethod
     def project(monthly_net: Any, repo_root: Path, year: int = 2026) -> dict[str, Any]:
+        rules = RulesCatalog.load_file(repo_root, "reta_2026.yaml")
         if year != 2026:
+            pending = rules.get("reta_2027") or {}
             return {
+                "year": year,
                 "verification_status": "unverified",
                 "message": "No hay tabla RETA 2027 verificada en este repositorio.",
+                "citations": [item.get("source") for item in pending.get("citations") or []],
+                "known": pending.get("known") or {},
+                "draft_only": True,
             }
-        rules = RulesCatalog.load_file(repo_root, "reta_2026.yaml")
         chosen = None
         for bracket in rules.get("brackets") or []:
             if RetaProjector._matches(monthly_net, bracket):
@@ -55,6 +60,8 @@ class RetaProjector:
             Money.parse(rates.get("contingencias_comunes", "0"))
             + Money.parse(rates.get("contingencias_profesionales", "0"))
             + Money.parse(rates.get("mei", "0"))
+            + Money.parse(rates.get("cese_actividad", "0"))
+            + Money.parse(rates.get("formacion_profesional", "0"))
         )
         cuota = Money.mul(base, rate_sum)
         return {

@@ -139,7 +139,7 @@ class Phase1Pipeline:
             "reta_projection": RetaProjector.project(
                 (context.get("ytd_aggregates") or {}).get("monthly_net_eur") or "1500.00",
                 repo_root,
-                year if year == 2026 else 2026,
+                year,
             ),
             "autonomo_vs_sl": AutonomoSlSimulator.compare(
                 (context.get("ytd_aggregates") or {}).get("income_eur") or "0",

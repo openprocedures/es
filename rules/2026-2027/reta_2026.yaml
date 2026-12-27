@@ -4,6 +4,9 @@ citations:
   - source: Orden PJC/297/2026, artículo 18, BOE-A-2026-7296
     url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296
     accessed: "2026-12-27"
+  - source: Orden PJC/297/2026, artículo 37, cese de actividad y formación profesional
+    url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296
+    accessed: "2026-12-27"
   - source: Seguridad Social, bases de cotización RETA 2026
     url: https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/10724/1320/1322/base%20de%20cotizacion
     accessed: "2026-12-27"
@@ -13,6 +16,8 @@ rates:
   contingencias_comunes: "0.2830"
   contingencias_profesionales: "0.0130"
   mei: "0.0090"
+  cese_actividad: "0.0090"
+  formacion_profesional: "0.0010"
 brackets:
   - table: reducida
     tramo: 1
@@ -106,8 +111,23 @@ brackets:
     base_min: "1928.10"
     base_max: "5101.20"
 notes: >
-  La proyección usa la base mínima del tramo y los tipos citados. No sustituye
-  la elección de base ni una regularización de la Seguridad Social.
+  La proyección usa la base mínima del tramo y los tipos citados, incluidos
+  cese de actividad y formación profesional. No sustituye la elección de base
+  ni una regularización de la Seguridad Social.
 reta_2027:
   verification_status: unverified
-  notes: No hay tabla 2027 verificada en este repositorio.
+  citations:
+    - source: Real Decreto-ley 46/2026, artículo 3, BOE-A-2026-26373
+      url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-26373
+      accessed: "2026-12-27"
+    - source: Ley General de la Seguridad Social, disposición transitoria cuadragésima tercera, MEI 2027
+      url: https://www.boe.es/buscar/act.php?id=BOE-A-2023-6967
+      accessed: "2026-12-27"
+  known:
+    mei_2027: "0.0100"
+    tables_by_reference: Real Decreto-ley 13/2022, disposición transitoria primera, año 2025
+    cuota_reducida_eur: "80.00"
+  notes: >
+    No hay Orden de cotización 2027 ni importe publicado del tope máximo que
+    actualiza las bases de los tramos 11 y 12. El motor no emite tabla ni
+    cuota 2027.

@@ -32,4 +32,5 @@ class ExpenseClassifier:
             "risk_level": level,
             "auto_deductible": deductible,
             "requires_human_review": level != "green",
+            "verification_status": rules.get("verification_status", "unverified"),
         }

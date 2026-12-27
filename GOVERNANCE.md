@@ -35,7 +35,7 @@ El repositorio es el andamiaje público de referencia de España para OpenProced
 
 ## Publicaciones y versionado
 
-Este repositorio sigue siendo un andamiaje. Aún no hay una publicación.
+La Fase 1 produce borradores locales. Aún no hay una publicación etiquetada.
 
 Cuando empiecen las publicaciones:
 
@@ -75,7 +75,7 @@ El nombre del check de CI obligatorio es `scaffold`. El workflow de `.github/wor
 
 ## Actualizaciones normativas
 
-`normative/boe_registry.json` empieza sin verificar. `normative/scripts/check_boe_updates.py` no contacta fuentes oficiales. Una actualización verificada futura debe registrar la fuente, la fecha y el revisor. Hasta entonces, los agentes detienen los cálculos.
+`normative/boe_registry.json` sigue sin un identificador BOE global verificado. `normative/scripts/check_boe_updates.py` no contacta fuentes oficiales. Las reglas de `rules/2026-2027/` solo pueden marcarse `verified` con cita oficial y tests. El resultado sigue siendo Draft-Only.
 
 ## Informes de seguridad
 

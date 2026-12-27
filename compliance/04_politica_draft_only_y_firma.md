@@ -10,7 +10,7 @@ OpenProcedures España solo puede leer, validar y generar borradores locales, fi
 ## 2. Qué produce la herramienta
 
 - Texto o JSON anonimizado.
-- Un borrador de andamiaje marcado como no verificado.
+- Un borrador local marcado como Draft-Only y pendiente de revisión humana.
 - Un bloque de auditoría con hashes, versión de reglas, marca de tiempo y lista de revisión humana.
 - Un apunte en el registro local del cliente.
 

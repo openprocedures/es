@@ -2,7 +2,7 @@
 
 **DRAFT — PENDING HUMAN REVIEW.** Esta guía no presenta el modelo.
 
-Fuente: AEAT, obligados del modelo 347, umbral 3.005,06 euros anuales, IVA incluido, por contraparte. El diseño de registro campo a campo del 347 no se ha verificado aquí y queda `unverified`.
+Fuente: AEAT, obligados del modelo 347, umbral 3.005,06 euros anuales, IVA incluido, por contraparte. El diseño de registro del ejercicio 2025 y siguientes, las claves A a G y el desglose trimestral están citados. El motor no genera el fichero de 500 posiciones.
 
 ## Antes de abrir la Sede
 
@@ -22,8 +22,8 @@ Fuente: AEAT, obligados del modelo 347, umbral 3.005,06 euros anuales, IVA inclu
 - Identificación del declarante: fuera de esta herramienta, en la Sede.
 - Relación de terceros: una línea por contraparte que supere 3.005,06 euros anuales con IVA.
 - Importe anual: suma de `total_eur` del libro, IVA incluido, suplidos incluidos en el total de factura.
-- Desglose trimestral del impreso: `unverified` en este repositorio; el profesional lo completa en la Sede si el diseño vigente lo exige.
-- Claves de operación del 347: `unverified`; no se inventan aquí.
+- Desglose trimestral: el borrador suma 1T a 4T por hash; el profesional lo contrasta con el diseño vigente.
+- Claves de operación: A para adquisiciones y B para entregas se sugieren según el libro; C a G exigen revisión humana. El motor no inventa esas claves.
 
 ## Comprobaciones humanas
 

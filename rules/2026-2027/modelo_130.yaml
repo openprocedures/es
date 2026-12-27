@@ -19,4 +19,5 @@ boxes:
 notes: >
   La Fase 1 no calcula actividades agrícolas (casillas 08 a 11) ni la deducción
   de vivienda (casilla 16). Esas casillas quedan a cero salvo dato explícito
-  revisado por un humano.
+  revisado por un humano. En el flujo simplificado, 19 coincide con 14 cuando
+  15, 16 y 18 no se usan.

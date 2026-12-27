@@ -1,8 +1,8 @@
 # Guía paso a paso — Modelo 036
 
-**DRAFT — PENDING HUMAN REVIEW.** Las casillas concretas del impreso 036 siguen `unverified`. Esta guía no presenta el alta.
+**DRAFT — PENDING HUMAN REVIEW.** El impreso 036 completo sigue `unverified`. Esta guía no presenta el alta.
 
-Fuente de trabajo: guía práctica AEAT de cumplimentación del modelo 036, capítulo de retenciones. La matriz de obligaciones de Fase 1 es una ayuda, no un impreso cumplimentado.
+Fuente de trabajo: guía práctica AEAT de cumplimentación del modelo 036. Las casillas 510, 701, 721, 702 y 722 del subconjunto de Fase 1 están citadas. La matriz de obligaciones es una ayuda, no un impreso cumplimentado.
 
 ## Alta rápida en local
 
@@ -27,7 +27,14 @@ Fuente de trabajo: guía práctica AEAT de cumplimentación del modelo 036, cap�
 
 ## Casillas del impreso
 
-Las casillas concretas del 036 no se han verificado una a una. Quedan `unverified — requires human tax review before v0.1.0 tag`. El profesional las cumplimenta en la Sede con la guía oficial vigente.
+Subconjunto de Fase 1 citado en la guía AEAT:
+
+- Casilla 510: alta o baja en IVA régimen general.
+- Casillas 701 y 721: obligación y fecha de retenciones de actividades económicas, modelo 111.
+- Casillas 702 y 722: obligación y fecha de retenciones por arrendamiento urbano, modelo 115.
+- Casilla 700: retenciones del trabajo; la Fase 1 rechaza empleados.
+
+El resto del impreso 036 (identificación, IAE, ROI y demás casillas) sigue `unverified`. El profesional las cumplimenta en la Sede con la guía oficial vigente.
 
 ## Comprobaciones humanas
 
