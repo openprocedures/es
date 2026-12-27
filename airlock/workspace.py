@@ -58,7 +58,7 @@ class ClientWorkspace:
             raise ValueError("el identificador debe tener formato NIF, NIE o CIF sintético o real")
         if not salt:
             raise ValueError("hace falta la sal local")
-        material = f"{normalized}{salt}".encode("utf-8")
+        material = f"{normalized}{salt}".encode()
         return hashlib.sha256(material).hexdigest()
 
     @staticmethod

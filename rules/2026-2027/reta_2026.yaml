@@ -1,0 +1,113 @@
+id: reta_2026
+verification_status: verified
+citations:
+  - source: Orden PJC/297/2026, artículo 18, BOE-A-2026-7296
+    url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-7296
+    accessed: "2026-12-27"
+  - source: Seguridad Social, bases de cotización RETA 2026
+    url: https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores/10721/10724/1320/1322/base%20de%20cotizacion
+    accessed: "2026-12-27"
+year: 2026
+max_base: "5101.20"
+rates:
+  contingencias_comunes: "0.2830"
+  contingencias_profesionales: "0.0130"
+  mei: "0.0090"
+brackets:
+  - table: reducida
+    tramo: 1
+    net_min: null
+    net_max: "670.00"
+    base_min: "653.59"
+    base_max: "718.94"
+  - table: reducida
+    tramo: 2
+    net_min: "670.00"
+    net_max: "900.00"
+    base_min: "718.95"
+    base_max: "900.00"
+  - table: reducida
+    tramo: 3
+    net_min: "900.00"
+    net_max: "1166.70"
+    exclusive_max: true
+    base_min: "849.67"
+    base_max: "1166.70"
+  - table: general
+    tramo: 1
+    net_min: "1166.70"
+    net_max: "1300.00"
+    base_min: "950.98"
+    base_max: "1300.00"
+  - table: general
+    tramo: 2
+    net_min: "1300.00"
+    net_max: "1500.00"
+    base_min: "960.78"
+    base_max: "1500.00"
+  - table: general
+    tramo: 3
+    net_min: "1500.00"
+    net_max: "1700.00"
+    base_min: "960.78"
+    base_max: "1700.00"
+  - table: general
+    tramo: 4
+    net_min: "1700.00"
+    net_max: "1850.00"
+    base_min: "1143.79"
+    base_max: "1850.00"
+  - table: general
+    tramo: 5
+    net_min: "1850.00"
+    net_max: "2030.00"
+    base_min: "1209.15"
+    base_max: "2030.00"
+  - table: general
+    tramo: 6
+    net_min: "2030.00"
+    net_max: "2330.00"
+    base_min: "1274.51"
+    base_max: "2330.00"
+  - table: general
+    tramo: 7
+    net_min: "2330.00"
+    net_max: "2760.00"
+    base_min: "1356.21"
+    base_max: "2760.00"
+  - table: general
+    tramo: 8
+    net_min: "2760.00"
+    net_max: "3190.00"
+    base_min: "1437.91"
+    base_max: "3190.00"
+  - table: general
+    tramo: 9
+    net_min: "3190.00"
+    net_max: "3620.00"
+    base_min: "1519.61"
+    base_max: "3620.00"
+  - table: general
+    tramo: 10
+    net_min: "3620.00"
+    net_max: "4050.00"
+    base_min: "1601.31"
+    base_max: "4050.00"
+  - table: general
+    tramo: 11
+    net_min: "4050.00"
+    net_max: "6000.00"
+    base_min: "1732.03"
+    base_max: "5101.20"
+  - table: general
+    tramo: 12
+    net_min: "6000.00"
+    net_max: null
+    base_min: "1928.10"
+    base_max: "5101.20"
+notes: >
+  La proyección usa la base mínima del tramo y los tipos citados. No sustituye
+  la elección de base ni una regularización de la Seguridad Social.
+reta_2027:
+  verification_status: unverified
+  notes: No hay tabla 2027 verificada en este repositorio.

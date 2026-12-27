@@ -1,52 +1,33 @@
 # OpenProcedures España
 
-> Repositorio de referencia de España en modo Draft-Only. Airlock local, aislamiento de clientes con sal e historial de auditoría. Sin presentación de trámites.
+> Fase 1 v0.1.0, Draft-Only. Motor local determinista para autónomos de servicios en territorio común. Sin presentación de trámites.
 
-## Puntos de entrada
+## Alcance
 
-- AGENTS.md: contrato operativo para agentes. La primera directiva es Draft-Only.
-- SKILL.md: protocolo raíz de ejecución.
-- manifest.json: jurisdicción, indicadores DRAFT_ONLY, estado normativo no verificado, índice de procedimientos y campos de protocolo HTTP 422/402.
-- .well-known/mcp.json: descriptor de descubrimiento sin capacidad de presentación.
-- README.md / README.es.md: páginas de aterrizaje en español para despachos.
+- rules_version: 2026-2027.1
+- Incluye: 036 (matriz), libros registro, 303, 130, 111, 115, 347, 349, validador estructural de factura, RETA 2026 orientativo.
+- Fuera: IGIC, TicketBAI, Navarra, módulos, empleados, prorrata, recargo, SL, OSS/IOSS, anuales, 402/x402.
 
-## Seguridad
+## CLI
 
-- Airlock primero: airlock/sanitizer.py y airlock/patterns_es.yaml.
-- Sal: OPENPROCEDURES_LOCAL_SALT o workspace/.local_salt. Nunca confirmes ni registres la sal.
-- Directorios de cliente: workspace/clients/<sha256(NIF+local_salt)>/.
-- Auditoría: bloque de trazabilidad de output.schema.json más audit_log.jsonl.
-- Los metadatos normativos no están verificados. Detén los cálculos si falla la comprobación de frescura.
+- python3 -m openprocedures_es demo
+- python3 -m openprocedures_es onboard --answers data/synthetic/onboarding_answers.json
+- python3 -m openprocedures_es prepare --client client_001 --context ... --issued ... --received ... [--bank ...]
+- python3 -m openprocedures_es validate-invoice --input ... (JSON o XML Facturae mínimo)
 
-## Procedimientos
+## MCP
 
-Solo andamiaje; el cálculo no está implementado:
+- adapters/mcp-server/server.py (stdio)
+- Herramientas: demo, sanitize_local_payload, prepare_phase1_draft, validate_invoice_structure
+- Prohibido: submit_filing, sign_with_certificate, call_aeat
 
-- procedures/fiscal/aeat/036
-- procedures/fiscal/aeat/303
-- procedures/fiscal/aeat/130
-- procedures/fiscal/aeat/111
-- procedures/fiscal/aeat/115
-- procedures/fiscal/aeat/347
-- procedures/fiscal/aeat/349
+## Límites
 
-Marcadores de fase posterior, no implementados:
-
-- procedures/fiscal/foral/ticketbai
-- procedures/laboral/tgss-siltra
-- procedures/mercantil/sociedades-200
-- procedures/fincas/lph-cccat
-
-## Otros directorios
-
-- compliance/: pack Despacho Seguro en borrador, pendiente de revisión profesional.
-- integrations/: marcadores de adaptadores, no implementados.
-- normative/: registro no verificado y stub de comprobación sin red.
-- tests/: fixtures sintéticos y comprobaciones automáticas.
-- LICENSE, LICENSE-MIT, LICENSE-APACHE: licencia dual MIT AND Apache-2.0.
-- CONTRIBUTING.md, GOVERNANCE.md, SECURITY.md, CODE_OF_CONDUCT.md, SUPPORT.md: reglas públicas de colaboración, revisión y soporte.
-- .github/: formularios de incidencias, plantilla de pull request, CODEOWNERS, Dependabot y CI.
+- draft_only: true
+- verification_status puede ser unverified
+- liability_backed: false
+- Revisión humana obligatoria
 
 ## Idioma
 
-Este repositorio está enteramente en español (castellano). El inglés es el idioma principal de OpenProcedures. No hay texto en catalán, ni en el contenido ni en los nombres de archivos o directorios.
+Repositorio en español. README.md en inglés. Sin catalán.

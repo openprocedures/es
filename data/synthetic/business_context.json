@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "client_alias": "client_demo",
+  "jurisdiction": "ES-COMMON",
+  "entity_type": "autonomo",
+  "vat_regime": "general",
+  "irpf_estimation": "directa_simplificada",
+  "roi_intracommunity": true,
+  "prorrata": false,
+  "recargo_equivalencia": false,
+  "has_employees": false,
+  "oss_ioss": false,
+  "iae_cnae": {"iae": "763", "cnae": "6201"},
+  "ytd_aggregates": {
+    "income_eur": "0.00",
+    "expense_eur": "0.00",
+    "withholding_supported_eur": "0.00",
+    "prior_130_payments_eur": "0.00",
+    "prior_year_net_eur": "8000.00",
+    "monthly_net_eur": "1500.00"
+  },
+  "fiscal_year": 2026,
+  "period": "1T",
+  "pays_professional_withholding": true,
+  "pays_urban_rent_withholding": true
+}

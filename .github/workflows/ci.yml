@@ -18,17 +18,26 @@ jobs:
       contents: read
     steps:
       - name: Obtener el código
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
       - name: Preparar Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
 
       - name: Instalar dependencias
         run: python -m pip install -r requirements.txt pip-audit
+
+      - name: Análisis estático
+        run: python -m ruff check airlock openprocedures_es tests scripts adapters
+
+      - name: Validación de tipos
+        run: python -m mypy airlock openprocedures_es adapters/mcp-server/server.py
+
+      - name: Validar esquemas JSON
+        run: python scripts/validate_schemas.py
 
       - name: Ejecutar tests
         run: python -m pytest

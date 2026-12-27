@@ -1,6 +1,6 @@
 # Registro de actividades de tratamiento (plantilla en borrador)
 
-**Estado:** borrador de plantilla. Pendiente de revisión y adaptación por el delegado de protección de datos o por un profesional cualificado del despacho.  
+**Estado:** borrador inicial, no asesoramiento jurídico formal. Pendiente de revisión y adaptación por el delegado de protección de datos o por un profesional cualificado del despacho.  
 **No es** un registro aprobado, ni asesoramiento jurídico, ni una declaración de cumplimiento ante la AEPD u otro organismo.
 
 ## 1. Responsable del tratamiento
@@ -41,7 +41,7 @@ En el diseño de este repositorio no hay cesión a OpenProcedures ni transferenc
 
 - Ejecución local y modo Draft-Only.
 - Airlock obligatorio antes de tratar contenido de clientes.
-- Aislamiento por directorio `sha256(identificador + sal local)`.
+- Aislamiento por directorio de alias opaco `workspace/clients/<client_alias>/`, alineado con `audit_record.client_alias`.
 - Sal local no versionada.
 - Prohibición de presentar trámites desde esta herramienta.
 - Revisión humana obligatoria antes de cualquier uso oficial.

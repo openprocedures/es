@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://openprocedures.local/spec/audit_record.schema.json",
+  "title": "Audit record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "rules_version",
+    "git_commit",
+    "timestamp_utc",
+    "client_alias",
+    "procedure",
+    "verification_status",
+    "input_hash",
+    "output_hash",
+    "rule_citations",
+    "risk_level",
+    "review_checklist",
+    "human_reviewer_signoff",
+    "draft_only"
+  ],
+  "properties": {
+    "rules_version": {"type": "string", "minLength": 1},
+    "git_commit": {"type": "string", "minLength": 1},
+    "timestamp_utc": {"type": "string", "minLength": 1},
+    "client_alias": {"type": "string", "minLength": 1},
+    "procedure": {"type": "string", "minLength": 1},
+    "verification_status": {"type": "string", "enum": ["verified", "unverified"]},
+    "input_hash": {"type": "string", "minLength": 64, "maxLength": 64},
+    "output_hash": {"type": "string", "minLength": 64, "maxLength": 64},
+    "rule_citations": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "risk_level": {"type": "string", "enum": ["green", "yellow", "red"]},
+    "review_checklist": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "human_reviewer_signoff": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reviewer_alias", "signed_at_utc", "decision", "notes"],
+      "properties": {
+        "reviewer_alias": {"type": ["string", "null"]},
+        "signed_at_utc": {"type": ["string", "null"]},
+        "decision": {"type": ["string", "null"]},
+        "notes": {"type": ["string", "null"]}
+      }
+    },
+    "draft_only": {"type": "boolean", "const": true},
+    "banner": {"type": "string"}
+  }
+}

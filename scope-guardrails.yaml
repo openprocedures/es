@@ -1,0 +1,40 @@
+id: scope-guardrails
+phase: "0.1.0"
+fail_closed: true
+reject_status: OUT_OF_SCOPE
+in_scope:
+  jurisdiction: ES-COMMON
+  entity_type: autonomo
+  vat_regime: general
+  irpf_estimation: directa_simplificada
+  has_employees: false
+  prorrata: false
+  recargo_equivalencia: false
+out_of_scope:
+  - id: igic_canarias
+    when: {jurisdiction: ES-CANARIAS}
+    message: Canarias tributa por IGIC y queda fuera de la Fase 1.
+  - id: ticketbai_pais_vasco
+    when: {jurisdiction: ES-PV}
+    message: El País Vasco y TicketBAI quedan fuera de la Fase 1.
+  - id: naticket_navarra
+    when: {jurisdiction: ES-NC}
+    message: Navarra y NaTicket quedan fuera de la Fase 1.
+  - id: modulos
+    when: {irpf_estimation: objetiva}
+    message: La estimación objetiva (módulos, modelo 131) queda fuera de la Fase 1.
+  - id: employees
+    when: {has_employees: true}
+    message: Los autónomos con empleados quedan fuera de la Fase 1.
+  - id: prorrata
+    when: {prorrata: true}
+    message: La prorrata de IVA queda fuera de la Fase 1.
+  - id: recargo_equivalencia
+    when: {recargo_equivalencia: true}
+    message: El recargo de equivalencia queda fuera de la Fase 1.
+  - id: sociedad
+    when: {entity_type: sl}
+    message: Las sociedades, incluida la SL, quedan fuera de la Fase 1.
+  - id: oss_ioss
+    when: {oss_ioss: true}
+    message: OSS e IOSS quedan fuera de la Fase 1.

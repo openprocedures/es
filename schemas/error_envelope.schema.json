@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://openprocedures.local/spec/error_envelope.schema.json",
+  "title": "Error envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ok", "code", "field", "message", "hint"],
+  "properties": {
+    "ok": {"type": "boolean", "const": false},
+    "code": {"type": "string", "minLength": 1},
+    "field": {"type": ["string", "null"]},
+    "message": {"type": "string", "minLength": 1},
+    "hint": {"type": "string", "minLength": 1},
+    "draft_only": {"type": "boolean"},
+    "status": {"type": "string"}
+  }
+}

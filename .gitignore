@@ -4,6 +4,26 @@ workspace/clients/**
 workspace/.local_salt
 .local_salt
 *.salt
+.salt
+.openprocedures/
+**/.openprocedures/
+
+# Real client documents and generated outputs
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.ods
+!data/synthetic/**/*.csv
+!tests/fixtures/**/*.csv
+workspace/clients/**/*.csv
+workspace/clients/**/*.xlsx
+workspace/clients/**/*.pdf
+outputs/
+client_outputs/
+**/libros_registro*.csv
+**/libros_registro*.xlsx
+**/audit_record.json
 
 # Python
 __pycache__/
@@ -16,6 +36,9 @@ venv/
 .coverage
 htmlcov/
 .mypy_cache/
+.ruff_cache/
+dist/
+build/
 
 # Editor and OS
 .DS_Store

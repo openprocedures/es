@@ -35,6 +35,14 @@ REQUIRED_DOCS = [
     "compliance/03_anexo_transparencia_eu_ai_act.md",
     "compliance/04_politica_draft_only_y_firma.md",
     "airlock/README.md",
+    "playbooks/modelo-036.md",
+    "playbooks/modelo-303.md",
+    "playbooks/modelo-130.md",
+    "playbooks/modelo-111.md",
+    "playbooks/modelo-115.md",
+    "playbooks/modelo-347.md",
+    "playbooks/modelo-349.md",
+    "playbooks/certificados-telematicos.md",
     "airlock/patterns_es.yaml",
     "airlock/vault_policy.json",
     "procedures/fiscal/aeat/036/PROCEDURE.md",
@@ -108,7 +116,7 @@ class TestDocsAndManifest:
         assert manifest["repository"]["license"] == "MIT AND Apache-2.0"
         assert manifest["normative_status"]["liability_backed"] is False
         for entry in manifest["capabilities"]["local_oss_procedures"]:
-            assert entry["status"] == "scaffold"
+            assert entry["status"] in {"scaffold", "phase1"}
         for entry in manifest["capabilities"]["placeholder_procedures"]:
             assert entry["status"] == "placeholder"
         paid = manifest["capabilities"]["paid_extensions_x402"]

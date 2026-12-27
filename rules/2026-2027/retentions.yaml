@@ -1,0 +1,23 @@
+id: retentions
+professional:
+  general: "0.15"
+  new_professional: "0.07"
+  verification_status: verified
+  citations:
+    - source: AEAT cuadro de tipos de retención, actividades profesionales
+      url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones/7_1-cuadro-relacion-tipos-retencion-porcentaje.html
+      accessed: "2026-12-27"
+    - source: Instrucciones AEAT modelo 111, casillas 07 a 09
+      url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/pagos-cuenta/modelo-111-reten_____moniales-imputaciones-renta-autoliquidacion_/instrucciones.html
+      accessed: "2026-12-27"
+rent_urban:
+  general: "0.19"
+  verification_status: verified
+  citations:
+    - source: Artículo 100 Reglamento IRPF, Real Decreto 439/2007
+      url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820
+      accessed: "2026-12-27"
+    - source: AEAT cuadro de tipos de retención, capital inmobiliario 19 por ciento
+      url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/folleto-actividades-economicas/7-otras-obligaciones-fiscales-retenciones/7_1-cuadro-relacion-tipos-retencion-porcentaje.html
+      accessed: "2026-12-27"
+  base_excludes_vat: true

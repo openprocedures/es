@@ -5,6 +5,7 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    versioning-strategy: increase-if-necessary
     labels:
       - dependencies
 
@@ -15,3 +16,7 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - dependencies
+    groups:
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"

@@ -1,0 +1,22 @@
+id: modelo_349
+verification_status: verified
+citations:
+  - source: Manual práctico IVA 2026, contenido del modelo 349
+    url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/manual-iva-2026/capitulo-09-declaraciones-informativas-iva-379/declaracion-recapitulativa-operac-intracomunitarias-modelo-349/contenido-modelo-349.html
+    accessed: "2026-12-27"
+  - source: Instrucciones AEAT modelo 349, claves de operación
+    url: https://sede.agenciatributaria.gob.es/static_files/Sede/Procedimiento_ayuda/GI28/instr_mod_349.pdf
+    accessed: "2026-12-27"
+keys:
+  E: Entregas intracomunitarias exentas de bienes
+  A: Adquisiciones intracomunitarias de bienes
+  S: Prestaciones intracomunitarias de servicios realizadas por el declarante
+  I: Adquisiciones intracomunitarias de servicios
+  T: Operaciones triangulares
+phase1_supported_keys:
+  - S
+  - I
+notes: >
+  La Fase 1 de autónomos de servicios usa sobre todo las claves S e I.
+  Las claves de bienes y triangulares se aceptan si aparecen, pero el caso
+  triangular de tests/cases permanece como escenario de revisión.

@@ -1,0 +1,12 @@
+include README.md
+include README.es.md
+include LICENSE
+include LICENSE-MIT
+include LICENSE-APACHE
+include NOTICE
+include manifest.json
+include scope-guardrails.yaml
+recursive-include rules *.yaml
+recursive-include schemas *.json
+recursive-include data/synthetic *
+recursive-include airlock *.yaml *.json

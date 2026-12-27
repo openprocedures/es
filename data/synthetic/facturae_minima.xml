@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Facturae>
+  <Parties>
+    <SellerParty>
+      <TaxIdentification>
+        <TaxIdentificationNumber>SYN-SELLER-001</TaxIdentificationNumber>
+      </TaxIdentification>
+    </SellerParty>
+  </Parties>
+  <Invoices>
+    <Invoice>
+      <InvoiceHeader>
+        <InvoiceNumber>1</InvoiceNumber>
+        <InvoiceSeriesCode>A</InvoiceSeriesCode>
+      </InvoiceHeader>
+      <InvoiceIssueData>
+        <IssueDate>2026-01-15</IssueDate>
+      </InvoiceIssueData>
+      <TaxesOutputs>
+        <Tax>
+          <TaxRate>21.00</TaxRate>
+          <TaxableBase>
+            <TotalAmount>1000.00</TotalAmount>
+          </TaxableBase>
+          <TaxAmount>
+            <TotalAmount>210.00</TotalAmount>
+          </TaxAmount>
+        </Tax>
+      </TaxesOutputs>
+      <InvoiceTotals>
+        <TotalGrossAmount>1210.00</TotalGrossAmount>
+      </InvoiceTotals>
+    </Invoice>
+  </Invoices>
+</Facturae>

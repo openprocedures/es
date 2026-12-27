@@ -7,7 +7,10 @@
     "committed_to_git": false,
     "logged": false,
     "environment_variable": "OPENPROCEDURES_LOCAL_SALT",
-    "fallback_file": "workspace/.local_salt",
+    "keyring_service": "openprocedures",
+    "fallback_file": "~/.openprocedures/salt",
+    "fallback_file_mode": "600",
+    "legacy_fallback_file": "workspace/.local_salt",
     "minimum_length": 16
   },
   "deanonymization_keys": {

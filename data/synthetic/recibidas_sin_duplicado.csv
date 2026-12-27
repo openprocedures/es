@@ -1,0 +1,18 @@
+fecha,serie,numero,nif_contraparte,base,tipo_iva,cuota,retencion,moneda,tipo_cambio,suplido,clave_349,categoria,inversion,rectificativa,descripcion
+2026-01-10,G,1,SYN-PRO-001,300.00,0.21,63.00,45.00,EUR,1,0,,gestoria,false,false,factura gestoria con retencion
+2026-01-12,G,2,SYN-SOFT-001,40.00,0.21,8.40,0.00,EUR,1,0,,software,false,false,suscripcion software
+2026-01-18,G,3,SYN-HOST-001,25.00,0.21,5.25,0.00,EUR,1,0,,hosting,false,false,hosting
+2026-01-25,G,4,SYN-RENT-001,900.00,0.21,189.00,171.00,EUR,1,0,,alquiler,false,false,alquiler oficina
+2026-02-02,G,5,SYN-OFF-001,60.00,0.21,12.60,0.00,EUR,1,0,,material_oficina,false,false,material oficina
+2026-02-08,G,6,SYN-CAR-001,120.00,0.21,25.20,0.00,EUR,1,0,,vehiculo,false,false,gasto vehiculo zona gris
+2026-02-14,G,7,SYN-HOME-001,80.00,0.21,16.80,0.00,EUR,1,0,,suministros_vivienda,false,false,suministro vivienda zona gris
+2026-02-20,G,8,SYN-MEAL-001,45.00,0.10,4.50,0.00,EUR,1,0,,comida,false,false,comida zona gris
+2026-02-22,G,9,SYN-GIFT-001,70.00,0.21,14.70,0.00,EUR,1,0,,atencion_cliente,false,false,atencion cliente zona gris
+2026-03-02,G,10,SYN-FORM-001,150.00,0.21,31.50,0.00,EUR,1,0,,formacion_actividad,false,false,formacion
+2026-03-06,G,11,SYN-INV-001,500.00,0.21,105.00,0.00,EUR,1,0,,software,true,false,bien de inversion
+2026-03-09,G,12,SYN-EU-002,200.00,0.00,0.00,0.00,EUR,1,0,I,software,false,false,servicio recibido UE
+2026-03-11,G,13,SYN-347-001,1000.00,0.21,210.00,0.00,EUR,1,0,,software,false,false,compra parcial 347
+2026-03-13,G,14,SYN-347-001,1100.00,0.21,231.00,0.00,EUR,1,0,,hosting,false,false,segunda compra 347
+2026-03-16,G,15,SYN-347-001,900.00,0.21,189.00,0.00,EUR,1,0,,material_oficina,false,false,tercera compra 347
+2026-03-19,G,16,SYN-FINE-001,100.00,0.00,0.00,0.00,EUR,1,0,,multa,false,false,multa no deducible
+2026-03-21,G,17,SYN-INS-001,55.00,0.21,11.55,0.00,EUR,1,0,,seguro_actividad,false,false,seguro actividad

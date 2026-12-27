@@ -1,0 +1,18 @@
+fecha,serie,numero,nif_contraparte,base,tipo_iva,cuota,retencion,moneda,tipo_cambio,suplido,clave_349,categoria,rectificativa,descripcion
+2026-01-15,A,1,SYN-CLI-001,1000.00,0.21,210.00,150.00,EUR,1,0,,,false,servicio nacional uno
+2026-01-20,A,2,SYN-CLI-002,800.00,0.21,168.00,120.00,EUR,1,0,,,false,servicio nacional dos
+2026-01-22,A,3,SYN-CLI-003,500.00,0.21,105.00,0.00,EUR,1,50.00,,,false,servicio con suplido
+2026-02-03,A,4,SYN-CLI-004,1200.00,0.21,252.00,180.00,EUR,1,0,,,false,servicio nacional tres
+2026-02-10,A,5,SYN-CLI-005,100.00,0.21,21.00,0.00,USD,0.92,0,,,false,servicio en USD convertido
+2026-02-18,A,6,SYN-CLI-006,90.00,0.21,18.90,0.00,GBP,1.15,0,,,false,servicio en GBP convertido
+2026-02-25,A,7,SYN-EU-001,700.00,0.00,0.00,0.00,EUR,1,0,S,,false,servicio B2B UE con ROI
+2026-03-01,A,8,SYN-CLI-007,400.00,0.10,40.00,0.00,EUR,1,0,,,false,servicio tipo reducido
+2026-03-05,A,9,SYN-CLI-008,250.00,0.21,52.50,0.00,EUR,1,0,,,false,servicio nacional cuatro
+2026-03-08,R,1,SYN-CLI-001,-200.00,0.21,-42.00,0.00,EUR,1,0,,,true,rectificativa negativa
+2026-03-12,A,10,SYN-CLI-009,3100.00,0.21,651.00,0.00,EUR,1,0,,,false,factura grande 347
+2026-03-15,A,11,SYN-CLI-010,150.00,0.21,31.50,0.00,EUR,1,0,,,false,servicio nacional cinco
+2026-03-18,A,12,SYN-CLI-011,175.00,0.21,36.75,0.00,EUR,1,0,,,false,servicio nacional seis
+2026-03-20,A,13,SYN-CLI-012,220.00,0.21,46.20,0.00,EUR,1,0,,,false,servicio nacional siete
+2026-03-22,A,14,SYN-CLI-013,80.00,0.04,3.20,0.00,EUR,1,0,,,false,servicio tipo superreducido
+2026-03-25,A,15,SYN-CLI-014,640.00,0.21,134.40,96.00,EUR,1,0,,,false,servicio con retencion
+2026-03-28,A,16,SYN-CLI-015,50.00,0.21,10.50,0.00,EUR,1,0,,,false,servicio pequeno

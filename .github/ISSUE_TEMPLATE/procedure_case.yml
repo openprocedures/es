@@ -6,6 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        **PROHIBIDO subir datos personales o fiscales reales.**
+        **No adjuntes facturas reales, NIF/NIE/CIF, IBAN ni exportaciones bancarias.**
         Usa solo identificadores sintéticos. No inventes un resultado de cálculo si las reglas siguen sin verificar.
   - type: input
     id: procedure

@@ -1,0 +1,26 @@
+id: calendar
+verification_status: verified
+citations:
+  - source: Instrucciones AEAT modelo 303 2026, plazos trimestrales
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/iva/modelo-303-iva-autoliquidacion_/instrucciones-2026.html
+    accessed: "2026-12-27"
+  - source: Instrucciones AEAT modelo 130, plazos
+    url: https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html
+    accessed: "2026-12-27"
+  - source: Instrucciones AEAT modelo 111, plazos trimestrales
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/pagos-cuenta/modelo-111-reten_____moniales-imputaciones-renta-autoliquidacion_/instrucciones.html
+    accessed: "2026-12-27"
+  - source: AEAT plazo modelo 347
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/plazo-presentacion-modelo-347.html
+    accessed: "2026-12-27"
+quarterly:
+  "1T": {open: "04-01", close: "04-20"}
+  "2T": {open: "07-01", close: "07-20"}
+  "3T": {open: "10-01", close: "10-20"}
+  "4T_303_130": {open: "01-01", close: "01-30"}
+  "4T_111_115": {open: "01-01", close: "01-20"}
+annual:
+  modelo_347: {month: 2, note: febrero del año siguiente}
+notes: >
+  Si el vencimiento cae en sábado o inhábil, las instrucciones oficiales lo
+  trasladan al siguiente día hábil. El motor no calcula el calendario laboral.

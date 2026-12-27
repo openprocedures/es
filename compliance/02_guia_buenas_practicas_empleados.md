@@ -12,7 +12,7 @@ Ayuda al personal administrativo a saber qué puede pasar por OpenProcedures Esp
 - Trabajar en el ordenador del despacho, no en un servicio externo de OpenProcedures.
 - Pasar facturas, libros, nóminas o exportaciones por el airlock local.
 - Generar un borrador de trabajo para que lo revise la persona responsable.
-- Guardar el borrador solo en la carpeta del cliente (`workspace/clients/<hash>/`).
+- Guardar el borrador solo en la carpeta del cliente (`workspace/clients/<alias>/`).
 - Anotar dudas para el profesional que firmará o presentará, si procede.
 
 ## Qué no puede hacer el personal
