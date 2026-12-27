@@ -35,7 +35,7 @@ Marcadores de fase posterior, no implementados:
 - procedures/fiscal/foral/ticketbai
 - procedures/laboral/tgss-siltra
 - procedures/mercantil/sociedades-200
-- procedures/finques/lph-cccat
+- procedures/fincas/lph-cccat
 
 ## Otros directorios
 
@@ -49,4 +49,4 @@ Marcadores de fase posterior, no implementados:
 
 ## Idioma
 
-Este repositorio está enteramente en español (castellano). El inglés es el idioma principal de OpenProcedures. No hay texto en catalán.
+Este repositorio está enteramente en español (castellano). El inglés es el idioma principal de OpenProcedures. No hay texto en catalán, ni en el contenido ni en los nombres de archivos o directorios.

@@ -94,8 +94,8 @@
         "implemented": false
       },
       {
-        "id": "es.finques.lph-cccat",
-        "path": "procedures/finques/lph-cccat",
+        "id": "es.fincas.lph-cccat",
+        "path": "procedures/fincas/lph-cccat",
         "status": "placeholder",
         "implemented": false
       }
