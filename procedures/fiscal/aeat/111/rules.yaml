@@ -1,0 +1,12 @@
+procedure_id: es.aeat.111
+status: scaffold
+rules_verified: false
+calculation: not_implemented
+rules_version: scaffold-unverified
+liability_backed: false
+human_review_checklist:
+- Confirmar cliente y periodo.
+- Comprobar la anonimización de perceptores e identificadores.
+- No tratar el borrador como declaración de retenciones verificada.
+- Completar la revisión humana antes de cualquier paso oficial.
+notes: Este andamiaje no declara reglas fiscales verificadas.

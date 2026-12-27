@@ -1,0 +1,44 @@
+name: Caso de procedimiento
+description: Propón un caso límite sintético o una corrección de documentación de un procedimiento.
+title: "[caso]: "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Usa solo identificadores sintéticos. No inventes un resultado de cálculo si las reglas siguen sin verificar.
+  - type: input
+    id: procedure
+    attributes:
+      label: Identificador del procedimiento
+      placeholder: es.aeat.303
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Descripción del caso
+      description: Describe el caso límite en lenguaje llano.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: JSON de entrada sintético
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Resultado esperado
+      description: Si no se conoce la salida esperada, dilo. No inventes cálculo fiscal.
+    validations:
+      required: true
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: Confirmación de datos
+      options:
+        - label: Este caso usa solo datos sintéticos o anonimizados.
+          required: true

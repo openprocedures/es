@@ -1,0 +1,47 @@
+name: Informe de error
+description: Informa de un defecto en el andamiaje, el airlock, el aislamiento, la auditoría, la documentación o el CI.
+title: "[error]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        No pegues datos reales de clientes, valores NIF/NIE/CIF, IBAN, nóminas, facturas, sales ni credenciales.
+        Usa solo ejemplos sintéticos. Las vulnerabilidades de seguridad van en un informe privado, no en este formulario.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen
+      description: ¿Qué falló y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproducción sintética
+      description: Pasos y entradas sintéticas únicamente.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Área
+      options:
+        - Airlock
+        - Aislamiento de clientes
+        - Rastro de auditoría
+        - Andamiaje de procedimiento
+        - Documentación
+        - CI
+        - Otra
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Confirmación de seguridad
+      options:
+        - label: Este informe no contiene datos reales de clientes, sales ni credenciales.
+          required: true
+        - label: Esto no es un informe privado de vulnerabilidad de seguridad.
+          required: true

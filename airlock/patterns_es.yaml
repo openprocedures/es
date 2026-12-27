@@ -1,0 +1,42 @@
+# Patrones locales de datos personales para España.
+# Estas expresiones identifican cadenas candidatas para la sustitución del airlock.
+# Son detectores técnicos, no reglas legales o fiscales verificadas.
+
+version: "scaffold-1"
+token_prefix: "tok"
+
+patterns:
+  - id: nie
+    description: NIE español (número de identidad de extranjero), con separadores opcionales
+    regex: '\b[XYZxyz][-\s]?\d{7}[-\s]?[A-Za-z]\b'
+    kind: NIE
+
+  - id: nif
+    description: NIF / DNI español (ocho dígitos más letra de control)
+    regex: '\b\d{8}[-\s]?[A-Za-z]\b'
+    kind: NIF
+
+  - id: cif
+    description: CIF / identificador fiscal de entidad español
+    regex: '\b[ABCDEFGHJNPQRSUVWabcdefghjnpqrsuvw][-\s]?\d{7}[-\s]?[0-9A-Ja-j]\b'
+    kind: CIF
+
+  - id: iban_es
+    description: IBAN español, compacto o agrupado de cuatro en cuatro
+    regex: '\bES\d{2}(?:[\s-]?\d{4}){5}\b'
+    kind: IBAN
+
+  - id: email
+    description: Dirección de correo electrónico
+    regex: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    kind: EMAIL
+
+  - id: phone_es
+    description: Número de teléfono español, con prefijo +34 opcional
+    regex: '(?:\+34[\s.-]?)?(?:\b|\()[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b'
+    kind: PHONE
+
+  - id: address_es
+    description: Línea conservadora de dirección postal española
+    regex: '\b(?:Calle|Avenida|Avda\.?|Plaza|Paseo|Camino|C/)\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9.''\- ]{3,80}'
+    kind: ADDRESS

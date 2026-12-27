@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://openprocedures.local/es/es.aeat.349/output.schema.json",
+  "title": "Scaffold procedure output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "procedure_id",
+    "status",
+    "execution_mode",
+    "calculation_performed",
+    "normative_verified",
+    "liability_backed",
+    "warning",
+    "draft",
+    "audit"
+  ],
+  "properties": {
+    "procedure_id": {
+      "type": "string",
+      "const": "es.aeat.349"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scaffold"
+      ]
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "DRAFT_ONLY"
+      ]
+    },
+    "calculation_performed": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "normative_verified": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "liability_backed": {
+      "type": "boolean",
+      "enum": [
+        false
+      ]
+    },
+    "warning": {
+      "type": "object"
+    },
+    "draft": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_hash",
+        "rules_version",
+        "output_hash",
+        "verification_timestamp",
+        "human_review_checklist"
+      ],
+      "properties": {
+        "input_hash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "rules_version": {
+          "type": "string"
+        },
+        "output_hash": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "verification_timestamp": {
+          "type": "string"
+        },
+        "human_review_checklist": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

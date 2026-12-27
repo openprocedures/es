@@ -1,0 +1,12 @@
+procedure_id: es.aeat.303
+status: scaffold
+rules_verified: false
+calculation: not_implemented
+rules_version: scaffold-unverified
+liability_backed: false
+human_review_checklist:
+- Confirmar cliente y periodo de trabajo.
+- Comprobar que el airlock eliminó identificadores en claro.
+- No interpretar el borrador como una liquidación de IVA verificada.
+- Revisar los registros de entrada antes de cualquier uso profesional posterior.
+notes: Este andamiaje no declara reglas fiscales verificadas.

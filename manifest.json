@@ -1,0 +1,123 @@
+{
+  "schema_version": "1.0.0",
+  "jurisdiction": {
+    "country_code": "ES",
+    "name": "España (Territorio Común)",
+    "sub_jurisdictions_supported": ["ES-AEAT"],
+    "sub_jurisdictions_roadmap": ["ES-PV", "ES-NC"]
+  },
+  "repository": {
+    "id": "openprocedures/es",
+    "license": "MIT AND Apache-2.0",
+    "execution_mode": "DRAFT_ONLY",
+    "airlock_required": true,
+    "pii_retention": "ZERO"
+  },
+  "normative_status": {
+    "normative_version": null,
+    "last_verified_boe_id": null,
+    "last_verified_date": null,
+    "effective_from": null,
+    "effective_to": null,
+    "verification_state": "unverified",
+    "liability_backed": false
+  },
+  "capabilities": {
+    "local_oss_procedures": [
+      {
+        "id": "es.aeat.036",
+        "path": "procedures/fiscal/aeat/036",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      },
+      {
+        "id": "es.aeat.303",
+        "path": "procedures/fiscal/aeat/303",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      },
+      {
+        "id": "es.aeat.130",
+        "path": "procedures/fiscal/aeat/130",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      },
+      {
+        "id": "es.aeat.111",
+        "path": "procedures/fiscal/aeat/111",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      },
+      {
+        "id": "es.aeat.115",
+        "path": "procedures/fiscal/aeat/115",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      },
+      {
+        "id": "es.aeat.347",
+        "path": "procedures/fiscal/aeat/347",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      },
+      {
+        "id": "es.aeat.349",
+        "path": "procedures/fiscal/aeat/349",
+        "status": "scaffold",
+        "deterministic": false,
+        "calculation_implemented": false
+      }
+    ],
+    "placeholder_procedures": [
+      {
+        "id": "es.foral.ticketbai",
+        "path": "procedures/fiscal/foral/ticketbai",
+        "status": "placeholder",
+        "implemented": false
+      },
+      {
+        "id": "es.tgss.siltra",
+        "path": "procedures/laboral/tgss-siltra",
+        "status": "placeholder",
+        "implemented": false
+      },
+      {
+        "id": "es.mercantil.200",
+        "path": "procedures/mercantil/sociedades-200",
+        "status": "placeholder",
+        "implemented": false
+      },
+      {
+        "id": "es.finques.lph-cccat",
+        "path": "procedures/finques/lph-cccat",
+        "status": "placeholder",
+        "implemented": false
+      }
+    ],
+    "paid_extensions_x402": {
+      "enabled": true,
+      "implemented_in_this_repository": false,
+      "preflight_required": true,
+      "preflight_status": 422,
+      "endpoint": "https://oracle.openprocedures.org/v1/es",
+      "services": [
+        "live_dehu_notifications",
+        "psd2_bank_reconciliation",
+        "dgt_teac_doctrinal_rag",
+        "rc_insured_oracle_signoff",
+        "human_node_escrow_routing"
+      ]
+    }
+  },
+  "audit_requirements": {
+    "require_input_hash": true,
+    "require_output_hash": true,
+    "require_human_checklist": true
+  }
+}

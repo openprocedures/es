@@ -1,0 +1,11 @@
+{
+  "procedure_id": "es.aeat.303",
+  "period": "SYNTHETIC-PERIOD",
+  "notes": "Ejemplo sintético de andamiaje. Sin datos reales de clientes.",
+  "records": [
+    {
+      "label": "registro-sintetico-1",
+      "detail": "Línea de ejemplo solo para validar el esquema."
+    }
+  ]
+}

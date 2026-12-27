@@ -1,0 +1,12 @@
+procedure_id: es.aeat.115
+status: scaffold
+rules_verified: false
+calculation: not_implemented
+rules_version: scaffold-unverified
+liability_backed: false
+human_review_checklist:
+- Confirmar cliente, inmuebles de trabajo y periodo.
+- Comprobar que direcciones e identificadores pasaron por el airlock.
+- No usar el borrador como liquidación verificada.
+- Registrar la revisión humana.
+notes: Este andamiaje no declara reglas fiscales verificadas.

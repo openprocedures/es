@@ -1,0 +1,16 @@
+{
+  "procedure_id": "es.aeat.303",
+  "status": "scaffold",
+  "notes": "Fixture sintético de caso límite. Las reglas de prorrata no están implementadas ni verificadas.",
+  "input": {
+    "procedure_id": "es.aeat.303",
+    "period": "SYNTHETIC-PERIOD",
+    "notes": "Caso marcador para un escenario futuro de prorrata.",
+    "records": [
+      {
+        "label": "synthetic-prorrata-case",
+        "detail": "No se espera ningún cálculo."
+      }
+    ]
+  }
+}

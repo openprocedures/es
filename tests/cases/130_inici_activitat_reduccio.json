@@ -1,0 +1,16 @@
+{
+  "procedure_id": "es.aeat.130",
+  "status": "scaffold",
+  "notes": "Fixture sintético de caso límite. Las reducciones por inicio de actividad no están implementadas ni verificadas.",
+  "input": {
+    "procedure_id": "es.aeat.130",
+    "period": "SYNTHETIC-PERIOD",
+    "notes": "Caso marcador para un escenario futuro de inicio de actividad.",
+    "records": [
+      {
+        "label": "synthetic-start-case",
+        "detail": "No se espera ningún cálculo."
+      }
+    ]
+  }
+}
