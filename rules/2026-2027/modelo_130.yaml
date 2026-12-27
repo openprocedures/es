@@ -1,0 +1,22 @@
+id: modelo_130
+verification_status: verified
+citations:
+  - source: Instrucciones AEAT modelo 130
+    url: https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html
+    accessed: "2026-12-27"
+boxes:
+  "01": Ingresos íntegros acumulados
+  "02": Gastos fiscalmente deducibles acumulados
+  "03": Rendimiento neto (01-02)
+  "04": 20 por ciento del importe positivo de 03
+  "05": Pagos fraccionados de trimestres anteriores
+  "06": Retenciones e ingresos a cuenta acumulados
+  "07": 04-05-06
+  "12": Suma de 07 y 11; si negativa, cero
+  "13": Minoración por rendimientos netos del ejercicio anterior
+  "14": 12-13
+  "19": Resultado de la autoliquidación en el flujo simplificado de Fase 1
+notes: >
+  La Fase 1 no calcula actividades agrícolas (casillas 08 a 11) ni la deducción
+  de vivienda (casilla 16). Esas casillas quedan a cero salvo dato explícito
+  revisado por un humano.

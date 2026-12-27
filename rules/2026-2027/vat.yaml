@@ -1,0 +1,27 @@
+id: vat
+verification_status: verified
+citations:
+  - source: Ley 37/1992, artículos 90 y 91
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740
+    accessed: "2026-12-27"
+  - source: AEAT tipos impositivos de IVA
+    url: https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html
+    accessed: "2026-12-27"
+  - source: Ley 37/1992, artículo 78.Tres.3º (suplidos)
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-1992-28740
+    accessed: "2026-12-27"
+rates:
+  general: "0.21"
+  reduced: "0.10"
+  superreduced: "0.04"
+  zero: "0.00"
+allowed_rates:
+  - "0.21"
+  - "0.10"
+  - "0.04"
+  - "0.00"
+suplidos_excluded_from_tax_base: true
+notes: >
+  El tipo general del 21 por ciento y los reducidos del 10 y 4 por ciento están
+  citados. El motor no decide el tipo de un bien concreto: usa el tipo informado
+  en la factura y rechaza tipos no listados.

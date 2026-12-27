@@ -1,0 +1,22 @@
+id: modelo_115
+verification_status: verified
+citations:
+  - source: Diseño de registro AEAT modelo 115 versión 1.2, campos 01 a 05
+    url: https://sede.agenciatributaria.gob.es/static_files/Sede/Disenyo_registro/ant_100_199/archivos/DR115e15v12.xls
+    accessed: "2026-12-27"
+  - source: Artículo 100 Reglamento IRPF, retención 19 por ciento
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2007-6820
+    accessed: "2026-12-27"
+boxes:
+  "01": Número de perceptores
+  "02": Base de las retenciones e ingresos a cuenta, sin IVA
+  "03": Retenciones e ingresos a cuenta
+  "04": Resultado de declaraciones anteriores, solo complementaria
+  "05": Resultado a ingresar (03-04)
+exemptions_requiring_human_review:
+  - rentas_anuales_no_superiores_900
+  - arrendador_iae_grupo_861
+  - vivienda_empleados
+notes: >
+  El umbral de 900 euros anuales y las demás exclusiones no se aplican de
+  forma automática. Si aparecen, el motor marca yellow y exige revisión humana.

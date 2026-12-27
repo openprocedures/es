@@ -1,0 +1,38 @@
+id: modelo_036
+verification_status: unverified
+citations:
+  - source: Guía práctica AEAT de cumplimentación del modelo 036, capítulo de retenciones
+    url: https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/guia-practica-cumplimentacion-modelo-censal-036/capitulo-09-retenciones-ingresos-cuenta.html
+    accessed: "2026-12-27"
+notes: >
+  La matriz de obligaciones de Fase 1 es una ayuda de trabajo. Las casillas
+  concretas del impreso 036 no se han verificado una a una y quedan unverified.
+onboarding_questions:
+  - id: jurisdiction
+    prompt: ¿La actividad se desarrolla en territorio común, sin IGIC, TicketBAI ni régimen foral?
+  - id: entity_type
+    prompt: ¿El obligado es persona física autónoma, no una SL ni otra entidad societaria?
+  - id: vat_regime
+    prompt: ¿Tributa en IVA régimen general, sin recargo de equivalencia ni prorrata?
+  - id: estimation
+    prompt: ¿Determina el IRPF por estimación directa simplificada, no por módulos?
+  - id: employees
+    prompt: ¿Confirma que no tiene empleados ni obligación de retenciones del trabajo?
+  - id: roi
+    prompt: ¿Está o debe estar inscrito en el ROI por operaciones intracomunitarias?
+  - id: rent
+    prompt: ¿Paga alquiler de un inmueble urbano afecto con retención?
+  - id: professionals
+    prompt: ¿Paga facturas de profesionales personas físicas con retención?
+obligation_matrix:
+  always_if_in_scope:
+    - modelo_303
+    - modelo_130
+  if_pays_professional_withholding:
+    - modelo_111
+  if_pays_urban_rent_withholding:
+    - modelo_115
+  if_counterparty_over_347_threshold:
+    - modelo_347
+  if_roi_and_intracommunity:
+    - modelo_349

@@ -1,0 +1,22 @@
+rules_version: "2026-2027.1"
+jurisdiction: ES-AEAT
+effective_from: "2026-01-01"
+effective_to: "2027-12-31"
+verification_policy: >
+  Una regla solo puede marcarse verified si tiene cita oficial y tests superados.
+  El resultado de cálculo sigue siendo draft_only.
+files:
+  - vat.yaml
+  - irpf.yaml
+  - retentions.yaml
+  - modelo_303.yaml
+  - modelo_130.yaml
+  - modelo_111.yaml
+  - modelo_115.yaml
+  - modelo_347.yaml
+  - modelo_349.yaml
+  - modelo_036.yaml
+  - reta_2026.yaml
+  - calendar.yaml
+  - rounding.yaml
+  - expenses.yaml

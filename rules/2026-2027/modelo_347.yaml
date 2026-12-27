@@ -1,0 +1,15 @@
+id: modelo_347
+verification_status: verified
+citations:
+  - source: AEAT obligados modelo 347, umbral 3.005,06 euros
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/obligados-presentar-modelo-347.html
+    accessed: "2026-12-27"
+  - source: AEAT importe de las operaciones del modelo 347, IVA incluido
+    url: https://sede.agenciatributaria.gob.es/Sede/todas-gestiones/impuestos-tasas/declaraciones-informativas/modelo-347-decla_____racion-anual-operaciones-personas_/importe-operaciones.html
+    accessed: "2026-12-27"
+threshold_eur: "3005.06"
+amount_includes_vat: true
+aggregation: annual_by_counterparty_hash
+notes: >
+  La agregación usa sha256(salt + NIF normalizado). El umbral se evalúa sobre
+  el año natural. Un trimestre aislado no cierra la obligación anual.

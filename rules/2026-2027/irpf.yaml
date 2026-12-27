@@ -1,0 +1,52 @@
+id: irpf
+modelo_130_rate:
+  value: "0.20"
+  verification_status: verified
+  citations:
+    - source: Instrucciones AEAT modelo 130, casilla 04
+      url: https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html
+      accessed: "2026-12-27"
+    - source: AEAT importe de los pagos fraccionados
+      url: https://sede.agenciatributaria.gob.es/Sede/irpf/retenciones-ingresos-cuenta-pagos-fraccionados/pagos-fraccionados/importe-pagos-fraccionados.html
+      accessed: "2026-12-27"
+gastos_dificil_justificacion:
+  "2026":
+    rate: "0.10"
+    annual_cap: "3000.00"
+    verification_status: verified
+    citations:
+      - source: Real Decreto-ley 43/2026, disposición adicional sexagésima séptima LIRPF
+        url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-24701
+        accessed: "2026-12-27"
+      - source: Convalidación BOE-A-2026-27040
+        url: https://www.boe.es/buscar/doc.php?id=BOE-A-2026-27040
+        accessed: "2026-12-27"
+      - source: AEAT novedades normativa 2026
+        url: https://www3.agenciatributaria.gob.es/Sede/irpf/novedades-impuesto/novedades-normativa-2026.html
+        accessed: "2026-12-27"
+  "2027":
+    rate: "0.05"
+    annual_cap: "2000.00"
+    verification_status: verified
+    citations:
+      - source: Artículo 30.2ª Reglamento IRPF, Real Decreto 439/2007
+        url: https://www.hacienda.gob.es/DocLeyes/onlinelt/C02.02.2007.03.30rd.439.irpf.regl_te_15244.htm
+        accessed: "2026-12-27"
+    notes: >
+      Para 2027 se aplica la regla general del artículo 30, salvo prórroga
+      posterior. Si aparece una prórroga, un humano debe actualizar este fichero.
+minoracion_130:
+  verification_status: verified
+  citations:
+    - source: Instrucciones AEAT modelo 130, casilla 13
+      url: https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html
+      accessed: "2026-12-27"
+  brackets:
+    - max_prior_net: "9000.00"
+      amount: "100.00"
+    - max_prior_net: "10000.00"
+      amount: "75.00"
+    - max_prior_net: "11000.00"
+      amount: "50.00"
+    - max_prior_net: "12000.00"
+      amount: "25.00"

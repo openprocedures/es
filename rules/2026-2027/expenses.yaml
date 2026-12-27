@@ -1,0 +1,24 @@
+id: expenses
+verification_status: unverified
+notes: >
+  La clasificación green/red solo cubre casos inequívocos de trabajo. Coche,
+  suministros de vivienda, comidas y atenciones a clientes son yellow y
+  requieren revisión humana. No se adivina el porcentaje de afectación.
+green_if_category:
+  - software
+  - hosting
+  - material_oficina
+  - formacion_actividad
+  - gestoria
+  - seguro_actividad
+red_if_category:
+  - multa
+  - donativo_no_justificado
+  - gasto_personal
+yellow_if_category:
+  - vehiculo
+  - combustible
+  - suministros_vivienda
+  - comida
+  - atencion_cliente
+  - dietas

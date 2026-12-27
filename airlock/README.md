@@ -13,7 +13,11 @@ El airlock no realiza llamadas de red. No envía datos a un modelo externo ni a 
 La sal no se incluye en el repositorio. Cárguela de una de estas fuentes:
 
 1. Variable de entorno `OPENPROCEDURES_LOCAL_SALT`
-2. Fichero local `workspace/.local_salt` (ignorado por git)
+2. Keyring del sistema
+3. Fichero `~/.openprocedures/salt` con modo 600
+4. Fichero legado `workspace/.local_salt` (ignorado por git)
+
+La demo usa una sal sintética fija. Conservar la misma sal entre trimestres permite agregar el Modelo 347 por hash de contraparte.
 
 La sal debe tener al menos 16 caracteres. No la registre en registros, borradores, auditoría ni contexto de un modelo.
 

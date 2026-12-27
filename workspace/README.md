@@ -4,9 +4,9 @@ Este directorio guarda el trabajo local de cada cliente. Los datos reales no se 
 
 ## Nombre del directorio
 
-`workspace/clients/<sha256_nif>/`
+`workspace/clients/<alias>/`
 
-El hash se calcula como `sha256(identificador_normalizado + sal_local)`. La sal no se confirma en git.
+El alias es opaco (`--client client_001`). El formato legado `sha256(identificador_normalizado + sal_local)` se conserva solo para el flujo de andamiaje. La sal no se confirma en git. La continuidad de la sal entre trimestres importa para agregar el Modelo 347.
 
 ## Contenido esperado por cliente
 

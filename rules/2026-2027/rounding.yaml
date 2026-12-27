@@ -1,0 +1,20 @@
+id: rounding
+verification_status: verified
+citations:
+  - source: Ley 46/1998, de 17 de diciembre, artículo 11
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-1998-29216
+    accessed: "2026-12-27"
+    note: Redondeo al céntimo más próximo; si la última cifra es exactamente la mitad, al alza.
+  - source: Instrucciones AEAT modelo 130
+    url: https://sede.agenciatributaria.gob.es/Sede/impuestos-tasas/impuesto-sobre-renta-personas-fisicas/modelo-130-irpf______esionales-estimacion-directa-fraccionado_/instrucciones.html
+    accessed: "2026-12-27"
+    note: Los importes se expresan en euros con dos decimales.
+rule: half_up_two_decimals
+quantize: "0.01"
+mode: ROUND_HALF_UP
+per_line: true
+per_box: true
+forbid_float: true
+notes: >
+  El motor redondea cada línea y cada casilla a 2 decimales con ROUND_HALF_UP.
+  No se usa float para importes.

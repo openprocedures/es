@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://openprocedures.local/spec/business_context.schema.json",
+  "title": "Business context without PII",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "jurisdiction",
+    "entity_type",
+    "vat_regime",
+    "irpf_estimation",
+    "roi_intracommunity",
+    "prorrata",
+    "recargo_equivalencia",
+    "has_employees",
+    "oss_ioss",
+    "iae_cnae",
+    "ytd_aggregates"
+  ],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "client_alias": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,31}$"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": ["ES-COMMON", "ES-CANARIAS", "ES-PV", "ES-NC"]
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": ["autonomo", "sl", "other"]
+    },
+    "vat_regime": {
+      "type": "string",
+      "enum": ["general", "simplificado", "recargo_equivalencia"]
+    },
+    "irpf_estimation": {
+      "type": "string",
+      "enum": ["directa_simplificada", "directa_normal", "objetiva"]
+    },
+    "roi_intracommunity": {"type": "boolean"},
+    "prorrata": {"type": "boolean"},
+    "recargo_equivalencia": {"type": "boolean"},
+    "has_employees": {"type": "boolean"},
+    "oss_ioss": {"type": "boolean"},
+    "iae_cnae": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iae", "cnae"],
+      "properties": {
+        "iae": {"type": "string", "minLength": 1, "maxLength": 16},
+        "cnae": {"type": "string", "minLength": 1, "maxLength": 16}
+      }
+    },
+    "ytd_aggregates": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "income_eur": {"type": "string"},
+        "expense_eur": {"type": "string"},
+        "withholding_supported_eur": {"type": "string"},
+        "prior_130_payments_eur": {"type": "string"},
+        "prior_year_net_eur": {"type": "string"},
+        "monthly_net_eur": {"type": "string"}
+      }
+    },
+    "fiscal_year": {"type": "integer", "minimum": 2026, "maximum": 2027},
+    "period": {"type": "string", "enum": ["1T", "2T", "3T", "4T"]},
+    "pays_professional_withholding": {"type": "boolean"},
+    "pays_urban_rent_withholding": {"type": "boolean"},
+    "jurisdiction_ext": {"type": "object"}
+  }
+}
