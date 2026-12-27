@@ -39,16 +39,18 @@ No envíes datos reales de NIF, NIE, CIF, IBAN, nóminas o facturas.
 - Las rutas de cliente no pueden escapar del directorio del cliente activo (`workspace/clients/<alias>/` o el hash legado).
 - La sal local nunca se confirma ni se escribe en los registros de auditoría.
 - La sal se guarda en el keyring del sistema cuando está disponible. El fichero `~/.openprocedures/salt` con modo 600 solo se usa si el keyring no está disponible.
+- Los registros de auditoría omiten identificadores en claro.
+- Las pull requests desde forks se ejecutan con permisos mínimos de workflow y no usan `pull_request_target` para ejecutar código no confiable.
 
 ## Falso positivo CodeQL sobre SHA-256 de la sal
 
 La consulta `py/weak-sensitive-data-hashing` permanece activa. No se desactiva ni se rebaja.
 
-CodeQL modela `keyring.get_password` como origen de contraseña. Si ese valor entra en SHA-256, la consulta avisa porque un hash de contraseña debería ser computacionalmente costoso (Argon2, bcrypt, scrypt o PBKDF2).
+CodeQL modela `keyring.get_password` como origen de contraseña. Si ese valor entra en SHA-256, la consulta avisa porque un hash de contraseña debería ser computacionalmente costoso (Argon2, bcrypt, scrypt o PBKDF2). En el análisis local de esta rama, los dos avisos aparecen en `airlock/counterparty.py` y `airlock/sanitizer.py`.
 
-En este repositorio la sal local no es una contraseña de autenticación. Es un pepper para tokens deterministas y para `sha256(sal + NIF normalizado)`, exigido por la especificación. Cambiar a un KDF rompería la continuidad entre trimestres y el formato documentado. El aviso, si aparece, debe tratarse como falso positivo documentado, no copiando la sal del keyring a un fichero ni desactivando la consulta.
-- Los registros de auditoría omiten identificadores en claro.
-- Las pull requests desde forks se ejecutan con permisos mínimos de workflow y no usan `pull_request_target` para ejecutar código no confiable.
+En este repositorio la sal local no es una contraseña de autenticación. Es un pepper para tokens deterministas y para `sha256(sal + NIF normalizado)`, exigido por la especificación. Cambiar a un KDF rompería la continuidad entre trimestres y el formato documentado. El aviso debe tratarse como falso positivo documentado, no copiando la sal del keyring a un fichero ni desactivando la consulta.
+
+La consulta no admite un modelo de barrera de datos para este caso. Un mantenedor con permiso de escritura puede descartar esas dos alertas como falso positivo en GitHub, con esta justificación. Hasta entonces el check CodeQL puede fallar aunque `scaffold` esté en verde.
 
 ## Ajustes de seguridad del repositorio
 

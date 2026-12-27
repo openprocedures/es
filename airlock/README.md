@@ -19,7 +19,7 @@ La sal no se incluye en el repositorio. Cárguela de una de estas fuentes:
 
 Si el keyring funciona, la sal permanece en el keyring y no se copia a un fichero. La demo usa una sal sintética fija. Conservar la misma sal entre trimestres permite agregar el Modelo 347 por hash de contraparte.
 
-El hash de contraparte sigue siendo SHA-256(`sal + NIF normalizado`). CodeQL puede clasificar `keyring.get_password` como origen de contraseña y marcar ese SHA-256 como hash de password. Es un falso positivo: la sal es un pepper local de agregación, no una contraseña de autenticación, y la consulta CodeQL permanece activa. Ver `SECURITY.md`.
+El hash de contraparte sigue siendo SHA-256(`sal + NIF normalizado`). CodeQL puede clasificar `keyring.get_password` como origen de contraseña y marcar ese SHA-256 como hash de password en `airlock/counterparty.py` y `airlock/sanitizer.py`. Es un falso positivo: la sal es un pepper local de agregación, no una contraseña de autenticación, y la consulta CodeQL permanece activa. Ver `SECURITY.md`.
 
 La sal debe tener al menos 16 caracteres. No la registre en registros, borradores, auditoría ni contexto de un modelo.
 
