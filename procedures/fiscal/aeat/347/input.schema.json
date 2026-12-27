@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "$id": "https://openprocedures.local/es/es.aeat.347/input.schema.json",
+  "title": "Scaffold procedure input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "procedure_id",
+    "period",
+    "records"
+  ],
+  "properties": {
+    "procedure_id": {
+      "type": "string",
+      "const": "es.aeat.347"
+    },
+    "period": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notes": {
+      "type": "string"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

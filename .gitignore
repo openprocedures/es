@@ -1,0 +1,23 @@
+# Client workspaces and local secrets — never commit
+workspace/clients/**
+!workspace/clients/.gitkeep
+workspace/.local_salt
+.local_salt
+*.salt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Editor and OS
+.DS_Store
+.idea/
+.vscode/

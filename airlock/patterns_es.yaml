@@ -1,0 +1,42 @@
+# Local personal-data patterns for Spain.
+# These expressions identify candidate strings for airlock replacement.
+# They are technical detectors, not verified legal or tax rules.
+
+version: "scaffold-1"
+token_prefix: "tok"
+
+patterns:
+  - id: nie
+    description: Spanish NIE (foreigner identity number), optional separators
+    regex: '\b[XYZxyz][-\s]?\d{7}[-\s]?[A-Za-z]\b'
+    kind: NIE
+
+  - id: nif
+    description: Spanish NIF / DNI (eight digits plus control letter)
+    regex: '\b\d{8}[-\s]?[A-Za-z]\b'
+    kind: NIF
+
+  - id: cif
+    description: Spanish CIF / entity tax identifier
+    regex: '\b[ABCDEFGHJNPQRSUVWabcdefghjnpqrsuvw][-\s]?\d{7}[-\s]?[0-9A-Ja-j]\b'
+    kind: CIF
+
+  - id: iban_es
+    description: Spanish IBAN, compact or grouped in fours
+    regex: '\bES\d{2}(?:[\s-]?\d{4}){5}\b'
+    kind: IBAN
+
+  - id: email
+    description: Email address
+    regex: '\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b'
+    kind: EMAIL
+
+  - id: phone_es
+    description: Spanish telephone number, optional +34 prefix
+    regex: '(?:\+34[\s.-]?)?(?:\b|\()[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b'
+    kind: PHONE
+
+  - id: address_es
+    description: Conservative Spanish street-address line
+    regex: '\b(?:Calle|Carrer|Avenida|Avda\.?|Plaza|Plaça|Paseo|Passeig|Camino|Camí|C/)\s+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9.''\- ]{3,80}'
+    kind: ADDRESS

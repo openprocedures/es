@@ -1,0 +1,16 @@
+{
+  "procedure_id": "es.aeat.130",
+  "status": "scaffold",
+  "notes": "Synthetic edge-case fixture. Activity-start reductions are not implemented or verified.",
+  "input": {
+    "procedure_id": "es.aeat.130",
+    "period": "SYNTHETIC-PERIOD",
+    "notes": "Placeholder case for a future activity-start scenario.",
+    "records": [
+      {
+        "label": "synthetic-start-case",
+        "detail": "No calculation expected."
+      }
+    ]
+  }
+}

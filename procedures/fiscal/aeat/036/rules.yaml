@@ -1,0 +1,14 @@
+procedure_id: es.aeat.036
+status: scaffold
+rules_verified: false
+calculation: not_implemented
+rules_version: scaffold-unverified
+liability_backed: false
+human_review_checklist:
+- Confirmar que el cliente y el tipo de movimiento censal descritos son los correctos.
+- Comprobar que no quedan NIF, NIE, CIF o IBAN en claro en el borrador.
+- Leer el aviso de normativa no verificada y no usar el borrador como declaración
+  presentada.
+- Revisar que la lista de revisión humana está completa antes de cualquier paso oficial
+  fuera de esta herramienta.
+notes: No verified tax rules are declared in this scaffold.

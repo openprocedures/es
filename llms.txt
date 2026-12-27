@@ -1,0 +1,47 @@
+# OpenProcedures España
+
+> Draft-only Spain reference repository. Local airlock, salted client isolation, audit trails. No filing submission.
+
+## Entry points
+
+- AGENTS.md: operational contract for agents. First directive is Draft-Only.
+- SKILL.md: root execution protocol.
+- manifest.json: jurisdiction, DRAFT_ONLY flags, unverified normative status, procedure index, HTTP 422/402 protocol fields.
+- .well-known/mcp.json: discovery descriptor with no submission capability.
+- README.md / README.es.md: Spanish firm landing pages.
+- README.ca.md: Catalan firm landing page.
+
+## Safety
+
+- Airlock first: airlock/sanitizer.py and airlock/patterns_es.yaml.
+- Salt: OPENPROCEDURES_LOCAL_SALT or workspace/.local_salt. Never commit or log the salt.
+- Client directories: workspace/clients/<sha256(NIF+local_salt)>/.
+- Audit: output.schema.json traceability block plus audit_log.jsonl.
+- Normative metadata is unverified. Halt calculations when freshness checks fail.
+
+## Procedures
+
+Scaffold only, calculations not implemented:
+
+- procedures/fiscal/aeat/036
+- procedures/fiscal/aeat/303
+- procedures/fiscal/aeat/130
+- procedures/fiscal/aeat/111
+- procedures/fiscal/aeat/115
+- procedures/fiscal/aeat/347
+- procedures/fiscal/aeat/349
+
+Later-phase placeholders, not implemented:
+
+- procedures/fiscal/foral/ticketbai
+- procedures/laboral/tgss-siltra
+- procedures/mercantil/sociedades-200
+- procedures/finques/lph-cccat
+
+## Other directories
+
+- compliance/: draft Despacho Seguro pack, pending professional review.
+- integrations/: adapter placeholders, not implemented.
+- normative/: unverified registry and non-networking checker stub.
+- tests/: synthetic fixtures and automated checks.
+- LICENSE, LICENSE-MIT, LICENSE-APACHE: dual license MIT AND Apache-2.0.

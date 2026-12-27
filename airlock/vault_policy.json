@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "policy_status": "draft",
+  "pii_retention": "ZERO",
+  "storage_location": "local_firm_machine_only",
+  "salt": {
+    "committed_to_git": false,
+    "logged": false,
+    "environment_variable": "OPENPROCEDURES_LOCAL_SALT",
+    "fallback_file": "workspace/.local_salt",
+    "minimum_length": 16
+  },
+  "deanonymization_keys": {
+    "kept_locally": true,
+    "leave_machine": false,
+    "included_in_model_context": false,
+    "included_in_audit_log": false
+  },
+  "workspace": {
+    "root": "workspace/clients",
+    "directory_name": "sha256(normalized_identifier + local_salt)",
+    "cross_client_access": "forbidden"
+  },
+  "audit_log": {
+    "filename": "audit_log.jsonl",
+    "append_only": true,
+    "raw_identifiers_allowed": false
+  },
+  "network": {
+    "airlock_calls_allowed": false,
+    "procedure_calls_allowed": false
+  },
+  "notes": "Draft retention rules for the local vault. A qualified professional must review this policy before a firm relies on it. No real salt belongs in this file."
+}

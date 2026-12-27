@@ -1,0 +1,34 @@
+{
+  "name": "openprocedures-es",
+  "description": "Draft-only Spain reference repository for OpenProcedures. Exposes local discovery of scaffold procedures, the airlock, and audit requirements. No tool in this descriptor can submit filings or call a public administration.",
+  "jurisdiction": "ES",
+  "execution_mode": "DRAFT_ONLY",
+  "airlock_required": true,
+  "pii_retention": "ZERO",
+  "license": "MIT AND Apache-2.0",
+  "submission_capability": false,
+  "tools": [
+    {
+      "name": "describe_repository",
+      "description": "Return manifest metadata, draft-only limits, and procedure status.",
+      "side_effects": "none"
+    },
+    {
+      "name": "sanitize_local_payload",
+      "description": "Run the local airlock on text or JSON. No network access.",
+      "side_effects": "local_only"
+    },
+    {
+      "name": "assemble_scaffold_draft",
+      "description": "Validate anonymized input and write a local unverified draft with an audit block.",
+      "side_effects": "local_draft_write"
+    }
+  ],
+  "forbidden_tools": [
+    "submit_filing",
+    "sign_with_certificate",
+    "call_aeat",
+    "call_tgss",
+    "call_registro_mercantil"
+  ]
+}

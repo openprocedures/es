@@ -1,0 +1,16 @@
+{
+  "procedure_id": "es.aeat.349",
+  "status": "scaffold",
+  "notes": "Synthetic edge-case fixture. Triangular-operation rules are not implemented or verified.",
+  "input": {
+    "procedure_id": "es.aeat.349",
+    "period": "SYNTHETIC-PERIOD",
+    "notes": "Placeholder case for a future triangular-operation scenario.",
+    "records": [
+      {
+        "label": "synthetic-triangular-case",
+        "detail": "No calculation expected."
+      }
+    ]
+  }
+}

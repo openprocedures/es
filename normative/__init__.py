@@ -1,0 +1,1 @@
+"""Normative registry package."""

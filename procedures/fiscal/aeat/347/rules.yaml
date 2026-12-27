@@ -1,0 +1,12 @@
+procedure_id: es.aeat.347
+status: scaffold
+rules_verified: false
+calculation: not_implemented
+rules_version: scaffold-unverified
+liability_backed: false
+human_review_checklist:
+- Confirmar cliente y ejercicio.
+- Comprobar que los terceros aparecen solo como tokens o datos sintéticos.
+- No aplicar umbrales inventados ni tratar el borrador como declaración verificada.
+- Completar la revisión humana.
+notes: No verified tax rules are declared in this scaffold.
