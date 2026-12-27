@@ -2,48 +2,42 @@
 
 ## Propósito
 
-Usa este repositorio como espacio de trabajo local y Draft-Only para procedimientos administrativos españoles. El árbol actual es un andamiaje: sanitiza datos, aísla clientes, valida esquemas y escribe borradores no verificados con rastro de auditoría. No calcula resultados verificados de impuestos, trabajo, sociedades ni comunidades de propietarios.
+Usa este repositorio como espacio de trabajo local y Draft-Only. La Fase 1 calcula borradores deterministas para autónomos de servicios en territorio común. No presenta trámites.
 
 ## Orden de carga
 
-1. Lee `AGENTS.md` y obedece Draft-Only como primera directiva.
-2. Lee `manifest.json`. Confirma que `execution_mode` es `DRAFT_ONLY`, que `airlock_required` es `true` y que `pii_retention` es `ZERO`.
+1. Lee `AGENTS.md`.
+2. Lee `manifest.json`, `scope-guardrails.yaml` y `rules/2026-2027/`.
 3. Lee este fichero.
-4. Carga solo la carpeta del procedimiento objetivo bajo `procedures/`.
+4. Carga solo la carpeta del procedimiento o el motor `openprocedures_es`.
 
 ## Sal local
 
-Carga la sal desde `OPENPROCEDURES_LOCAL_SALT` o `workspace/.local_salt`. Aborta si falta o tiene menos de 16 caracteres. Nunca imprimas, registres, confirmes ni coloques la sal en el contexto de un modelo.
+En demo se usa una sal sintética fija. Fuera de demo: `OPENPROCEDURES_LOCAL_SALT`, keyring, o `~/.openprocedures/salt` con modo 600. Conserva la misma sal entre trimestres para el Modelo 347.
 
-## Airlock
+## Alias de cliente
 
-Pasa cada factura, libro, nómina, exportación y texto libre por `airlock/sanitizer.py` antes de cualquier otro proceso. El airlock es local y no debe usar la red.
+Usa `--client client_001`. Rechaza NIF, NIE o CIF en la CLI.
 
-## Espacio de trabajo del cliente
+## Airlock y aislamiento
 
-Deriva el directorio del cliente como `sha256(normalized_identifier + local_salt)`. Confina cada lectura y escritura a `workspace/clients/<hash>/`. Rechaza `..` y escapes por enlace simbólico.
+Sanitiza antes de cualquier otro proceso. El directorio activo es `workspace/clients/<alias>/`. No leas el espacio de otro cliente.
 
-## Comprobación normativa
+## Ejecución
 
-Si los campos normativos de `manifest.json` son `null` o no verificados, o el estado del procedimiento es `scaffold` o `placeholder`, detén los cálculos y emite el aviso estructurado de `airlock/normative.py`. El montaje de andamiaje solo puede continuar como borrador local explícitamente no verificado.
+```bash
+python3 -m openprocedures_es demo
+python3 -m openprocedures_es prepare --client client_001 --context data/synthetic/business_context.json --issued data/synthetic/emitidas.csv --received data/synthetic/recibidas_sin_duplicado.csv
+```
 
-## Ejecución de un procedimiento
+Si el alcance falla, devuelve `OUT_OF_SCOPE` y no emitas cifras.
 
-Para un procedimiento AEAT de andamiaje (`es.aeat.036`, `303`, `130`, `111`, `115`, `347`, `349`):
+## Guías
 
-1. Sanitiza la entrada.
-2. Valida contra `input.schema.json`.
-3. Monta un borrador local. No inventes tipos, umbrales ni plazos.
-4. Adjunta el bloque de auditoría exigido por `output.schema.json`.
-5. Añade `audit_log.jsonl`.
-6. Presenta la lista de revisión humana y detente.
-
-Los procedimientos marcador (`TicketBAI`, `SILTRA`, `Modelo 200`, `LPH/CCCat`) devuelven `PLACEHOLDER_NOT_IMPLEMENTED`.
-
-## Límite HTTP 422 / 402
-
-Las herramientas locales de este repositorio no realizan llamadas HTTP 402. Si una tarea requiere un servicio remoto x402 / MPP listado en `manifest.json`, el protocolo exige primero un preflight HTTP 422. Este repositorio no implementa esos servicios remotos. No los llames desde el airlock ni desde el código de procedimientos.
+- `playbooks/`
+- `rules/2026-2027/`
+- `DISCLAIMER.md`
 
 ## Acciones prohibidas
 
-No presentes trámites, no firmes con certificado digital y no llames a la AEAT, la TGSS, el Registro Mercantil ni ninguna otra administración.
+No presentes trámites, no firmes y no llames a administraciones.

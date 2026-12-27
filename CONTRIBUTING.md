@@ -4,7 +4,7 @@ Este es un proyecto público de código abierto. Las contribuciones son bienveni
 
 ## Política de idioma
 
-El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está enteramente en español (castellano). No incluyas texto en catalán, ni en el contenido ni en los nombres de archivos, directorios o identificadores locales.
+El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está en español (castellano), salvo `README.md`, que está en inglés. No incluyas texto en catalán, ni en el contenido ni en los nombres de archivos, directorios o identificadores locales.
 
 Se conservan la sintaxis de programación, los nombres estándar de archivos del proyecto, los identificadores compartidos de la API del núcleo, los campos de protocolo, los textos de las licencias y el nombre del check de CI `scaffold`.
 

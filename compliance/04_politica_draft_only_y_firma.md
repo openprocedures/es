@@ -18,7 +18,7 @@ OpenProcedures España solo puede leer, validar y generar borradores locales, fi
 
 - Un asiento registral o una presentación telemática.
 - Una firma con certificado digital.
-- Un cálculo fiscal, laboral, societario o de fincas verificado. Esas reglas aún no están implementadas.
+- Un cálculo fiscal presentado como verificado y vinculante. La Fase 1 calcula borradores; varias reglas siguen `unverified` y `liability_backed` es falso.
 - Una salida con `liability_backed: true`.
 
 ## 4. Firma y presentación

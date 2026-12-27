@@ -7,7 +7,12 @@
 
 OpenProcedures España es un repositorio de procedimientos y herramientas locales. Puede usarse junto a un agente de IA, pero el cálculo y la presentación oficial no se delegan a ese agente.
 
-En el estado actual del repositorio:
+En el estado actual del repositorio hay que distinguir dos piezas:
+
+- **(a) Motor determinista de reglas.** `openprocedures_es` aplica reglas matemáticas auditables en Python con `Decimal`. No es un modelo de IA.
+- **(b) Uso opcional de un LLM.** Solo puede ayudar a interpretar o explicar. Exige supervisión humana, airlock previo y modo solo borradores.
+
+Además:
 
 - no hay un modelo de IA empaquetado;
 - no hay entrenamiento con datos de clientes;

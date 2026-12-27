@@ -65,9 +65,9 @@ Si una tarea necesita acceso en vivo a DEHú, agregación PSD2, investigación d
 
 1. Carga este fichero, `SKILL.md`, `manifest.json` y solo la carpeta del procedimiento objetivo.
 2. Confirma que `execution_mode` es `DRAFT_ONLY` y que `airlock_required` es `true`.
-3. Carga la sal local desde el entorno o el fichero de sal ignorado por git. Aborta si falta.
+3. Carga la sal local desde el entorno, el keyring, `~/.openprocedures/salt` o el fichero legado. En demo usa la sal sintética fija. Aborta si no puede obtener una sal válida fuera de demo.
 4. Sanitiza cada carga de cliente con el airlock.
-5. Resuelve el espacio de trabajo del cliente a partir del identificador sanitizado o hasheado en local y confina todas las rutas a ese directorio.
+5. Resuelve el espacio de trabajo con `--client` (alias opaco) y confina todas las rutas a ese directorio. Rechaza NIF, NIE o CIF en la CLI.
 6. Comprueba la frescura normativa. Si no está verificada, detén los cálculos y continúa solo con un borrador de andamiaje explícitamente no verificado cuando se haya pedido el montaje de andamiaje.
 7. Valida la entrada contra `input.schema.json`.
 8. Produce un borrador local conforme a `output.schema.json`, incluido el bloque de auditoría.
@@ -75,7 +75,7 @@ Si una tarea necesita acceso en vivo a DEHú, agregación PSD2, investigación d
 
 ## 8. Política de idioma
 
-El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está enteramente en español (castellano). No se incluye texto en catalán, ni en el contenido ni en los nombres de archivos, directorios o identificadores locales.
+El inglés es el idioma principal de OpenProcedures. Cada repositorio de país usa el idioma local principal de ese país. Este repositorio está en español (castellano), salvo `README.md`, que está en inglés. No se incluye texto en catalán, ni en el contenido ni en los nombres de archivos, directorios o identificadores locales.
 
 Se conservan la sintaxis de los lenguajes de programación, los nombres estándar de archivos del proyecto, los identificadores compartidos de la API del núcleo, los campos de protocolo, los textos de las licencias y el nombre del check de CI `scaffold`.
 
